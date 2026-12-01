@@ -567,6 +567,7 @@ a {
   }
 
   .lang-switch {
+    margin-left: auto;
     padding: 4px 12px;
     flex-shrink: 0;
   }
