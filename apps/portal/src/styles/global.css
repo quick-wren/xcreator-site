@@ -547,16 +547,83 @@ a {
     font-size: 16px;
   }
 
+  .wrap {
+    width: min(1120px, calc(100% - 40px));
+  }
+
+  .header-inner {
+    gap: 16px;
+    min-height: 58px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+  }
+
+  .lang-switch {
+    padding: 4px 12px;
+    flex-shrink: 0;
+  }
+
   .site-nav {
     display: none;
   }
 
   .hero {
-    padding: 64px 0 52px;
+    padding: 56px 0 48px;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+    line-height: 1.3;
+  }
+
+  .hero .lede {
+    font-size: 16.5px;
+  }
+
+  .search button {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 48px 0;
   }
 
   .cards {
     grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 24px 20px 22px;
+  }
+
+  .card-status {
+    position: static;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .card-code {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    overflow-wrap: break-word;
   }
 
   .principles {
