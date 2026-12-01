@@ -1,0 +1,103 @@
+---
+import Base from "../../layouts/Base.astro";
+import { taxonomy } from "../../data/taxonomy";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Law — Law",
+  url: "https://law.xcreator.org/en/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "Guides to Chinese law and the business law of the five permanent members of the UN Security Council: the Civil Code, the revised Company Law, PIPL and cross-border data transfer. Every article cites official sources and is reviewed on a schedule.",
+};
+
+const tools = [
+  {
+    name: "Contract deadline calculator",
+    note: "performance periods, termination notice, limitation periods",
+  },
+  {
+    name: "Litigation / arbitration fee calculator",
+    note: "banded calculation by claim amount",
+  },
+  {
+    name: "Cross-border data self-check list",
+    note: "self-assessment under the 2024 three-tier rules",
+  },
+];
+---
+
+<Base
+  title="XCreator Law — Chinese Law & P5 Business Law"
+  description="Guides to Chinese law and the business law of the five permanent members of the UN Security Council: the Civil Code, the revised Company Law, PIPL and cross-border data transfer. Every article cites official sources and is reviewed on a schedule. Bilingual (Chinese / English)."
+  lang="en"
+  canonical="https://law.xcreator.org/en/"
+  alternateHref="https://law.xcreator.org/zh/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="law-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Law · Law</p>
+      <h1>Law</h1>
+      <p class="lede">
+        Guides to Chinese law and the business law of the five permanent
+        members of the UN Security Council. Every article cites official
+        sources and carries a last-reviewed date. General legal information
+        only — not legal advice.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap taxonomy">
+    {
+      taxonomy.map((section) => (
+        <section class="tax-section" id={section.id}>
+          <h2>
+            {section.heading.en}
+            <span>{section.heading.zh}</span>
+          </h2>
+          <p class="tax-intro">{section.intro.en}</p>
+          {section.groups.map((group) => (
+            <div class="tax-group">
+              <h3>{group.heading.en}</h3>
+              <p class="tax-group-intro">{group.intro.en}</p>
+              <ul class="tax-list">
+                {group.items.map((item) =>
+                  item.slug ? (
+                    <li>
+                      <a href={`/${lang}/cn/${item.slug}/`}>
+                        <span class="tag-live">Live</span>
+                        {item.title.en}
+                      </a>
+                    </li>
+                  ) : (
+                    <li>
+                      <span class="planned">
+                        <span class="tag-planned">Planned</span>
+                        {item.title.en}
+                      </span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="tools-note" id="tools">
+      <h2>Tools · 工具</h2>
+      <p>
+        Legal tools are in preparation — the first three:{" "}
+        {tools.map((t) => `${t.name} (${t.note})`).join("; ")}. Tools provide
+        general information and calculations only, not advice on individual
+        cases.
+      </p>
+    </section>
+  </div>
+</Base>

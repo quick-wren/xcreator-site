@@ -1,0 +1,90 @@
+---
+import Base from "../../layouts/Base.astro";
+import { taxonomy } from "../../data/taxonomy";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Law — 法律",
+  url: "https://law.xcreator.org/zh/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "中国法律与联合国安理会五常商务法律指南：民法典、新《公司法》、个人信息保护法与数据出境。每篇引用官方来源、定期复核。",
+};
+
+const tools = [
+  { name: "合同期限计算器", note: "履行期、解除通知期、诉讼时效提示" },
+  { name: "诉讼费 / 仲裁费计算器", note: "按标的额分段速算" },
+  { name: "数据出境自查清单", note: "按 2024 年新规三档分流自查" },
+];
+---
+
+<Base
+  title="XCreator Law — 法律 | 中国法与五常商务法"
+  description="中国法律与联合国安理会五常商务法律指南：民法典、新《公司法》、个人信息保护法与数据出境。每篇引用官方来源、定期复核。中英双语。"
+  lang="zh"
+  canonical="https://law.xcreator.org/zh/"
+  alternateHref="https://law.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="law-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Law · 法律</p>
+      <h1>法律</h1>
+      <p class="lede">
+        中国法律与联合国安理会五常商务法律指南。每一篇都引用官方来源、标注最后复核日期；只提供一般法律信息，不构成法律意见。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap taxonomy">
+    {
+      taxonomy.map((section) => (
+        <section class="tax-section" id={section.id}>
+          <h2>
+            {section.heading.zh}
+            <span>{section.heading.en}</span>
+          </h2>
+          <p class="tax-intro">{section.intro.zh}</p>
+          {section.groups.map((group) => (
+            <div class="tax-group">
+              <h3>{group.heading.zh}</h3>
+              <p class="tax-group-intro">{group.intro.zh}</p>
+              <ul class="tax-list">
+                {group.items.map((item) =>
+                  item.slug ? (
+                    <li>
+                      <a href={`/${lang}/cn/${item.slug}/`}>
+                        <span class="tag-live">已发布</span>
+                        {item.title.zh}
+                      </a>
+                    </li>
+                  ) : (
+                    <li>
+                      <span class="planned">
+                        <span class="tag-planned">筹备中</span>
+                        {item.title.zh}
+                      </span>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    <section class="tools-note" id="tools">
+      <h2>工具 · Tools</h2>
+      <p>
+        法律工具正在筹备中，首批三件：{tools
+          .map((t) => `${t.name}（${t.note}）`)
+          .join("、")}。工具只提供通用信息与计算结果，不构成个案意见。
+      </p>
+    </section>
+  </div>
+</Base>

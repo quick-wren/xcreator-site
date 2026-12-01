@@ -1,0 +1,163 @@
+---
+import Base from "../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "XCreator",
+  alternateName: "XCreator 知识与工具门户",
+  url: "https://www.xcreator.org/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "知识与工具的入口。从法律开始：中文法律与联合国安理会五常商务法律指南，每篇引用官方来源、定期复核。",
+};
+
+const updates = [
+  {
+    date: "2026-12-01",
+    title: "民法典合同编概述",
+    sub: "合同的订立、效力、履行与违约责任 · 第三编",
+    href: "https://law.xcreator.org/zh/cn/civil-code-contract/",
+  },
+  {
+    date: "2026-12-01",
+    title: "新《公司法》要点（2023年修订）",
+    sub: "五年实缴、出资加速到期、审计委员会与股东权利",
+    href: "https://law.xcreator.org/zh/cn/company-law-2023/",
+  },
+  {
+    date: "2026-12-01",
+    title: "个人信息保护法与数据出境",
+    sub: "三条出境路径与 2024 年数据出境新规",
+    href: "https://law.xcreator.org/zh/cn/pipl-cross-border/",
+  },
+];
+---
+
+<Base
+  title="XCreator — 知识与工具的入口"
+  description="XCreator 是知识与工具的入口。从法律开始：中文法律与联合国安理会五常商务法律指南，每篇引用官方来源、定期复核。中英双语。"
+  lang="zh"
+  canonical="https://www.xcreator.org/"
+  alternateHref="https://www.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">XCreator · 知识与工具的入口</p>
+      <h1>知识与工具的<br /><span class="accent">入口</span></h1>
+      <p class="lede">
+        从法律开始，逐步覆盖每一个值得深耕的领域。每一篇文章都有官方来源、定期复核；每一个工具都先过合规审查。
+      </p>
+      <form class="search" onsubmit="return false" role="search">
+        <input
+          type="search"
+          placeholder="搜索法律条文、指南与工具…"
+          aria-label="站内搜索"
+        />
+        <button type="submit">搜索</button>
+      </form>
+      <p class="search-note">站内搜索即将上线，目前可直接浏览法律领域。</p>
+      <ul class="hero-meta">
+        <li><b>1</b> 个领域已上线</li>
+        <li><b>3</b> 篇指南已发布</li>
+        <li><b>每月</b> 复核更新</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="domains">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Domains · 领域</p>
+        <h2>一个领域一个子域名，各自深耕</h2>
+        <p>每个领域独立运营、独立优化，先过法律合规审查，再上线内容。</p>
+      </div>
+      <div class="cards">
+        <a class="card card-live" href="https://law.xcreator.org/zh/">
+          <span class="card-status">已上线 · Live</span>
+          <p class="card-code">LAW.XCREATOR.ORG</p>
+          <h3>法律 <span>Law</span></h3>
+          <p>
+            中国法律与联合国安理会五常商务法律：民法典、新《公司法》、个人信息保护法与数据出境。条文有出处，更新有记录。
+          </p>
+          <span class="card-cta">进入法律领域 →</span>
+        </a>
+        <div class="card card-soon">
+          <span class="card-status">筹备中</span>
+          <p class="card-code">FINANCE.XCREATOR.ORG</p>
+          <h3>金融 <span>Finance</span></h3>
+          <p>市场、制度与工具。涉及持牌与投资建议边界，上线前须先完成合规审查。</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+        <div class="card card-soon">
+          <span class="card-status">筹备中</span>
+          <p class="card-code">TECH.XCREATOR.ORG</p>
+          <h3>科技 <span>Technology</span></h3>
+          <p>技术、产品与工程实践。把真正跑通过的东西沉淀下来。</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+        <div class="card card-soon">
+          <span class="card-status">筹备中</span>
+          <p class="card-code">BUSINESS.XCREATOR.ORG</p>
+          <h3>商业 <span>Business</span></h3>
+          <p>创业、出海与公司经营。所有内容同样受法律合规约束。</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Latest · 最新更新</p>
+        <h2>最近发布</h2>
+      </div>
+      <ul class="updates">
+        {
+          updates.map((u) => (
+            <li>
+              <a href={u.href}>
+                <time datetime={u.date}>{u.date}</time>
+                <span class="tag">法律</span>
+                <span class="title">
+                  {u.title}
+                  <small>{u.sub}</small>
+                </span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">How we work · 我们怎么做内容</p>
+        <h2>慢工，但经得起查</h2>
+      </div>
+      <ul class="principles">
+        <li>
+          <span class="num">01</span>
+          <h3>来源可查</h3>
+          <p>关键事实只引官方文本与权威来源，每篇附来源链接；没有来源的文章不上线。</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>定期复核</h3>
+          <p>法律会修订，条文会过时。每篇文章标注最后复核日期，修订后 24–48 小时内出更新说明。</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>只给一般信息</h3>
+          <p>本站内容为一般法律信息，不构成法律意见；具体问题请咨询执业律师。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

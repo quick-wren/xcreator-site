@@ -1,0 +1,128 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  lang: "zh" | "en";
+  canonical: string;
+  alternateHref: string;
+  alternateLang: "zh" | "en";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, lang, canonical, alternateHref, alternateLang, jsonLd } =
+  Astro.props;
+
+const t = {
+  zh: {
+    navCn: "中国法",
+    navP5: "五常商务法",
+    navTools: "工具",
+    switchLabel: "EN",
+    switchHref: "/en/",
+    portalLink: "XCreator 门户",
+    footerNote:
+      "本站内容为一般法律信息，不构成法律意见；具体问题请咨询执业律师。条文以官方公布文本为准。",
+    footerRights: "© 2026 XCreator Law · 保留所有权利",
+  },
+  en: {
+    navCn: "Chinese Law",
+    navP5: "P5 Business Law",
+    navTools: "Tools",
+    switchLabel: "中文",
+    switchHref: "/zh/",
+    portalLink: "XCreator Portal",
+    footerNote:
+      "Content here is general legal information, not legal advice. For a specific matter, consult a licensed lawyer. The official published text governs.",
+    footerRights: "© 2026 XCreator Law · All rights reserved",
+  },
+}[lang];
+
+const homeHref = lang === "zh" ? "/zh/" : "/en/";
+const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={alternateLang === "zh" ? "zh-CN" : "en"}
+      href={alternateHref}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://law.xcreator.org/zh/"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="XCreator Law" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:locale"
+      content={lang === "zh" ? "zh_CN" : "en_US"}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    {
+      jsonLdArray.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={homeHref}>
+          <span class="brand-mark" aria-hidden="true">X</span>
+          <span class="brand-name">XCREATOR</span>
+          <span class="brand-law">LAW · {lang === "zh" ? "法律" : "Law"}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href={`/${lang}/#cn-law`}>{t.navCn}</a>
+          <a href={`/${lang}/#p5-law`}>{t.navP5}</a>
+          <a href={`/${lang}/#tools`}>{t.navTools}</a>
+        </nav>
+        <a
+          class="lang-switch"
+          href={t.switchHref}
+          lang={alternateLang === "zh" ? "zh-CN" : "en"}
+        >
+          {t.switchLabel}
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-note">{t.footerNote}</p>
+        <p class="footer-links">
+          <a href="https://www.xcreator.org/">{t.portalLink}</a>
+          <span aria-hidden="true">·</span>
+          <a href={homeHref}>
+            {lang === "zh" ? "法律首页" : "Law home"}
+          </a>
+        </p>
+        <p class="footer-rights">{t.footerRights}</p>
+      </div>
+    </footer>
+  </body>
+</html>

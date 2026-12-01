@@ -1,0 +1,168 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "XCreator",
+  alternateName: "XCreator — Knowledge and Tools Gateway",
+  url: "https://www.xcreator.org/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "One gateway to knowledge and tools. Starting with law: Chinese law and the business law of the five permanent members of the UN Security Council, every article citing official sources and reviewed on a schedule.",
+};
+
+const updates = [
+  {
+    date: "2026-12-01",
+    title: "Overview of the Contract Book of the Civil Code",
+    sub: "Formation, validity, performance and breach of contract · Book III",
+    href: "https://law.xcreator.org/en/cn/civil-code-contract/",
+  },
+  {
+    date: "2026-12-01",
+    title: "Key Points of the Revised Company Law (2023)",
+    sub: "Five-year capital deadline, accelerated contributions, audit committees, shareholder rights",
+    href: "https://law.xcreator.org/en/cn/company-law-2023/",
+  },
+  {
+    date: "2026-12-01",
+    title: "PIPL and Cross-Border Data Transfer",
+    sub: "Three transfer routes and the 2024 cross-border data rules",
+    href: "https://law.xcreator.org/en/cn/pipl-cross-border/",
+  },
+];
+---
+
+<Base
+  title="XCreator — One Gateway to Knowledge and Tools"
+  description="XCreator is one gateway to knowledge and tools. Starting with law: Chinese law and the business law of the five permanent members of the UN Security Council, every article citing official sources and reviewed on a schedule. Bilingual (Chinese / English)."
+  lang="en"
+  canonical="https://www.xcreator.org/en/"
+  alternateHref="https://www.xcreator.org/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">XCreator · One Gateway</p>
+      <h1>One gateway to<br /><span class="accent">knowledge &amp; tools</span></h1>
+      <p class="lede">
+        Starting with law, expanding one field at a time — each worth going
+        deep on. Every article cites official sources and is reviewed on a
+        schedule; every tool passes a compliance review first.
+      </p>
+      <form class="search" onsubmit="return false" role="search">
+        <input
+          type="search"
+          placeholder="Search statutes, guides and tools…"
+          aria-label="Site search"
+        />
+        <button type="submit">Search</button>
+      </form>
+      <p class="search-note">Site search is coming soon — browse the Law domain for now.</p>
+      <ul class="hero-meta">
+        <li><b>1</b> domain live</li>
+        <li><b>3</b> guides published</li>
+        <li>Reviewed <b>monthly</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="domains">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Domains</p>
+        <h2>One subdomain per field, each done properly</h2>
+        <p>Each domain is run and optimised independently — and passes a legal compliance review before it goes live.</p>
+      </div>
+      <div class="cards">
+        <a class="card card-live" href="https://law.xcreator.org/en/">
+          <span class="card-status">Live · 已上线</span>
+          <p class="card-code">LAW.XCREATOR.ORG</p>
+          <h3>Law <span>法律</span></h3>
+          <p>
+            Chinese law and the business law of the five permanent members of
+            the UN Security Council: the Civil Code, the new Company Law, and
+            PIPL with cross-border data transfer. Every provision sourced,
+            every update logged.
+          </p>
+          <span class="card-cta">Enter the Law domain →</span>
+        </a>
+        <div class="card card-soon">
+          <span class="card-status">Coming soon</span>
+          <p class="card-code">FINANCE.XCREATOR.ORG</p>
+          <h3>Finance <span>金融</span></h3>
+          <p>Markets, systems and tools. Licensing and investment-advice boundaries must clear compliance review first.</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+        <div class="card card-soon">
+          <span class="card-status">Coming soon</span>
+          <p class="card-code">TECH.XCREATOR.ORG</p>
+          <h3>Technology <span>科技</span></h3>
+          <p>Technology, products and engineering practice — only what has actually been built and run.</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+        <div class="card card-soon">
+          <span class="card-status">Coming soon</span>
+          <p class="card-code">BUSINESS.XCREATOR.ORG</p>
+          <h3>Business <span>商业</span></h3>
+          <p>Starting up, going global and running a company — under the same legal compliance constraints.</p>
+          <span class="card-cta">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Latest</p>
+        <h2>Recently published</h2>
+      </div>
+      <ul class="updates">
+        {
+          updates.map((u) => (
+            <li>
+              <a href={u.href}>
+                <time datetime={u.date}>{u.date}</time>
+                <span class="tag">Law</span>
+                <span class="title">
+                  {u.title}
+                  <small>{u.sub}</small>
+                </span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">How we work</p>
+        <h2>Slow work that stands up to scrutiny</h2>
+      </div>
+      <ul class="principles">
+        <li>
+          <span class="num">01</span>
+          <h3>Sources you can check</h3>
+          <p>Key facts cite official texts and authoritative sources only, with links in every article. No source, no publish.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>Reviewed on a schedule</h3>
+          <p>Laws get amended and provisions go stale. Every article carries a last-reviewed date, with update notes within 24–48 hours of major revisions.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>General information only</h3>
+          <p>Content here is general legal information, not legal advice. For a specific matter, consult a licensed lawyer.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

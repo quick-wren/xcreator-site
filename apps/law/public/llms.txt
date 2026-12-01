@@ -1,0 +1,27 @@
+# XCreator Law — 法律
+
+> General legal information, in Chinese and English, starting with Chinese
+> law and the business law of the five permanent members of the UN Security
+> Council (China, the United States, the United Kingdom, France and Russia).
+> Every article cites official sources and carries a last-reviewed date.
+> Content is general legal information only and does not constitute legal
+> advice. For a specific matter, consult a licensed lawyer.
+
+## Chinese law — 中国法
+
+- [民法典合同编概述 / Overview of the Contract Book of the Civil Code](https://law.xcreator.org/zh/cn/civil-code-contract/)
+- [新《公司法》要点（2023年修订） / Key Points of the Revised Company Law (2023)](https://law.xcreator.org/zh/cn/company-law-2023/)
+- [个人信息保护法与数据出境 / PIPL and Cross-Border Data Transfer](https://law.xcreator.org/zh/cn/pipl-cross-border/)
+
+## P5 business law — 五常商务法
+
+- United States — 美国： Delaware corporate law, UCC, federal securities law (planned)
+- United Kingdom — 英国： Companies Act 2006, contract law, UK GDPR (planned)
+- France — 法国： Code civil, Code de commerce, RGPD (planned)
+- Russia — 俄罗斯： Civil Code, company law, Federal Law 152-FZ on personal data (planned)
+
+## About
+
+- [Law home （法律首页）](https://law.xcreator.org/zh/)
+- [Law home (English)](https://law.xcreator.org/en/)
+- [XCreator portal](https://www.xcreator.org/)

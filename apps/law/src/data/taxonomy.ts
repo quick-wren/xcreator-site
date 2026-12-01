@@ -1,0 +1,258 @@
+// Law taxonomy: the full planned index for the law home pages.
+// `slug` is null for planned articles (no page yet); live articles link
+// to /<lang>/cn/<slug>/.
+
+export type Lang = "zh" | "en";
+
+export interface LText {
+  zh: string;
+  en: string;
+}
+
+export interface TaxonomyItem {
+  slug: string | null;
+  title: LText;
+}
+
+export interface TaxonomyGroup {
+  heading: LText;
+  intro: LText;
+  items: TaxonomyItem[];
+}
+
+export interface TaxonomySection {
+  id: string;
+  heading: LText;
+  intro: LText;
+  groups: TaxonomyGroup[];
+}
+
+export const taxonomy: TaxonomySection[] = [
+  {
+    id: "cn-law",
+    heading: { zh: "中国法", en: "Chinese Law" },
+    intro: {
+      zh: "以《中华人民共和国民法典》为基础，按法律部门整理中国现行主要法律。先做法商事与数据两条主线，再逐步补齐。",
+      en: "Chinese law, organised by branch, starting from the Civil Code. Company & commercial law and data law come first; the rest follows.",
+    },
+    groups: [
+      {
+        heading: { zh: "民法典", en: "Civil Code" },
+        intro: {
+          zh: "2020 年通过，2021 年 1 月 1 日施行，共七编 1260 条。",
+          en: "Adopted in 2020, in force 1 January 2021; seven books, 1,260 articles.",
+        },
+        items: [
+          {
+            slug: "civil-code-contract",
+            title: { zh: "民法典合同编概述", en: "Contract Book — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "民法典物权编概述", en: "Property Rights Book — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "民法典侵权责任编概述", en: "Tort Liability Book — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "民法典人格权编概述", en: "Personality Rights Book — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "民法典婚姻家庭编概述", en: "Marriage and Family Book — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "公司法与商事", en: "Company & Commercial Law" },
+        intro: {
+          zh: "公司、证券与市场秩序。",
+          en: "Companies, securities and market order.",
+        },
+        items: [
+          {
+            slug: "company-law-2023",
+            title: {
+              zh: "新《公司法》要点（2023 年修订）",
+              en: "Revised Company Law (2023) — Key Points",
+            },
+          },
+          {
+            slug: null,
+            title: { zh: "证券法概述", en: "Securities Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "反不正当竞争法概述", en: "Anti-Unfair Competition Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "电子商务法概述", en: "E-Commerce Law — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "数据与网络", en: "Data & Internet" },
+        intro: {
+          zh: "个人信息、数据安全与网络安全三部曲。",
+          en: "Personal information, data security and cybersecurity.",
+        },
+        items: [
+          {
+            slug: "pipl-cross-border",
+            title: {
+              zh: "个人信息保护法与数据出境",
+              en: "PIPL and Cross-Border Data Transfer",
+            },
+          },
+          {
+            slug: null,
+            title: { zh: "数据安全法概述", en: "Data Security Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "网络安全法概述", en: "Cybersecurity Law — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "劳动与社会", en: "Labour & Social" },
+        intro: { zh: "用工与劳动者保护。", en: "Employment and worker protection." },
+        items: [
+          {
+            slug: null,
+            title: { zh: "劳动法概述", en: "Labour Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "劳动合同法概述", en: "Labour Contract Law — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "刑法与合规", en: "Criminal & Compliance" },
+        intro: { zh: "经济犯罪与行政合规。", en: "Economic crime and administrative compliance." },
+        items: [
+          {
+            slug: null,
+            title: { zh: "经济犯罪概述", en: "Economic Crime — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "行政处罚法概述", en: "Administrative Penalty Law — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "涉外法律", en: "Foreign-Related Law" },
+        intro: { zh: "外资、贸易与涉外管制。", en: "Foreign investment, trade and controls." },
+        items: [
+          {
+            slug: null,
+            title: { zh: "外商投资法概述", en: "Foreign Investment Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "反外国制裁法概述", en: "Anti-Foreign Sanctions Law — Overview" },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "p5-law",
+    heading: { zh: "五常商务法", en: "P5 Business Law" },
+    intro: {
+      zh: "联合国安理会五个常任理事国的商务相关法律概览，供跨境对比参考。以外文官方文本为准，中文为译述。",
+      en: "Business-law overviews for the five permanent members of the UN Security Council, for cross-border comparison. The original-language official text governs; Chinese is a rendering.",
+    },
+    groups: [
+      {
+        heading: { zh: "美国", en: "United States" },
+        intro: {
+          zh: "联邦与州两级立法，商事以特拉华州最为重要。",
+          en: "Federal and state law; Delaware dominates corporate practice.",
+        },
+        items: [
+          {
+            slug: null,
+            title: { zh: "特拉华公司法概述", en: "Delaware Corporate Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "统一商法典：合同与销售", en: "UCC — Contracts and Sales" },
+          },
+          {
+            slug: null,
+            title: { zh: "联邦证券法概述", en: "Federal Securities Law — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "英国", en: "United Kingdom" },
+        intro: {
+          zh: "普通法传统，脱欧后规则仍在演变。",
+          en: "Common-law tradition; post-Brexit rules still evolving.",
+        },
+        items: [
+          {
+            slug: null,
+            title: { zh: "《2006 年公司法》概述", en: "Companies Act 2006 — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "合同法概述", en: "Contract Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "UK GDPR 概述", en: "UK GDPR — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "法国", en: "France" },
+        intro: {
+          zh: "成文法传统，欧盟规则直接适用。",
+          en: "Civil-law tradition; EU rules apply directly.",
+        },
+        items: [
+          {
+            slug: null,
+            title: { zh: "《民法典》概述", en: "Code civil — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "《商法典》概述", en: "Code de commerce — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "RGPD（欧盟数据法）概述", en: "RGPD / GDPR — Overview" },
+          },
+        ],
+      },
+      {
+        heading: { zh: "俄罗斯", en: "Russia" },
+        intro: {
+          zh: "成文法传统，数据本地化要求严格。",
+          en: "Civil-law tradition; strict data-localisation rules.",
+        },
+        items: [
+          {
+            slug: null,
+            title: { zh: "《民法典》概述", en: "Civil Code — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "公司法概述", en: "Company Law — Overview" },
+          },
+          {
+            slug: null,
+            title: { zh: "152-FZ 个人数据法概述", en: "Federal Law 152-FZ on Personal Data" },
+          },
+        ],
+      },
+    ],
+  },
+];
