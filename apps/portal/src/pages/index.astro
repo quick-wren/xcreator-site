@@ -9,10 +9,52 @@ const jsonLd = {
   url: "https://www.xcreator.org/",
   inLanguage: ["zh-CN", "en"],
   description:
-    "XCreator 深耕每一个值得做的领域：法律与科技。前沿技术每日快讯与中国法律指南，每篇引用来源、定期复核。",
+    "XCreator 深耕每一个值得做的领域：法律、金融、科技与商业。前沿技术每日快讯、中国法律指南与金融商业简报，每篇引用来源、定期复核。",
 };
 
 const updates = [
+  {
+    date: "2026-12-02",
+    title: "美联储联邦基金利率：它是什么、怎么定、为什么重要",
+    sub: "目标区间 3.75–4.00%，FOMC 机制与传导路径",
+    href: "https://finance.xcreator.org/zh/brief/fed-funds-rate/",
+    tag: "金融",
+  },
+  {
+    date: "2026-12-02",
+    title: "LPR（贷款市场报价利率）是怎么来的",
+    sub: "1 年期 3.0%、5 年期以上 3.5%，连续 18 个月未变",
+    href: "https://finance.xcreator.org/zh/brief/lpr-explained/",
+    tag: "金融",
+  },
+  {
+    date: "2026-12-02",
+    title: "存款保险：中美对比",
+    sub: "中国 50 万元与美国 FDIC 25 万美元，保障范围与偿付规则",
+    href: "https://finance.xcreator.org/zh/brief/deposit-insurance/",
+    tag: "金融",
+  },
+  {
+    date: "2026-12-02",
+    title: "读懂财报三张表",
+    sub: "资产负债表、利润表与现金流量表，SEC 投资者指南",
+    href: "https://business.xcreator.org/zh/brief/reading-financial-statements/",
+    tag: "商业",
+  },
+  {
+    date: "2026-12-02",
+    title: "初创公司融资轮次",
+    sub: "SAFE、优先股与稀释：Carta 2026 年 7 月中位数",
+    href: "https://business.xcreator.org/zh/brief/startup-funding-rounds/",
+    tag: "商业",
+  },
+  {
+    date: "2026-12-02",
+    title: "香港公司注册与运营基础",
+    sub: "注册费 3,895 港元，利得税两级制 8.25% / 16.5%",
+    href: "https://business.xcreator.org/zh/brief/hong-kong-company/",
+    tag: "商业",
+  },
   {
     date: "2026-12-02",
     title: "2026-12-02 科技每日快讯",
@@ -46,7 +88,7 @@ const updates = [
 
 <Base
   title="XCreator — 知之深，行之远"
-  description="XCreator 深耕每一个值得做的领域：法律与科技。前沿技术每日快讯与中国法律指南，每篇引用来源、定期复核。中英双语。"
+  description="XCreator 深耕每一个值得做的领域：法律、金融、科技与商业。前沿技术每日快讯、中国法律指南与金融商业简报，每篇引用来源、定期复核。中英双语。"
   lang="zh"
   canonical="https://www.xcreator.org/"
   alternateHref="https://www.xcreator.org/en/"
@@ -68,10 +110,10 @@ const updates = [
         />
         <button type="submit">搜索</button>
       </form>
-      <p class="search-note">站内搜索即将上线，目前可直接浏览法律领域。</p>
+      <p class="search-note">站内搜索即将上线，目前可直接浏览各领域。</p>
       <ul class="hero-meta">
-        <li><b>2</b> 个领域已上线</li>
-        <li><b>3</b> 篇指南已发布</li>
+        <li><b>4</b> 个领域已上线</li>
+        <li><b>10</b> 篇内容已发布</li>
         <li><b>每日</b> 科技快讯</li>
         <li><b>每月</b> 复核更新</li>
       </ul>
@@ -95,13 +137,13 @@ const updates = [
           </p>
           <span class="card-cta">进入法律领域 →</span>
         </a>
-        <div class="card card-soon">
-          <span class="card-status">筹备中</span>
+        <a class="card card-live" href="https://finance.xcreator.org/zh/">
+          <span class="card-status">已上线 · Live</span>
           <p class="card-code">FINANCE.XCREATOR.ORG</p>
           <h3>金融 <span>Finance</span></h3>
-          <p>市场、制度与工具。涉及持牌与投资建议边界，上线前须先完成合规审查。</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>利率、存款保障与金融制度：美联储利率机制、LPR 与存款保险。每篇引用权威来源，只讲一般金融知识，不给投资建议。</p>
+          <span class="card-cta">进入金融领域 →</span>
+        </a>
         <a class="card card-live" href="https://tech.xcreator.org/zh/">
           <span class="card-status">已上线 · Live</span>
           <p class="card-code">TECH.XCREATOR.ORG</p>
@@ -109,13 +151,13 @@ const updates = [
           <p>前沿技术每日快讯：模型、论文、榜单与工程实践，每条都有来源；只写核实过的东西。</p>
           <span class="card-cta">进入科技领域 →</span>
         </a>
-        <div class="card card-soon">
-          <span class="card-status">筹备中</span>
+        <a class="card card-live" href="https://business.xcreator.org/zh/">
+          <span class="card-status">已上线 · Live</span>
           <p class="card-code">BUSINESS.XCREATOR.ORG</p>
           <h3>商业 <span>Business</span></h3>
-          <p>创业、出海与公司经营。所有内容同样受法律合规约束。</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>创业、财报与公司运营：读懂三张表、融资轮次与香港公司注册。每篇引用权威来源，只讲一般商业知识。</p>
+          <span class="card-cta">进入商业领域 →</span>
+        </a>
       </div>
     </div>
   </section>

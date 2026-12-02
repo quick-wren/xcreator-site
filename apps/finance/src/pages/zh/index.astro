@@ -1,0 +1,173 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const briefs = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.title < b.data.title ? -1 : 1));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Finance — 金融",
+  url: "https://finance.xcreator.org/zh/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "一般金融知识：利率、存款保障与金融制度。每篇引用权威来源，数字以官方公布为准；只讲知识，不给投资建议。",
+};
+---
+
+<Base
+  title="XCreator Finance — 金融 | 利率、存款保障与金融制度"
+  description="一般金融知识：利率、存款保障与金融制度。每篇引用权威来源，数字以官方公布为准；只讲知识，不给投资建议。中英双语。"
+  lang="zh"
+  canonical="https://finance.xcreator.org/zh/"
+  alternateHref="https://finance.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="finance-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · 金融</p>
+      <h1>把钱的规则<br /><strong>讲清楚</strong></h1>
+      <p class="lede">
+        利率怎么定、存款有多安全、金融制度如何运转。只讲一般金融知识，每篇引用权威来源，数字以官方公布为准；不推荐个股，不给投资建议。
+      </p>
+      <ul class="hero-meta">
+        <li><b>3</b> 篇首批简报</li>
+        <li><b>5</b> 个官方来源</li>
+        <li><b>中英</b> 双语</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="key-numbers">
+      <h2>关键数字 <span>Key numbers</span></h2>
+      <p class="section-intro">
+        截至 2026-12-02 的官方公布数字。利率会变，实时数字以官方页面为准。
+      </p>
+      <table class="key-table">
+        <thead>
+          <tr><th>指标</th><th>数值</th><th>截至</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.federalreserve.gov/fomc/fundsrate.htm" target="_blank" rel="noopener noreferrer">美联储联邦基金目标利率</a></td>
+            <td class="num">3.75–4.00%</td>
+            <td>2026-09-17</td>
+          </tr>
+          <tr>
+            <td><a href="https://finance.eastmoney.com/a/202611203935907656.html" target="_blank" rel="noopener noreferrer">LPR 1 年期</a></td>
+            <td class="num">3.0%</td>
+            <td>2026-11-20</td>
+          </tr>
+          <tr>
+            <td><a href="https://finance.eastmoney.com/a/202611203935907656.html" target="_blank" rel="noopener noreferrer">LPR 5 年期以上</a></td>
+            <td class="num">3.5%</td>
+            <td>2026-11-20</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.gov.cn/guowuyuan/2015-03/31/content_2840880.htm" target="_blank" rel="noopener noreferrer">中国存款保险最高偿付限额</a></td>
+            <td class="num">人民币 50 万元</td>
+            <td>2015-05-01 施行</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance" target="_blank" rel="noopener noreferrer">美国 FDIC 标准保险额度</a></td>
+            <td class="num">25 万美元</td>
+            <td>现行</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">表格数字为 2026-12-02 复核时的官方公布值；决策前请以来源链接的实时页面为准。</p>
+    </section>
+
+    <section class="home-section" id="briefs">
+      <h2>金融简报 <span>Briefs</span></h2>
+      <p class="section-intro">
+        每篇一个主题：先讲它是什么、怎么运转，再讲它为什么重要。事实以来源链接的原文为准。
+      </p>
+      <ul class="brief-list">
+        {
+          briefs.map((b) => (
+            <li>
+              <a href={`/${lang}/brief/${b.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`}>
+                <span class="tag">{b.data.category}</span>
+                <span class="title">
+                  {b.data.title}
+                  <small>{b.data.description}</small>
+                </span>
+                <time datetime={b.data.reviewedDate}>{b.data.reviewedDate}</time>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="planned">
+      <h2>筹备中 <span>Planned</span></h2>
+      <p class="section-intro">
+        下一批简报的主题。只上核实过的内容，不赶工。
+      </p>
+      <div class="planned-grid">
+        <div class="planned-card">
+          <span class="tag-planned">筹备中</span>
+          <h3>通胀与 CPI 怎么读</h3>
+          <p>居民消费价格指数的构成、同比与环比的区别，以及它与利率的关系。</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag-planned">筹备中</span>
+          <h3>汇率基础：中间价与离岸价</h3>
+          <p>人民币汇率的形成机制、在岸与离岸市场的区别、常见误解。</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag-planned">筹备中</span>
+          <h3>债券入门：收益率与价格</h3>
+          <p>为什么利率涨、债券价格跌；国债收益率曲线的含义。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>官方来源 <span>Official sources</span></h2>
+      <p class="section-intro">
+        本站简报的事实只引这些机构的原文或权威财经媒体的报道。
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer">
+            美联储 Federal Reserve
+            <small>联邦基金利率、FOMC 会议与货币政策</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">
+            中国人民银行 PBC
+            <small>LPR、货币政策报告与利率政策</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.fdic.gov/" target="_blank" rel="noopener noreferrer">
+            美国联邦存款保险公司 FDIC
+            <small>存款保险额度与保障规则</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.cn/" target="_blank" rel="noopener noreferrer">
+            中国政府网
+            <small>《存款保险条例》等法规原文</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.sec.gov/" target="_blank" rel="noopener noreferrer">
+            美国证券交易委员会 SEC
+            <small>投资者教育与上市公司信息披露</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

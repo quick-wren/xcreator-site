@@ -1,0 +1,139 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const briefs = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.title < b.data.title ? -1 : 1));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Business — 商业",
+  url: "https://business.xcreator.org/zh/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "一般商业知识：读懂财报、融资轮次与公司注册运营。每篇引用权威来源，数字以官方公布为准；只讲知识，不承诺商业结果。",
+};
+---
+
+<Base
+  title="XCreator Business — 商业 | 财报、融资与公司运营"
+  description="一般商业知识：读懂财报、融资轮次与公司注册运营。每篇引用权威来源，数字以官方公布为准；只讲知识，不承诺商业结果。中英双语。"
+  lang="zh"
+  canonical="https://business.xcreator.org/zh/"
+  alternateHref="https://business.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · 商业</p>
+      <h1>把生意的基本功<br /><span>做成清单</span></h1>
+      <p class="lede">
+        读懂财报、理解融资轮次、办好一家公司。只讲一般商业知识，每篇引用权威来源，数字以官方公布为准；不承诺任何商业结果。
+      </p>
+      <ul class="hero-meta">
+        <li><b>3</b> 篇首批简报</li>
+        <li><b>6</b> 个官方来源</li>
+        <li><b>中英</b> 双语</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="briefs">
+      <h2>商业简报 <span>Briefs</span></h2>
+      <p class="section-intro">
+        每篇一个主题：先讲它是什么、怎么运转，再讲它为什么重要。事实以来源链接的原文为准。
+      </p>
+      <ul class="brief-list">
+        {
+          briefs.map((b) => (
+            <li>
+              <a href={`/${lang}/brief/${b.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`}>
+                <span class="tag">{b.data.category}</span>
+                <span class="title">
+                  {b.data.title}
+                  <small>{b.data.description}</small>
+                </span>
+                <time datetime={b.data.reviewedDate}>{b.data.reviewedDate}</time>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="guides">
+      <h2>经营指南 <span>Playbooks</span></h2>
+      <p class="section-intro">
+        下一批简报的主题。只上核实过的内容，不赶工。
+      </p>
+      <div class="guides-grid">
+        <div class="guide-card tint-peach">
+          <span class="tag-planned">筹备中</span>
+          <h3>公司章程怎么读</h3>
+          <p>章程里的关键条款：股权结构、表决权、董事会与股东权利。</p>
+        </div>
+        <div class="guide-card tint-mint">
+          <span class="tag-planned">筹备中</span>
+          <h3>商标注册基础</h3>
+          <p>商标的类别、检索与申请流程，以及常见的驳回原因。</p>
+        </div>
+        <div class="guide-card tint-sky">
+          <span class="tag-planned">筹备中</span>
+          <h3>跨境电商合规要点</h3>
+          <p>平台规则、税务与数据合规：先知道红线，再谈增长。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>官方来源 <span>Official sources</span></h2>
+      <p class="section-intro">
+        本站简报的事实只引这些机构的原文或权威商业媒体的报道。
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank" rel="noopener noreferrer">
+            美国 SEC · 财报入门指南
+            <small>资产负债表、利润表与现金流量表的官方解读</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ycombinator.com/library/6m-safe-user-guide" target="_blank" rel="noopener noreferrer">
+            Y Combinator · SAFE 指南
+            <small>初创融资工具 SAFE 的机制与注意事项</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.hk/tc/residents/taxes/taxfiling/taxrates/profitsrates.htm" target="_blank" rel="noopener noreferrer">
+            香港政府一站通 · 利得税税率
+            <small>香港利得税两级制税率官方说明</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ird.gov.hk/chs/faq/2tr.htm" target="_blank" rel="noopener noreferrer">
+            香港税务局 · 两级制利得税
+            <small>两级制利得税的常见问题官方解答</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.investhk.gov.hk/zh-hk/why-hong-kong/low-simple-and-competitive-tax-system/" target="_blank" rel="noopener noreferrer">
+            投资推广署 InvestHK
+            <small>香港低税制、简单税制的官方介绍</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.nvca.org/" target="_blank" rel="noopener noreferrer">
+            美国国家风险投资协会 NVCA
+            <small>风险投资标准法律文件（模型文件）</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

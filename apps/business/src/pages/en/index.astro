@@ -1,0 +1,139 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const briefs = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.title < b.data.title ? -1 : 1));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Business — Business",
+  url: "https://business.xcreator.org/en/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "General business knowledge: reading financial statements, funding rounds and incorporating a company. Every brief cites authoritative sources; figures are as officially published. Knowledge only — no promised outcomes.",
+};
+---
+
+<Base
+  title="XCreator Business — Business | Financial Statements, Funding and Incorporation"
+  description="General business knowledge: reading financial statements, funding rounds and incorporating a company. Every brief cites authoritative sources; figures are as officially published. Knowledge only — no promised outcomes. Bilingual."
+  lang="en"
+  canonical="https://business.xcreator.org/en/"
+  alternateHref="https://business.xcreator.org/zh/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · Business</p>
+      <h1>Business basics,<br /><span>turned into checklists</span></h1>
+      <p class="lede">
+        Reading financial statements, understanding funding rounds, and setting up a company properly. General business knowledge only: every brief cites authoritative sources, figures are as officially published. No promised outcomes.
+      </p>
+      <ul class="hero-meta">
+        <li><b>3</b> briefs at launch</li>
+        <li><b>6</b> official sources</li>
+        <li><b>Bilingual</b> zh / en</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="briefs">
+      <h2>Briefs <span>商业简报</span></h2>
+      <p class="section-intro">
+        One topic per brief: what it is, how it works, and why it matters. Facts are as stated in the linked original sources.
+      </p>
+      <ul class="brief-list">
+        {
+          briefs.map((b) => (
+            <li>
+              <a href={`/${lang}/brief/${b.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`}>
+                <span class="tag">{b.data.category}</span>
+                <span class="title">
+                  {b.data.title}
+                  <small>{b.data.description}</small>
+                </span>
+                <time datetime={b.data.reviewedDate}>{b.data.reviewedDate}</time>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="guides">
+      <h2>Playbooks <span>经营指南</span></h2>
+      <p class="section-intro">
+        Topics for the next batch of briefs. We publish only what we have verified — no rushing.
+      </p>
+      <div class="guides-grid">
+        <div class="guide-card tint-peach">
+          <span class="tag-planned">Planned</span>
+          <h3>How to read articles of association</h3>
+          <p>The clauses that matter: share structure, voting rights, the board, and shareholder rights.</p>
+        </div>
+        <div class="guide-card tint-mint">
+          <span class="tag-planned">Planned</span>
+          <h3>Trademark registration basics</h3>
+          <p>Classes, searches, the application process, and the common reasons for refusal.</p>
+        </div>
+        <div class="guide-card tint-sky">
+          <span class="tag-planned">Planned</span>
+          <h3>Cross-border e-commerce compliance</h3>
+          <p>Platform rules, tax and data compliance: know the red lines before chasing growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>Official sources <span>官方来源</span></h2>
+      <p class="section-intro">
+        Our briefs cite only these institutions' original publications or reporting from authoritative business press.
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://www.sec.gov/investor/pubs/begfinstmtguide.htm" target="_blank" rel="noopener noreferrer">
+            U.S. SEC — Beginner's Guide to Financial Statements
+            <small>The official explainer of balance sheets, income statements and cash flow statements</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ycombinator.com/library/6m-safe-user-guide" target="_blank" rel="noopener noreferrer">
+            Y Combinator — SAFE User Guide
+            <small>How the SAFE works and what to watch for in early-stage fundraising</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.hk/tc/residents/taxes/taxfiling/taxrates/profitsrates.htm" target="_blank" rel="noopener noreferrer">
+            GovHK — Profits Tax Rates
+            <small>The official two-tier profits tax rates for Hong Kong</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.ird.gov.hk/chs/faq/2tr.htm" target="_blank" rel="noopener noreferrer">
+            Inland Revenue Department — Two-tiered Profits Tax
+            <small>The official FAQ on Hong Kong's two-tiered profits tax</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.investhk.gov.hk/zh-hk/why-hong-kong/low-simple-and-competitive-tax-system/" target="_blank" rel="noopener noreferrer">
+            InvestHK
+            <small>The official introduction to Hong Kong's low, simple tax system</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.nvca.org/" target="_blank" rel="noopener noreferrer">
+            NVCA — National Venture Capital Association
+            <small>The model legal documents for venture capital financings</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

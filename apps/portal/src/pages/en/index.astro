@@ -9,10 +9,52 @@ const jsonLd = {
   url: "https://www.xcreator.org/",
   inLanguage: ["zh-CN", "en"],
   description:
-    "XCreator goes deep in every field worth doing: law and technology. A daily frontier-tech digest plus Chinese law guides, every piece sourced and reviewed on a schedule.",
+    "XCreator goes deep in every field worth doing: law, finance, technology and business. A daily frontier-tech digest, Chinese law guides and finance & business briefs, every piece sourced and reviewed on a schedule.",
 };
 
 const updates = [
+  {
+    date: "2026-12-02",
+    title: "The Federal Funds Rate: What It Is, How It Is Set, and Why It Matters",
+    sub: "Target range 3.75–4.00%, the FOMC mechanism and transmission",
+    href: "https://finance.xcreator.org/en/brief/fed-funds-rate/",
+    tag: "Finance",
+  },
+  {
+    date: "2026-12-02",
+    title: "How the Loan Prime Rate (LPR) Works",
+    sub: "1-year 3.0%, over 5 years 3.5%, unchanged for 18 months",
+    href: "https://finance.xcreator.org/en/brief/lpr-explained/",
+    tag: "Finance",
+  },
+  {
+    date: "2026-12-02",
+    title: "Deposit Insurance: China vs the United States",
+    sub: "RMB 500,000 vs the FDIC's $250,000 — coverage and repayment",
+    href: "https://finance.xcreator.org/en/brief/deposit-insurance/",
+    tag: "Finance",
+  },
+  {
+    date: "2026-12-02",
+    title: "Reading Financial Statements: The Three Core Statements",
+    sub: "Balance sheet, income statement and cash flow, from the SEC guide",
+    href: "https://business.xcreator.org/en/brief/reading-financial-statements/",
+    tag: "Business",
+  },
+  {
+    date: "2026-12-02",
+    title: "Startup Funding Rounds",
+    sub: "SAFEs, preferred stock and dilution — Carta medians, July 2026",
+    href: "https://business.xcreator.org/en/brief/startup-funding-rounds/",
+    tag: "Business",
+  },
+  {
+    date: "2026-12-02",
+    title: "Incorporating and Running a Company in Hong Kong",
+    sub: "HK$3,895 in government fees; two-tier profits tax 8.25% / 16.5%",
+    href: "https://business.xcreator.org/en/brief/hong-kong-company/",
+    tag: "Business",
+  },
   {
     date: "2026-12-02",
     title: "Daily Tech Digest — 2026-12-02",
@@ -46,7 +88,7 @@ const updates = [
 
 <Base
   title="XCreator — Know Deeply, Go Further"
-  description="XCreator goes deep in every field worth doing: law and technology. A daily frontier-tech digest plus Chinese law guides, every piece sourced and reviewed on a schedule. Bilingual (Chinese / English)."
+  description="XCreator goes deep in every field worth doing: law, finance, technology and business. A daily frontier-tech digest, Chinese law guides and finance & business briefs, every piece sourced and reviewed on a schedule. Bilingual (Chinese / English)."
   lang="en"
   canonical="https://www.xcreator.org/en/"
   alternateHref="https://www.xcreator.org/"
@@ -70,10 +112,10 @@ const updates = [
         />
         <button type="submit">Search</button>
       </form>
-      <p class="search-note">Site search is coming soon — browse the Law domain for now.</p>
+      <p class="search-note">Site search is coming soon — browse the domains below for now.</p>
       <ul class="hero-meta">
-        <li><b>2</b> domains live</li>
-        <li><b>3</b> guides published</li>
+        <li><b>4</b> domains live</li>
+        <li><b>10</b> pieces published</li>
         <li><b>Daily</b> tech digest</li>
         <li>Reviewed <b>monthly</b></li>
       </ul>
@@ -100,13 +142,13 @@ const updates = [
           </p>
           <span class="card-cta">Enter the Law domain →</span>
         </a>
-        <div class="card card-soon">
-          <span class="card-status">Coming soon</span>
+        <a class="card card-live" href="https://finance.xcreator.org/en/">
+          <span class="card-status">Live · 已上线</span>
           <p class="card-code">FINANCE.XCREATOR.ORG</p>
           <h3>Finance <span>金融</span></h3>
-          <p>Markets, systems and tools. Licensing and investment-advice boundaries must clear compliance review first.</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>Rates, deposit protection and how the financial system works: the Fed funds rate, the LPR and deposit insurance. Every brief sourced; general knowledge only, no investment advice.</p>
+          <span class="card-cta">Enter the Finance domain →</span>
+        </a>
         <a class="card card-live" href="https://tech.xcreator.org/en/">
           <span class="card-status">Live · 已上线</span>
           <p class="card-code">TECH.XCREATOR.ORG</p>
@@ -114,13 +156,13 @@ const updates = [
           <p>A daily digest of frontier technology: models, papers, leaderboards and engineering practice, every item sourced.</p>
           <span class="card-cta">Enter the Technology domain →</span>
         </a>
-        <div class="card card-soon">
-          <span class="card-status">Coming soon</span>
+        <a class="card card-live" href="https://business.xcreator.org/en/">
+          <span class="card-status">Live · 已上线</span>
           <p class="card-code">BUSINESS.XCREATOR.ORG</p>
           <h3>Business <span>商业</span></h3>
-          <p>Starting up, going global and running a company — under the same legal compliance constraints.</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>Starting up, reading financial statements and running a company: the three core statements, funding rounds and incorporating in Hong Kong. Every brief sourced; general knowledge only.</p>
+          <span class="card-cta">Enter the Business domain →</span>
+        </a>
       </div>
     </div>
   </section>

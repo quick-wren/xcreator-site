@@ -1,0 +1,271 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import Base from "./Base.astro";
+
+interface Props {
+  entry: CollectionEntry<"briefs">;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const lang = d.lang;
+const slug = entry.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "");
+const altLang = lang === "zh" ? "en" : "zh";
+const canonical = `https://finance.xcreator.org/${lang}/brief/${slug}/`;
+const alternateHref = `https://finance.xcreator.org/${altLang}/brief/${slug}/`;
+const homeHref = lang === "zh" ? "/zh/" : "/en/";
+
+const t = {
+  zh: {
+    home: "首页",
+    briefs: "金融简报",
+    toc: "本页目录",
+    metaTitle: "条目信息",
+    jurisdiction: "适用国家 / 地区",
+    topic: "主题",
+    version: "版本",
+    effective: "数据截至",
+    reviewed: "最后复核",
+    disclaimerTitle: "免责声明",
+    disclaimer:
+      "本站内容为一般金融知识，仅供学习参考，不构成投资建议，不构成买卖任何证券或产品的推荐，也不构成对任何具体投资决策的判断。数字以官方公布为准；如官方数据更新，本站将尽快跟进。具体问题请咨询持牌专业人士。",
+    sourcesTitle: "权威来源",
+    sourcesNote: "以下为发布该数据或规则的官方机构，可查阅原文。",
+    faqTitle: "常见问题",
+    updateTitle: "更新记录",
+    updateFirst: "首次发布",
+    relatedTitle: "相关简报",
+    readMore: "阅读 →",
+  },
+  en: {
+    home: "Home",
+    briefs: "Finance Briefs",
+    toc: "On this page",
+    metaTitle: "About this brief",
+    jurisdiction: "Jurisdiction",
+    topic: "Topic",
+    version: "Version",
+    effective: "Figures current as of",
+    reviewed: "Last reviewed",
+    disclaimerTitle: "Disclaimer",
+    disclaimer:
+      "This page provides general financial knowledge for study only. It is not investment advice, not a recommendation to buy or sell any security or product, and not a judgement on any specific investment decision. Figures are as officially published; this page is updated as soon as practicable after official updates. For a specific matter, consult a licensed professional.",
+    sourcesTitle: "Authoritative sources",
+    sourcesNote:
+      "The official bodies that published the data or rules below; the originals are available there.",
+    faqTitle: "Frequently asked questions",
+    updateTitle: "Update log",
+    updateFirst: "First published",
+    relatedTitle: "Related briefs",
+    readMore: "Read →",
+  },
+}[lang];
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const related = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang && e.id !== entry.id)
+  .slice(0, 4);
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.title,
+  description: d.description,
+  inLanguage: lang === "zh" ? "zh-CN" : "en",
+  datePublished: d.effectiveDate,
+  dateModified: d.reviewedDate,
+  author: {
+    "@type": "Organization",
+    name: "XCreator Finance",
+    url: "https://finance.xcreator.org/",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "XCreator Finance",
+    url: "https://finance.xcreator.org/",
+  },
+  mainEntityOfPage: canonical,
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: t.home,
+      item: `https://finance.xcreator.org${homeHref}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: t.briefs,
+      item: `https://finance.xcreator.org${homeHref}#briefs`,
+    },
+    { "@type": "ListItem", position: 3, name: d.title, item: canonical },
+  ],
+};
+
+const faqJsonLd =
+  d.faqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: d.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      }
+    : null;
+
+const jsonLd = faqJsonLd
+  ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd]
+  : [articleJsonLd, breadcrumbJsonLd];
+---
+
+<Base
+  title={`${d.title} — XCreator Finance`}
+  description={d.description}
+  lang={lang}
+  canonical={canonical}
+  alternateHref={alternateHref}
+  alternateLang={altLang}
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={homeHref}>{t.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${homeHref}#briefs`}>{t.briefs}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.title}</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">{d.category} · {d.jurisdiction}</p>
+        <h1>{d.title}</h1>
+        <p class="article-dek">{d.description}</p>
+      </header>
+
+      <aside class="meta" aria-label={t.metaTitle}>
+        <dl>
+          <div>
+            <dt>{t.jurisdiction}</dt>
+            <dd>{d.jurisdiction}</dd>
+          </div>
+          <div>
+            <dt>{t.topic}</dt>
+            <dd>{d.topic}</dd>
+          </div>
+          <div>
+            <dt>{t.version}</dt>
+            <dd>{d.version}</dd>
+          </div>
+          <div>
+            <dt>{t.effective}</dt>
+            <dd><time datetime={d.effectiveDate}>{d.effectiveDate}</time></dd>
+          </div>
+          <div>
+            <dt>{t.reviewed}</dt>
+            <dd><time datetime={d.reviewedDate}>{d.reviewedDate}</time></dd>
+          </div>
+        </dl>
+      </aside>
+
+      <aside class="disclaimer">
+        <p>
+          <strong>{t.disclaimerTitle}</strong> — {t.disclaimer}
+        </p>
+      </aside>
+
+      {
+        toc.length > 0 && (
+          <nav class="toc" aria-label={t.toc}>
+            <p class="toc-title">{t.toc}</p>
+            <ol>
+              {toc.map((h) => (
+                <li class={`toc-d${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        d.faqs.length > 0 && (
+          <section class="faq">
+            <h2>{t.faqTitle}</h2>
+            <dl>
+              {d.faqs.map((f) => (
+                <div>
+                  <dt>{f.q}</dt>
+                  <dd>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+
+      <section class="sources">
+        <h2>{t.sourcesTitle}</h2>
+        <p class="sources-note">{t.sourcesNote}</p>
+        <ul>
+          {
+            d.sources.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="update-log">
+        <h2>{t.updateTitle}</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th><time datetime={d.reviewedDate}>{d.reviewedDate}</time></th>
+              <td>{t.updateFirst}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      {
+        related.length > 0 && (
+          <section class="related">
+            <h2>{t.relatedTitle}</h2>
+            <ul>
+              {related.map((r) => (
+                <li>
+                  <a
+                    href={`/${r.data.lang}/brief/${r.id
+                      .replace(/^[a-z]{2}\//, "")
+                      .replace(/\.md$/, "")}/`}
+                  >
+                    {r.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Base>

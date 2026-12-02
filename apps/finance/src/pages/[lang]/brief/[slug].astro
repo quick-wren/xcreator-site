@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import Brief from "../../../layouts/Brief.astro";
+
+export async function getStaticPaths() {
+  const briefs = await getCollection("briefs");
+  return briefs.map((entry) => {
+    const [lang] = entry.id.split("/");
+    const slug = entry.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "");
+    return { params: { lang, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+---
+
+<Brief entry={entry} />

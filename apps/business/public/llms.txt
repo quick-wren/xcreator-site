@@ -1,0 +1,20 @@
+# XCreator Business — 商业
+
+> General business knowledge, in Chinese and English: reading financial
+> statements, startup funding rounds, and incorporating and running a
+> company in Hong Kong. Every brief cites authoritative sources and carries
+> a last-reviewed date. Content is general knowledge only; it is not advice
+> on any specific business decision and does not guarantee any business
+> outcome.
+
+## Briefs — 商业简报
+
+- [读懂财报三张表 / Reading Financial Statements: The Three Core Statements](https://business.xcreator.org/zh/brief/reading-financial-statements/)
+- [初创公司融资轮次 / Startup Funding Rounds](https://business.xcreator.org/zh/brief/startup-funding-rounds/)
+- [香港公司注册与运营基础 / Incorporating and Running a Company in Hong Kong](https://business.xcreator.org/zh/brief/hong-kong-company/)
+
+## About
+
+- [Business home （商业首页）](https://business.xcreator.org/zh/)
+- [Business home (English)](https://business.xcreator.org/en/)
+- [XCreator portal](https://www.xcreator.org/)

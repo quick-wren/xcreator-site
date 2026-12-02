@@ -1,0 +1,130 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  lang: "zh" | "en";
+  canonical: string;
+  alternateHref: string;
+  alternateLang: "zh" | "en";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, lang, canonical, alternateHref, alternateLang, jsonLd } =
+  Astro.props;
+
+const t = {
+  zh: {
+    navBriefs: "金融简报",
+    navRates: "利率",
+    navProtection: "存款保障",
+    navSources: "官方来源",
+    switchLabel: "EN",
+    switchHref: "/en/",
+    portalLink: "XCreator 门户",
+    footerNote:
+      "本站内容为一般金融知识，仅供学习参考，不构成投资建议，不构成买卖任何证券或产品的推荐，也不构成对任何具体投资决策的判断。具体问题请咨询持牌专业人士。",
+    footerRights: "© 2026 XCreator Finance · 保留所有权利",
+  },
+  en: {
+    navBriefs: "Briefs",
+    navRates: "Rates",
+    navProtection: "Deposit Protection",
+    navSources: "Official Sources",
+    switchLabel: "中文",
+    switchHref: "/zh/",
+    portalLink: "XCreator Portal",
+    footerNote:
+      "Content here is general financial knowledge for study only. It is not investment advice, not a recommendation to buy or sell any security or product, and not a judgement on any specific investment decision. For a specific matter, consult a licensed professional.",
+    footerRights: "© 2026 XCreator Finance · All rights reserved",
+  },
+}[lang];
+
+const homeHref = lang === "zh" ? "/zh/" : "/en/";
+const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={alternateLang === "zh" ? "zh-CN" : "en"}
+      href={alternateHref}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://finance.xcreator.org/zh/"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="XCreator Finance" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:locale"
+      content={lang === "zh" ? "zh_CN" : "en_US"}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    {
+      jsonLdArray.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={homeHref}>
+          <span class="brand-mark" aria-hidden="true">X</span>
+          <span class="brand-name">XCREATOR</span>
+          <span class="brand-finance">FINANCE · {lang === "zh" ? "金融" : "Finance"}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href={`/${lang}/#briefs`}>{t.navBriefs}</a>
+          <a href={`/${lang}/#key-numbers`}>{t.navRates}</a>
+          <a href={`/${lang}/#sources`}>{t.navSources}</a>
+        </nav>
+        <a
+          class="lang-switch"
+          href={t.switchHref}
+          lang={alternateLang === "zh" ? "zh-CN" : "en"}
+        >
+          {t.switchLabel}
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-note">{t.footerNote}</p>
+        <p class="footer-links">
+          <a href="https://www.xcreator.org/">{t.portalLink}</a>
+          <span aria-hidden="true">·</span>
+          <a href={homeHref}>
+            {lang === "zh" ? "金融首页" : "Finance home"}
+          </a>
+        </p>
+        <p class="footer-rights">{t.footerRights}</p>
+      </div>
+    </footer>
+  </body>
+</html>

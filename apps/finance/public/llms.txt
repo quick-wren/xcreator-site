@@ -1,0 +1,27 @@
+# XCreator Finance — 金融
+
+> General financial knowledge, in Chinese and English: interest rates,
+> deposit protection and how the financial system works. Every brief cites
+> authoritative sources and carries a last-reviewed date. Content is general
+> knowledge only and is not investment advice, not a recommendation to buy or
+> sell any security or product, and not a judgement on any specific investment
+> decision.
+
+## Briefs — 金融简报
+
+- [美联储联邦基金利率：它是什么、怎么定、为什么重要 / The Federal Funds Rate: What It Is, How It Is Set, and Why It Matters](https://finance.xcreator.org/zh/brief/fed-funds-rate/)
+- [LPR（贷款市场报价利率）是怎么来的 / How the Loan Prime Rate (LPR) Works](https://finance.xcreator.org/zh/brief/lpr-explained/)
+- [存款保险：中美对比 / Deposit Insurance: China vs the United States](https://finance.xcreator.org/zh/brief/deposit-insurance/)
+
+## Key numbers — 关键数字（2026-12-02 复核）
+
+- Federal funds target rate: 3.75–4.00% (since 2026-09-17)
+- LPR 1-year: 3.0%; LPR over 5 years: 3.5% (2026-11-20)
+- China deposit insurance limit: RMB 500,000
+- US FDIC standard insurance amount: $250,000
+
+## About
+
+- [Finance home （金融首页）](https://finance.xcreator.org/zh/)
+- [Finance home (English)](https://finance.xcreator.org/en/)
+- [XCreator portal](https://www.xcreator.org/)

@@ -1,0 +1,173 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const briefs = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.title < b.data.title ? -1 : 1));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Finance — Finance",
+  url: "https://finance.xcreator.org/en/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "General financial knowledge: interest rates, deposit protection and how the financial system works. Every brief cites authoritative sources; figures are as officially published. Knowledge only — no investment advice.",
+};
+---
+
+<Base
+  title="XCreator Finance — Finance | Rates, Deposit Protection and How Money Works"
+  description="General financial knowledge: interest rates, deposit protection and how the financial system works. Every brief cites authoritative sources; figures are as officially published. Knowledge only — no investment advice. Bilingual."
+  lang="en"
+  canonical="https://finance.xcreator.org/en/"
+  alternateHref="https://finance.xcreator.org/zh/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="finance-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · Finance</p>
+      <h1>How money works,<br /><strong>explained plainly</strong></h1>
+      <p class="lede">
+        How rates are set, how safe deposits are, and how the financial system runs. General financial knowledge only: every brief cites authoritative sources, figures are as officially published. No stock picks, no investment advice.
+      </p>
+      <ul class="hero-meta">
+        <li><b>3</b> briefs at launch</li>
+        <li><b>5</b> official sources</li>
+        <li><b>Bilingual</b> zh / en</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="key-numbers">
+      <h2>Key numbers <span>关键数字</span></h2>
+      <p class="section-intro">
+        Officially published figures as of 2026-12-02. Rates change — check the official pages for the live numbers.
+      </p>
+      <table class="key-table">
+        <thead>
+          <tr><th>Indicator</th><th>Value</th><th>As of</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.federalreserve.gov/fomc/fundsrate.htm" target="_blank" rel="noopener noreferrer">Federal funds target rate</a></td>
+            <td class="num">3.75–4.00%</td>
+            <td>2026-09-17</td>
+          </tr>
+          <tr>
+            <td><a href="https://finance.eastmoney.com/a/202611203935907656.html" target="_blank" rel="noopener noreferrer">LPR, 1-year</a></td>
+            <td class="num">3.0%</td>
+            <td>2026-11-20</td>
+          </tr>
+          <tr>
+            <td><a href="https://finance.eastmoney.com/a/202611203935907656.html" target="_blank" rel="noopener noreferrer">LPR, over 5 years</a></td>
+            <td class="num">3.5%</td>
+            <td>2026-11-20</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.gov.cn/guowuyuan/2015-03/31/content_2840880.htm" target="_blank" rel="noopener noreferrer">China deposit insurance limit</a></td>
+            <td class="num">RMB 500,000</td>
+            <td>In force since 2015-05-01</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.fdic.gov/resources/deposit-insurance/brochures/deposits-at-a-glance" target="_blank" rel="noopener noreferrer">US FDIC standard insurance amount</a></td>
+            <td class="num">$250,000</td>
+            <td>Current</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note">Figures are the officially published values as reviewed on 2026-12-02. Before acting on them, check the live official pages linked here.</p>
+    </section>
+
+    <section class="home-section" id="briefs">
+      <h2>Briefs <span>金融简报</span></h2>
+      <p class="section-intro">
+        One topic per brief: what it is, how it works, and why it matters. Facts are as stated in the linked original sources.
+      </p>
+      <ul class="brief-list">
+        {
+          briefs.map((b) => (
+            <li>
+              <a href={`/${lang}/brief/${b.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`}>
+                <span class="tag">{b.data.category}</span>
+                <span class="title">
+                  {b.data.title}
+                  <small>{b.data.description}</small>
+                </span>
+                <time datetime={b.data.reviewedDate}>{b.data.reviewedDate}</time>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="planned">
+      <h2>Planned <span>筹备中</span></h2>
+      <p class="section-intro">
+        Topics for the next batch of briefs. We publish only what we have verified — no rushing.
+      </p>
+      <div class="planned-grid">
+        <div class="planned-card">
+          <span class="tag-planned">Planned</span>
+          <h3>Reading inflation and CPI</h3>
+          <p>What the consumer price index measures, year-on-year vs month-on-month, and how it relates to interest rates.</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag-planned">Planned</span>
+          <h3>Exchange rates: fixing vs offshore</h3>
+          <p>How the renminbi rate is formed, onshore vs offshore markets, and common misunderstandings.</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag-planned">Planned</span>
+          <h3>Bonds 101: yield vs price</h3>
+          <p>Why bond prices fall when rates rise, and what the Treasury yield curve means.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>Official sources <span>官方来源</span></h2>
+      <p class="section-intro">
+        Our briefs cite only these institutions' original publications or reporting from authoritative financial press.
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://www.federalreserve.gov/" target="_blank" rel="noopener noreferrer">
+            Federal Reserve
+            <small>Federal funds rate, FOMC meetings and monetary policy</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener noreferrer">
+            People's Bank of China
+            <small>LPR, monetary policy reports and rate policy</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.fdic.gov/" target="_blank" rel="noopener noreferrer">
+            FDIC
+            <small>Deposit insurance amounts and coverage rules</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.cn/" target="_blank" rel="noopener noreferrer">
+            State Council of China (gov.cn)
+            <small>Full text of the Deposit Insurance Regulations and other rules</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.sec.gov/" target="_blank" rel="noopener noreferrer">
+            U.S. SEC
+            <small>Investor education and listed-company disclosure</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

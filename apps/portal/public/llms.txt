@@ -1,23 +1,33 @@
 # XCreator
 
-> One gateway to knowledge and tools. Law and technology are live: Chinese
-> law and the business law of the five permanent members of the UN Security
-> Council (China, the United States, the United Kingdom, France and Russia),
-> plus a daily digest of frontier technology.
+> One gateway to knowledge and tools. Law, finance, technology and business
+> are live: Chinese law and the business law of the five permanent members
+> of the UN Security Council (China, the United States, the United Kingdom,
+> France and Russia), general financial knowledge (rates, deposit
+> protection), general business knowledge (financial statements, funding,
+> incorporation), plus a daily digest of frontier technology.
 > Bilingual (Chinese / English). Every article cites sources and
 > carries a last-reviewed date. Legal content is general legal information
-> only and does not constitute legal advice; tech digests are informational
-> summaries, not investment advice.
+> only and does not constitute legal advice; finance and business content is
+> general knowledge only — not investment advice and not advice on any
+> specific business decision; tech digests are informational summaries, not
+> investment advice.
 
 ## Domains
 
 - [Law — 法律](https://law.xcreator.org/zh/): Chinese law and P5 business law guides, overviews and tools. Live.
+- [Finance — 金融](https://finance.xcreator.org/zh/): general financial knowledge — rates, deposit protection. Live.
 - [Technology — 科技](https://tech.xcreator.org/zh/): daily digest of frontier technology — models, papers, leaderboards. Live.
-- Finance — 金融: coming soon.
-- Business — 商业: coming soon.
+- [Business — 商业](https://business.xcreator.org/zh/): general business knowledge — financial statements, funding rounds, incorporation. Live.
 
 ## Latest
 
+- [美联储联邦基金利率：它是什么、怎么定、为什么重要 / The Federal Funds Rate](https://finance.xcreator.org/zh/brief/fed-funds-rate/)
+- [LPR（贷款市场报价利率）是怎么来的 / How the Loan Prime Rate (LPR) Works](https://finance.xcreator.org/zh/brief/lpr-explained/)
+- [存款保险：中美对比 / Deposit Insurance: China vs the United States](https://finance.xcreator.org/zh/brief/deposit-insurance/)
+- [读懂财报三张表 / Reading Financial Statements: The Three Core Statements](https://business.xcreator.org/zh/brief/reading-financial-statements/)
+- [初创公司融资轮次 / Startup Funding Rounds](https://business.xcreator.org/zh/brief/startup-funding-rounds/)
+- [香港公司注册与运营基础 / Incorporating and Running a Company in Hong Kong](https://business.xcreator.org/zh/brief/hong-kong-company/)
 - [2026-12-02 科技每日快讯 / Daily Tech Digest, 2026-12-02](https://tech.xcreator.org/zh/digest/2026-12-02/)
 
 - [民法典合同编概述 / Overview of the Contract Book of the Civil Code](https://law.xcreator.org/zh/cn/civil-code-contract/)
@@ -29,3 +39,9 @@
 - [XCreator portal](https://www.xcreator.org/)
 - [Law home （法律首页）](https://law.xcreator.org/zh/)
 - [Law home (English)](https://law.xcreator.org/en/)
+- [Finance home （金融首页）](https://finance.xcreator.org/zh/)
+- [Finance home (English)](https://finance.xcreator.org/en/)
+- [Technology home （科技首页）](https://tech.xcreator.org/zh/)
+- [Technology home (English)](https://tech.xcreator.org/en/)
+- [Business home （商业首页）](https://business.xcreator.org/zh/)
+- [Business home (English)](https://business.xcreator.org/en/)
