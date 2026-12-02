@@ -48,6 +48,13 @@ a {
   color: var(--accent-soft);
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .wrap {
   width: min(1080px, calc(100% - 48px));
   margin-inline: auto;
@@ -165,6 +172,7 @@ a {
   letter-spacing: -0.01em;
   color: var(--ink);
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .tech-hero h1 span {
@@ -203,6 +211,7 @@ a {
 
 .home-section {
   margin-bottom: 56px;
+  scroll-margin-top: 84px;
 }
 
 .home-section > h2 {
@@ -210,6 +219,7 @@ a {
   font-size: 28px;
   color: var(--ink);
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .home-section > h2 span {
@@ -246,6 +256,7 @@ a {
   padding: 18px 20px;
   text-decoration: none;
   color: var(--ink);
+  transition: border-color 0.2s;
 }
 
 .digest-list a:hover {
@@ -402,6 +413,7 @@ a {
   color: var(--ink);
   font-weight: 600;
   font-size: 15px;
+  transition: border-color 0.2s;
 }
 
 .sources-list a:hover {
@@ -466,6 +478,7 @@ a {
   color: var(--ink);
   font-weight: 800;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .article-dek {
@@ -530,6 +543,7 @@ a {
   line-height: 1.4;
   color: var(--ink);
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .item-summary {
@@ -715,5 +729,19 @@ a {
   .board-table th,
   .board-table td {
     padding: 8px 10px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
