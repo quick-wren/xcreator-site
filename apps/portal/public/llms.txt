@@ -1,20 +1,24 @@
 # XCreator
 
-> One gateway to knowledge and tools. Starting with law: Chinese law and the
-> business law of the five permanent members of the UN Security Council
-> (China, the United States, the United Kingdom, France and Russia).
-> Bilingual (Chinese / English). Every article cites official sources and
-> carries a last-reviewed date. Content is general legal information only
-> and does not constitute legal advice.
+> One gateway to knowledge and tools. Law and technology are live: Chinese
+> law and the business law of the five permanent members of the UN Security
+> Council (China, the United States, the United Kingdom, France and Russia),
+> plus a daily digest of frontier technology.
+> Bilingual (Chinese / English). Every article cites sources and
+> carries a last-reviewed date. Legal content is general legal information
+> only and does not constitute legal advice; tech digests are informational
+> summaries, not investment advice.
 
 ## Domains
 
 - [Law — 法律](https://law.xcreator.org/zh/): Chinese law and P5 business law guides, overviews and tools. Live.
+- [Technology — 科技](https://tech.xcreator.org/zh/): daily digest of frontier technology — models, papers, leaderboards. Live.
 - Finance — 金融: coming soon.
-- Technology — 科技: coming soon.
 - Business — 商业: coming soon.
 
 ## Latest
+
+- [2026-12-02 科技每日快讯 / Daily Tech Digest, 2026-12-02](https://tech.xcreator.org/zh/digest/2026-12-02/)
 
 - [民法典合同编概述 / Overview of the Contract Book of the Civil Code](https://law.xcreator.org/zh/cn/civil-code-contract/)
 - [新《公司法》要点（2023年修订） / Key Points of the Revised Company Law (2023)](https://law.xcreator.org/zh/cn/company-law-2023/)

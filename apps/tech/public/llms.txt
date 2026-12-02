@@ -1,0 +1,29 @@
+# XCreator Tech — 科技
+
+> A daily digest of frontier technology, in Chinese and English. Each item is
+> a short summary written in our own words, linked to its original source,
+> with one line on why it matters. Summaries are informational only; they are
+> not investment advice and not a recommendation to buy or sell anything.
+
+## Daily digest — 每日快讯
+
+- [2026-12-02 科技每日快讯 / Daily Tech Digest, 2026-12-02](https://tech.xcreator.org/zh/digest/2026-12-02/)
+
+## Leaderboards — 模型榜单
+
+- [LMArena — blind human-preference rankings](https://lmarena.ai/)
+- [Artificial Analysis — Intelligence Index, price and speed](https://artificialanalysis.ai/)
+
+## Sources we read every day — 每日信源
+
+- [AI News (Latent Space)](https://news.smol.ai/)
+- [The Batch (DeepLearning.AI)](https://www.deeplearning.ai/the-batch/)
+- [Hugging Face Daily Papers](https://huggingface.co/papers)
+- [alphaXiv](https://alphaxiv.org/)
+- [arXiv cs.AI recent](https://arxiv.org/list/cs.AI/recent)
+
+## About
+
+- [Tech home （科技首页）](https://tech.xcreator.org/zh/)
+- [Tech home (English)](https://tech.xcreator.org/en/)
+- [XCreator portal](https://www.xcreator.org/)

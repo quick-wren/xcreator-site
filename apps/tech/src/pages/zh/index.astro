@@ -1,0 +1,241 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const digests = (await getCollection("digest"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+
+const latest = digests[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Tech — 科技",
+  url: "https://tech.xcreator.org/zh/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "前沿技术每日快讯：模型、论文、榜单与工程实践。每条摘要都有来源，只写核实过的东西。",
+};
+
+// Leaderboard snapshot, read 2026-12-02. Figures are re-reads of published
+// results; see the linked boards for the live numbers.
+const arenaTop = [
+  { model: "Gemini 4 Carbon (high)", score: "1527" },
+  { model: "Gemini 4 Argon (high)", score: "1520" },
+  { model: "Gemini 4 Neon (high)", score: "1512" },
+  { model: "Muse Wonder (max)", score: "1512" },
+  { model: "Claude Opus 5.5 (high)", score: "1507" },
+];
+const aaTop = [
+  { model: "Claude Fable 5.2 (max)", score: "64.8" },
+  { model: "GPT-6.2 Astra (max)", score: "62.2" },
+  { model: "Gemini 4 Neon (xhigh)", score: "61.5" },
+  { model: "Gemini 4 Carbon (high)", score: "60.1" },
+  { model: "Claude Opus 5.5 (max)", score: "59.1" },
+];
+
+const paperBriefs = latest
+  ? latest.data.items
+      .map((item, i) => ({ item, i }))
+      .filter(({ item }) =>
+        /CellGemma|Sage-Interaction|InSite-Bench/.test(item.title)
+      )
+  : [];
+---
+
+<Base
+  title="XCreator Tech — 科技 | 前沿技术每日快讯"
+  description="前沿技术每日快讯：模型、论文、榜单与工程实践。每条摘要都有来源，只写核实过的东西。中英双语。"
+  lang="zh"
+  canonical="https://tech.xcreator.org/zh/"
+  alternateHref="https://tech.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="tech-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Tech · 科技</p>
+      <h1>科技<span>前沿</span>，每天一篇</h1>
+      <p class="lede">
+        模型、论文、榜单与工程实践。每天一篇快讯，11 条左右，每条都有来源链接；只写我们核实过的东西，不转述二手消息。
+      </p>
+      <ul class="hero-meta">
+        <li><b>每日</b> 一篇快讯</li>
+        <li><b>7</b> 个一手信源</li>
+        <li><b>中英</b> 双语</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="digest">
+      <h2>每日快讯 <span>Daily Digest</span></h2>
+      <p class="section-intro">
+        每天早上汇总前沿技术新动向：新模型、新论文、榜单变化与行业大事件。摘要用自己的话写，事实以原文为准。
+      </p>
+      <ul class="digest-list">
+        {
+          digests.map((d) => (
+            <li>
+              <a href={`/${lang}/digest/${d.data.date}/`}>
+                <time datetime={d.data.date}>{d.data.date}</time>
+                <span class="title">
+                  {d.data.title}
+                  <small>{d.data.description}</small>
+                </span>
+                <span class="count">{d.data.items.length} 条</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="deep-dives">
+      <h2>深度解读 <span>Deep Dives</span></h2>
+      <p class="section-intro">
+        快讯之外的长文：把一周或一个月的大事串起来，讲清楚它为什么重要、会往哪走。
+      </p>
+      <div class="planned-grid">
+        <div class="planned-card">
+          <span class="tag tag-planned">筹备中</span>
+          <h3>模型选型方法论</h3>
+          <p>质量、速度、价格三者怎么一起看；榜单分数与实际体验的差距在哪。</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag tag-planned">筹备中</span>
+          <h3>智能体工程实践</h3>
+          <p>搜索智能体、编码智能体怎么做评测、怎么排障：只写真正跑通过的东西。</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag tag-planned">筹备中</span>
+          <h3>本地部署指南</h3>
+          <p>开源模型在本地跑起来：硬件、推理框架与成本的实测记录。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="papers">
+      <h2>论文速读 <span>Paper Briefs</span></h2>
+      <p class="section-intro">
+        当天值得读的论文，一句话讲清它做了什么。完整摘要见当日快讯。
+      </p>
+      <ul class="digest-list">
+        {
+          paperBriefs.map(({ item, i }) => (
+            <li>
+              <a href={`/${lang}/digest/${latest!.data.date}/#item-${i + 1}`}>
+                <time datetime={latest!.data.date}>{latest!.data.date}</time>
+                <span class="title">
+                  {item.title}
+                  <small>{item.summary.slice(0, 90)}…</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="boards">
+      <h2>模型榜单 <span>Leaderboards</span></h2>
+      <p class="section-intro">
+        两大独立榜单的今日快照（2026-12-02 读取）。榜单每天都在变，实时排名以榜单官网为准。
+      </p>
+      <h3 class="board-sub">LMArena 文字榜 · 真人盲测</h3>
+      <table class="board-table">
+        <thead>
+          <tr><th>#</th><th>模型</th><th>分数</th></tr>
+        </thead>
+        <tbody>
+          {
+            arenaTop.map((r, i) => (
+              <tr>
+                <td>{i + 1}</td>
+                <td>{r.model}</td>
+                <td class="score">{r.score}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="board-note">
+        来源：<a href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer">LMArena</a>（11 月 22 日结果的 12 月 2 日重读）
+      </p>
+      <h3 class="board-sub">Artificial Analysis 智能指数 v5</h3>
+      <table class="board-table">
+        <thead>
+          <tr><th>#</th><th>模型</th><th>分数</th></tr>
+        </thead>
+        <tbody>
+          {
+            aaTop.map((r, i) => (
+              <tr>
+                <td>{i + 1}</td>
+                <td>{r.model}</td>
+                <td class="score">{r.score}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="board-note">
+        来源：<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a>（智能指数 v5.0.2，9 项评测）
+      </p>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>每日信源 <span>Sources</span></h2>
+      <p class="section-intro">
+        快讯的全部一手来源。信息差不在知道得少，而在守不守源头。
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://news.smol.ai/" target="_blank" rel="noopener noreferrer">
+            AI News · Latent Space
+            <small>AI 社区、产品、论文动态，每天一篇日报</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.deeplearning.ai/the-batch/" target="_blank" rel="noopener noreferrer">
+            The Batch · DeepLearning.AI
+            <small>吴恩达团队的 AI 周报，新闻加行业判断</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">
+            Hugging Face Papers
+            <small>社区每天投票筛出的热门论文</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://alphaxiv.org/" target="_blank" rel="noopener noreferrer">
+            alphaXiv
+            <small>论文的评论区：同行怎么吵、怎么挑刺</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer">
+            arXiv cs.AI
+            <small>最原始的一手论文出处</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer">
+            LMArena
+            <small>大模型真人盲测擂台</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">
+            Artificial Analysis
+            <small>质量、速度、价格并排横向比</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

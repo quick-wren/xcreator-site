@@ -9,34 +9,44 @@ const jsonLd = {
   url: "https://www.xcreator.org/",
   inLanguage: ["zh-CN", "en"],
   description:
-    "XCreator 深耕每一个值得做的领域。从法律开始：中国法律与联合国安理会五常商务法律指南，每篇引用官方来源、定期复核。",
+    "XCreator 深耕每一个值得做的领域：法律与科技。前沿技术每日快讯与中国法律指南，每篇引用来源、定期复核。",
 };
 
 const updates = [
+  {
+    date: "2026-12-02",
+    title: "2026-12-02 科技每日快讯",
+    sub: "亚马逊 Ergo、Gemini 4 Neon、Anthropic IPO 与两大模型榜单 · 11 条",
+    href: "https://tech.xcreator.org/zh/digest/2026-12-02/",
+    tag: "科技",
+  },
   {
     date: "2026-12-01",
     title: "民法典合同编概述",
     sub: "合同的订立、效力、履行与违约责任 · 第三编",
     href: "https://law.xcreator.org/zh/cn/civil-code-contract/",
+    tag: "法律",
   },
   {
     date: "2026-12-01",
     title: "新《公司法》要点（2023年修订）",
     sub: "五年实缴、出资加速到期、审计委员会与股东权利",
     href: "https://law.xcreator.org/zh/cn/company-law-2023/",
+    tag: "法律",
   },
   {
     date: "2026-12-01",
     title: "个人信息保护法与数据出境",
     sub: "三条出境路径与 2024 年数据出境新规",
     href: "https://law.xcreator.org/zh/cn/pipl-cross-border/",
+    tag: "法律",
   },
 ];
 ---
 
 <Base
   title="XCreator — 知之深，行之远"
-  description="XCreator 深耕每一个值得做的领域。从法律开始：中国法律与联合国安理会五常商务法律指南，每篇引用官方来源、定期复核。中英双语。"
+  description="XCreator 深耕每一个值得做的领域：法律与科技。前沿技术每日快讯与中国法律指南，每篇引用来源、定期复核。中英双语。"
   lang="zh"
   canonical="https://www.xcreator.org/"
   alternateHref="https://www.xcreator.org/en/"
@@ -60,8 +70,9 @@ const updates = [
       </form>
       <p class="search-note">站内搜索即将上线，目前可直接浏览法律领域。</p>
       <ul class="hero-meta">
-        <li><b>1</b> 个领域已上线</li>
+        <li><b>2</b> 个领域已上线</li>
         <li><b>3</b> 篇指南已发布</li>
+        <li><b>每日</b> 科技快讯</li>
         <li><b>每月</b> 复核更新</li>
       </ul>
     </div>
@@ -91,13 +102,13 @@ const updates = [
           <p>市场、制度与工具。涉及持牌与投资建议边界，上线前须先完成合规审查。</p>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-soon">
-          <span class="card-status">筹备中</span>
+        <a class="card card-live" href="https://tech.xcreator.org/zh/">
+          <span class="card-status">已上线 · Live</span>
           <p class="card-code">TECH.XCREATOR.ORG</p>
           <h3>科技 <span>Technology</span></h3>
-          <p>技术、产品与工程实践。把真正跑通过的东西沉淀下来。</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>前沿技术每日快讯：模型、论文、榜单与工程实践，每条都有来源；只写核实过的东西。</p>
+          <span class="card-cta">进入科技领域 →</span>
+        </a>
         <div class="card card-soon">
           <span class="card-status">筹备中</span>
           <p class="card-code">BUSINESS.XCREATOR.ORG</p>
@@ -121,7 +132,7 @@ const updates = [
             <li>
               <a href={u.href}>
                 <time datetime={u.date}>{u.date}</time>
-                <span class="tag">法律</span>
+                <span class="tag">{u.tag}</span>
                 <span class="title">
                   {u.title}
                   <small>{u.sub}</small>

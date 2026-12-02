@@ -1,0 +1,241 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const digests = (await getCollection("digest"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+
+const latest = digests[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Tech — Technology",
+  url: "https://tech.xcreator.org/en/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "A daily digest of frontier technology: models, papers, leaderboards and engineering practice. Every item is sourced; only what we verified.",
+};
+
+// Leaderboard snapshot, read 2026-12-02. Figures are re-reads of published
+// results; see the linked boards for the live numbers.
+const arenaTop = [
+  { model: "Gemini 4 Carbon (high)", score: "1527" },
+  { model: "Gemini 4 Argon (high)", score: "1520" },
+  { model: "Gemini 4 Neon (high)", score: "1512" },
+  { model: "Muse Wonder (max)", score: "1512" },
+  { model: "Claude Opus 5.5 (high)", score: "1507" },
+];
+const aaTop = [
+  { model: "Claude Fable 5.2 (max)", score: "64.8" },
+  { model: "GPT-6.2 Astra (max)", score: "62.2" },
+  { model: "Gemini 4 Neon (xhigh)", score: "61.5" },
+  { model: "Gemini 4 Carbon (high)", score: "60.1" },
+  { model: "Claude Opus 5.5 (max)", score: "59.1" },
+];
+
+const paperBriefs = latest
+  ? latest.data.items
+      .map((item, i) => ({ item, i }))
+      .filter(({ item }) =>
+        /CellGemma|Sage-Interaction|InSite-Bench/.test(item.title)
+      )
+  : [];
+---
+
+<Base
+  title="XCreator Tech — Technology | Daily Frontier Tech Digest"
+  description="A daily digest of frontier technology: models, papers, leaderboards and engineering practice. Every item is sourced; only what we verified. Bilingual (Chinese / English)."
+  lang="en"
+  canonical="https://tech.xcreator.org/en/"
+  alternateHref="https://tech.xcreator.org/zh/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="tech-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Tech · 科技</p>
+      <h1>The frontier, <span>daily</span></h1>
+      <p class="lede">
+        Models, papers, leaderboards and engineering practice. One digest a day, about 11 items, every one linked to its source — only what we verified, no second-hand retellings.
+      </p>
+      <ul class="hero-meta">
+        <li><b>Daily</b> digest</li>
+        <li><b>7</b> first-hand sources</li>
+        <li><b>Bilingual</b> zh / en</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="digest">
+      <h2>Daily Digest <span>每日快讯</span></h2>
+      <p class="section-intro">
+        Each morning, a round-up of what is moving in frontier technology: new models, new papers, leaderboard shifts and industry events. Summaries are written in our own words; facts are as stated in the originals.
+      </p>
+      <ul class="digest-list">
+        {
+          digests.map((d) => (
+            <li>
+              <a href={`/${lang}/digest/${d.data.date}/`}>
+                <time datetime={d.data.date}>{d.data.date}</time>
+                <span class="title">
+                  {d.data.title}
+                  <small>{d.data.description}</small>
+                </span>
+                <span class="count">{d.data.items.length} items</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="deep-dives">
+      <h2>Deep Dives <span>深度解读</span></h2>
+      <p class="section-intro">
+        Longer pieces beyond the digest: connecting a week or a month of events, explaining why they matter and where they are heading.
+      </p>
+      <div class="planned-grid">
+        <div class="planned-card">
+          <span class="tag tag-planned">Planned</span>
+          <h3>How to pick a model</h3>
+          <p>Quality, speed and price read together — and where leaderboard scores diverge from real experience.</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag tag-planned">Planned</span>
+          <h3>Agent engineering in practice</h3>
+          <p>How search and coding agents are evaluated and debugged: only what has actually been built and run.</p>
+        </div>
+        <div class="planned-card">
+          <span class="tag tag-planned">Planned</span>
+          <h3>Self-hosting guide</h3>
+          <p>Running open models locally: hardware, inference stacks and measured costs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="papers">
+      <h2>Paper Briefs <span>论文速读</span></h2>
+      <p class="section-intro">
+        The papers worth reading today, in one line each. Full summaries live in the daily digest.
+      </p>
+      <ul class="digest-list">
+        {
+          paperBriefs.map(({ item, i }) => (
+            <li>
+              <a href={`/${lang}/digest/${latest!.data.date}/#item-${i + 1}`}>
+                <time datetime={latest!.data.date}>{latest!.data.date}</time>
+                <span class="title">
+                  {item.title}
+                  <small>{item.summary.slice(0, 110)}…</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="home-section" id="boards">
+      <h2>Leaderboards <span>模型榜单</span></h2>
+      <p class="section-intro">
+        A snapshot of two independent boards as read today (2026-12-02). Boards move daily; the live rankings are on the boards themselves.
+      </p>
+      <h3 class="board-sub">LMArena Text · blind human preference</h3>
+      <table class="board-table">
+        <thead>
+          <tr><th>#</th><th>Model</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          {
+            arenaTop.map((r, i) => (
+              <tr>
+                <td>{i + 1}</td>
+                <td>{r.model}</td>
+                <td class="score">{r.score}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="board-note">
+        Source: <a href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer">LMArena</a> (Dec 2 re-read of Nov 22 results)
+      </p>
+      <h3 class="board-sub">Artificial Analysis Intelligence Index v5</h3>
+      <table class="board-table">
+        <thead>
+          <tr><th>#</th><th>Model</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          {
+            aaTop.map((r, i) => (
+              <tr>
+                <td>{i + 1}</td>
+                <td>{r.model}</td>
+                <td class="score">{r.score}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="board-note">
+        Source: <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> (Intelligence Index v5.0.2, nine evaluations)
+      </p>
+    </section>
+
+    <section class="home-section" id="sources">
+      <h2>Sources <span>每日信源</span></h2>
+      <p class="section-intro">
+        Every first-hand source behind the digest. The information gap is rarely about knowing less — it is about who watches the source.
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href="https://news.smol.ai/" target="_blank" rel="noopener noreferrer">
+            AI News · Latent Space
+            <small>AI community, products and papers, in one daily brief</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.deeplearning.ai/the-batch/" target="_blank" rel="noopener noreferrer">
+            The Batch · DeepLearning.AI
+            <small>Andrew Ng's team's weekly AI newsletter, news plus judgement</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">
+            Hugging Face Papers
+            <small>Hot papers voted up by the community every day</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://alphaxiv.org/" target="_blank" rel="noopener noreferrer">
+            alphaXiv
+            <small>Papers as a comment section: how peers argue and pick apart</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener noreferrer">
+            arXiv cs.AI
+            <small>The original first-hand source of new research</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer">
+            LMArena
+            <small>Blind head-to-head human preference rankings</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">
+            Artificial Analysis
+            <small>Quality, speed and price compared side by side</small>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

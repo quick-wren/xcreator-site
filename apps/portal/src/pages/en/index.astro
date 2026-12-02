@@ -9,34 +9,44 @@ const jsonLd = {
   url: "https://www.xcreator.org/",
   inLanguage: ["zh-CN", "en"],
   description:
-    "XCreator goes deep in every field worth doing. Starting with law: Chinese law and the business law of the five permanent members of the UN Security Council, every article citing official sources and reviewed on a schedule.",
+    "XCreator goes deep in every field worth doing: law and technology. A daily frontier-tech digest plus Chinese law guides, every piece sourced and reviewed on a schedule.",
 };
 
 const updates = [
+  {
+    date: "2026-12-02",
+    title: "Daily Tech Digest — 2026-12-02",
+    sub: "Amazon Ergo, Gemini 4 Neon, the Anthropic IPO and both model leaderboards · 11 items",
+    href: "https://tech.xcreator.org/en/digest/2026-12-02/",
+    tag: "Tech",
+  },
   {
     date: "2026-12-01",
     title: "Overview of the Contract Book of the Civil Code",
     sub: "Formation, validity, performance and breach of contract · Book III",
     href: "https://law.xcreator.org/en/cn/civil-code-contract/",
+    tag: "Law",
   },
   {
     date: "2026-12-01",
     title: "Key Points of the Revised Company Law (2023)",
     sub: "Five-year capital deadline, accelerated contributions, audit committees, shareholder rights",
     href: "https://law.xcreator.org/en/cn/company-law-2023/",
+    tag: "Law",
   },
   {
     date: "2026-12-01",
     title: "PIPL and Cross-Border Data Transfer",
     sub: "Three transfer routes and the 2024 cross-border data rules",
     href: "https://law.xcreator.org/en/cn/pipl-cross-border/",
+    tag: "Law",
   },
 ];
 ---
 
 <Base
   title="XCreator — Know Deeply, Go Further"
-  description="XCreator goes deep in every field worth doing. Starting with law: Chinese law and the business law of the five permanent members of the UN Security Council, every article citing official sources and reviewed on a schedule. Bilingual (Chinese / English)."
+  description="XCreator goes deep in every field worth doing: law and technology. A daily frontier-tech digest plus Chinese law guides, every piece sourced and reviewed on a schedule. Bilingual (Chinese / English)."
   lang="en"
   canonical="https://www.xcreator.org/en/"
   alternateHref="https://www.xcreator.org/"
@@ -62,8 +72,9 @@ const updates = [
       </form>
       <p class="search-note">Site search is coming soon — browse the Law domain for now.</p>
       <ul class="hero-meta">
-        <li><b>1</b> domain live</li>
+        <li><b>2</b> domains live</li>
         <li><b>3</b> guides published</li>
+        <li><b>Daily</b> tech digest</li>
         <li>Reviewed <b>monthly</b></li>
       </ul>
     </div>
@@ -96,13 +107,13 @@ const updates = [
           <p>Markets, systems and tools. Licensing and investment-advice boundaries must clear compliance review first.</p>
           <span class="card-cta">Coming soon</span>
         </div>
-        <div class="card card-soon">
-          <span class="card-status">Coming soon</span>
+        <a class="card card-live" href="https://tech.xcreator.org/en/">
+          <span class="card-status">Live · 已上线</span>
           <p class="card-code">TECH.XCREATOR.ORG</p>
           <h3>Technology <span>科技</span></h3>
-          <p>Technology, products and engineering practice — only what has actually been built and run.</p>
-          <span class="card-cta">Coming soon</span>
-        </div>
+          <p>A daily digest of frontier technology: models, papers, leaderboards and engineering practice, every item sourced.</p>
+          <span class="card-cta">Enter the Technology domain →</span>
+        </a>
         <div class="card card-soon">
           <span class="card-status">Coming soon</span>
           <p class="card-code">BUSINESS.XCREATOR.ORG</p>
@@ -126,7 +137,7 @@ const updates = [
             <li>
               <a href={u.href}>
                 <time datetime={u.date}>{u.date}</time>
-                <span class="tag">Law</span>
+                <span class="tag">{u.tag}</span>
                 <span class="title">
                   {u.title}
                   <small>{u.sub}</small>

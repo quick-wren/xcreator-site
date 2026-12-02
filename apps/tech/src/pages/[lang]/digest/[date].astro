@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import Digest from "../../../layouts/Digest.astro";
+
+export async function getStaticPaths() {
+  const digests = await getCollection("digest");
+  return digests.map((entry) => {
+    const [lang] = entry.id.split("/");
+    return { params: { lang, date: entry.data.date }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+---
+
+<Digest entry={entry} />
