@@ -146,6 +146,22 @@ export const taxonomy: TaxonomySection[] = [
         ],
       },
       {
+        heading: { zh: "公益诉讼", en: "Public Interest Litigation" },
+        intro: {
+          zh: "检察机关为维护国家利益和社会公共利益提起的诉讼。",
+          en: "Litigation brought by procuratorates to protect national and public interests.",
+        },
+        items: [
+          {
+            slug: "procuratorial-public-interest-litigation-law",
+            title: {
+              zh: "检察公益诉讼法概述",
+              en: "Procuratorial Public Interest Litigation Law — Overview",
+            },
+          },
+        ],
+      },
+      {
         heading: { zh: "涉外法律", en: "Foreign-Related Law" },
         intro: { zh: "外资、贸易与涉外管制。", en: "Foreign investment, trade and controls." },
         items: [
