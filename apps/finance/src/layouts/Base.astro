@@ -23,6 +23,11 @@ const t = {
     portalLink: "XCreator 门户",
     footerNote:
       "本站内容为一般金融知识，仅供学习参考，不构成投资建议，不构成买卖任何证券或产品的推荐，也不构成对任何具体投资决策的判断。具体问题请咨询持牌专业人士。",
+    footerAbout: "关于我们",
+    footerStandards: "编辑标准",
+    footerPrivacy: "隐私政策",
+    footerTrust:
+      "内容来源为官方与权威机构，摘要附原文链接；本站使用 HTTPS 安全连接。内容仅供学习参考，不构成投资建议。",
     footerRights: "© 2026 XCreator Finance · 保留所有权利",
   },
   en: {
@@ -35,11 +40,24 @@ const t = {
     portalLink: "XCreator Portal",
     footerNote:
       "Content here is general financial knowledge for study only. It is not investment advice, not a recommendation to buy or sell any security or product, and not a judgement on any specific investment decision. For a specific matter, consult a licensed professional.",
+    footerAbout: "About",
+    footerStandards: "Editorial Standards",
+    footerPrivacy: "Privacy",
+    footerTrust:
+      "Content is sourced from official and authoritative bodies, with links to the originals; this site is served over HTTPS. Content is for study only and does not constitute investment advice.",
     footerRights: "© 2026 XCreator Finance · All rights reserved",
   },
 }[lang];
 
 const homeHref = lang === "zh" ? "/zh/" : "/en/";
+const aboutHref =
+  lang === "zh" ? "https://xcreator.org/about/" : "https://xcreator.org/en/about/";
+const standardsHref =
+  lang === "zh"
+    ? "https://xcreator.org/editorial-standards/"
+    : "https://xcreator.org/en/editorial-standards/";
+const privacyHref =
+  lang === "zh" ? "https://xcreator.org/privacy/" : "https://xcreator.org/en/privacy/";
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 import "../styles/global.css";
@@ -116,12 +134,19 @@ import "../styles/global.css";
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-note">{t.footerNote}</p>
+        <p class="footer-note">{t.footerTrust}</p>
         <p class="footer-links">
           <a href="https://www.xcreator.org/">{t.portalLink}</a>
           <span aria-hidden="true">·</span>
           <a href={homeHref}>
             {lang === "zh" ? "金融首页" : "Finance home"}
           </a>
+          <span aria-hidden="true">·</span>
+          <a href={aboutHref}>{t.footerAbout}</a>
+          <span aria-hidden="true">·</span>
+          <a href={standardsHref}>{t.footerStandards}</a>
+          <span aria-hidden="true">·</span>
+          <a href={privacyHref}>{t.footerPrivacy}</a>
           <span aria-hidden="true">·</span>
           <a href="mailto:support@xcreator.org">support@xcreator.org</a>
         </p>
