@@ -23,6 +23,11 @@ const t = {
     portalLink: "XCreator 门户",
     footerNote:
       "本站快讯为信息摘要，不构成投资建议，也不构成买卖任何证券或产品的推荐。摘要以原文为准，请以来源链接的原始内容为准。",
+    footerAbout: "关于我们",
+    footerStandards: "编辑标准",
+    footerPrivacy: "隐私政策",
+    footerTrust:
+      "内容来源为官方与权威机构，摘要附原文链接；本站使用 HTTPS 安全连接。摘要为原创表述，事实以原文为准。",
     footerRights: "© 2026 XCreator Tech · 保留所有权利",
   },
   en: {
@@ -35,11 +40,24 @@ const t = {
     portalLink: "XCreator Portal",
     footerNote:
       "Digests here are informational summaries, not investment advice and not a recommendation to buy or sell any security or product. Summaries are based on the linked original sources; the originals govern.",
+    footerAbout: "About",
+    footerStandards: "Editorial Standards",
+    footerPrivacy: "Privacy",
+    footerTrust:
+      "Content is sourced from official and authoritative bodies, with links to the originals; this site is served over HTTPS. Summaries are original wording; the originals govern.",
     footerRights: "© 2026 XCreator Tech · All rights reserved",
   },
 }[lang];
 
 const homeHref = lang === "zh" ? "/zh/" : "/en/";
+const aboutHref =
+  lang === "zh" ? "https://xcreator.org/about/" : "https://xcreator.org/en/about/";
+const standardsHref =
+  lang === "zh"
+    ? "https://xcreator.org/editorial-standards/"
+    : "https://xcreator.org/en/editorial-standards/";
+const privacyHref =
+  lang === "zh" ? "https://xcreator.org/privacy/" : "https://xcreator.org/en/privacy/";
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 import "../styles/global.css";
@@ -117,12 +135,19 @@ import "../styles/global.css";
     <footer class="site-footer">
       <div class="wrap">
         <p class="footer-note">{t.footerNote}</p>
+        <p class="footer-note">{t.footerTrust}</p>
         <p class="footer-links">
           <a href="https://www.xcreator.org/">{t.portalLink}</a>
           <span aria-hidden="true">·</span>
           <a href={homeHref}>
             {lang === "zh" ? "科技首页" : "Tech home"}
           </a>
+          <span aria-hidden="true">·</span>
+          <a href={aboutHref}>{t.footerAbout}</a>
+          <span aria-hidden="true">·</span>
+          <a href={standardsHref}>{t.footerStandards}</a>
+          <span aria-hidden="true">·</span>
+          <a href={privacyHref}>{t.footerPrivacy}</a>
           <span aria-hidden="true">·</span>
           <a href="mailto:support@xcreator.org">support@xcreator.org</a>
         </p>
