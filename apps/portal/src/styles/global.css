@@ -557,6 +557,25 @@ button:focus-visible {
   max-width: 720px;
 }
 
+.footer-links {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-links span {
+  margin: 0 8px;
+  color: var(--faint);
+}
+
 .footer-rights {
   margin: 0;
   color: var(--faint);
