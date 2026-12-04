@@ -80,6 +80,13 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
+            slug: "private-economy-promotion-law",
+            title: {
+              zh: "民营经济促进法概述",
+              en: "Private Economy Promotion Law — Overview",
+            },
+          },
+          {
             slug: null,
             title: { zh: "证券法概述", en: "Securities Law — Overview" },
           },
