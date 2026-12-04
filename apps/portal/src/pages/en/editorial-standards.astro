@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Editorial Standards — XCreator",
+  url: "https://www.xcreator.org/en/editorial-standards/",
+  inLanguage: "en",
+  description:
+    "XCreator's editorial standards: sources, summaries, boundaries and corrections.",
+};
+---
+
+<Base
+  title="Editorial Standards — XCreator"
+  description="XCreator's editorial standards: official and authoritative sources only, summaries in original wording, no case-specific legal advice and no investment advice, with corrections and scheduled reviews."
+  lang="en"
+  canonical="https://www.xcreator.org/en/editorial-standards/"
+  alternateHref="https://www.xcreator.org/editorial-standards/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Standards</p>
+        <h2>Editorial standards</h2>
+        <p>
+          These standards apply to every XCreator domain. They are revised as
+          practice evolves, and this page is updated when they change.
+        </p>
+      </div>
+      <div class="page-body">
+        <h2>Sources</h2>
+        <ul>
+          <li>Key facts cite official and authoritative sources only.</li>
+          <li>No reliable source, no publish.</li>
+          <li>Every article links to its sources so readers can check them.</li>
+        </ul>
+        <h2>Summaries</h2>
+        <ul>
+          <li>Summaries are original wording, never full copies of the original text.</li>
+          <li>Figures, dates and conclusions follow the original.</li>
+          <li>Other people's views are credited to their source.</li>
+        </ul>
+        <h2>Boundaries</h2>
+        <ul>
+          <li>Content here is for study only.</li>
+          <li>No case-specific legal advice — for a specific matter, consult a licensed lawyer.</li>
+          <li>No investment advice — for a specific matter, consult a licensed professional.</li>
+        </ul>
+        <h2>Corrections and updates</h2>
+        <ul>
+          <li>Errors are corrected promptly and noted in the article.</li>
+          <li>When a law, policy or dataset changes, the affected articles are reviewed and updated.</li>
+          <li>Every article carries a last-reviewed date.</li>
+        </ul>
+        <p>
+          Spotted an error or have a question? Write to
+          <a href="mailto:support@xcreator.org">support@xcreator.org</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

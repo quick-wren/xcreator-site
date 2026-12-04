@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "About — XCreator",
+  url: "https://www.xcreator.org/en/about/",
+  inLanguage: "en",
+  description: "What XCreator is, how its content is made, and how to reach us.",
+};
+---
+
+<Base
+  title="About — XCreator"
+  description="What XCreator is, how its content is made, and how to reach us. XCreator goes deep in law, technology, finance and business, in Chinese and English, every piece sourced and reviewed on a schedule."
+  lang="en"
+  canonical="https://www.xcreator.org/en/about/"
+  alternateHref="https://www.xcreator.org/about/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">About</p>
+        <h2>About us</h2>
+        <p>
+          XCreator is a publication that goes deep in every field worth doing,
+          in Chinese and English.
+        </p>
+      </div>
+      <div class="page-body">
+        <h2>What XCreator is</h2>
+        <p>
+          XCreator started with law and is expanding one field at a time. Four
+          domains are live today: <a href="https://law.xcreator.org/en/">Law</a>,
+          <a href="https://finance.xcreator.org/en/">Finance</a>,
+          <a href="https://tech.xcreator.org/en/">Technology</a> and
+          <a href="https://business.xcreator.org/en/">Business</a>, with this
+          site as the portal. Each domain is run independently and clears a
+          compliance review before it goes live.
+        </p>
+        <h2>How content is made</h2>
+        <ul>
+          <li>Key facts cite official and authoritative sources only, with links in every article so readers can check them.</li>
+          <li>Summaries are original wording, never full copies of the original text.</li>
+          <li>Every article carries a last-reviewed date and is updated when its content goes stale.</li>
+          <li>General information only — no case-specific legal advice, no investment advice.</li>
+        </ul>
+        <p>
+          See the <a href="/en/editorial-standards/">editorial standards</a> for
+          details, and the <a href="/en/privacy/">privacy policy</a> for how
+          your information is handled.
+        </p>
+        <h2>Contact</h2>
+        <p>
+          Feedback, corrections and partnerships: write to
+          <a href="mailto:support@xcreator.org">support@xcreator.org</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "隐私政策 — XCreator",
+  url: "https://www.xcreator.org/privacy/",
+  inLanguage: "zh-CN",
+  description:
+    "XCreator 如何处理您的信息：本站不收集个人信息。",
+};
+---
+
+<Base
+  title="隐私政策 — XCreator"
+  description="XCreator 的隐私政策：本站没有账号、没有注册，不收集个人信息，不使用第三方统计工具；通过邮件联系时只用邮箱回复您的问题。"
+  lang="zh"
+  canonical="https://www.xcreator.org/privacy/"
+  alternateHref="https://www.xcreator.org/en/privacy/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Privacy · 隐私政策</p>
+        <h2>隐私政策</h2>
+        <p>
+          本站不收集个人信息。以下说明我们实际的做法。
+        </p>
+      </div>
+      <div class="page-body">
+        <h2>我们不收集什么</h2>
+        <ul>
+          <li>本站没有账号，没有注册，不要求提供任何个人信息。</li>
+          <li>本站不使用任何第三方统计或分析工具，不记录访客行为。</li>
+        </ul>
+        <h2>邮件联系</h2>
+        <p>
+          通过 <a href="mailto:support@xcreator.org">support@xcreator.org</a>
+          联系我们时，我们只会用您的邮箱地址回复您的问题，不会用于其他用途，也不会分享给第三方。
+        </p>
+        <h2>第三方服务</h2>
+        <ul>
+          <li>页面字体通过 Google Fonts 加载，浏览器加载字体时会向 Google 发出请求；除此之外，本站不加载任何第三方脚本。</li>
+          <li>站内链接可能指向外部网站，其隐私做法以对方为准。</li>
+        </ul>
+        <h2>本政策的变更</h2>
+        <p>
+          本政策如有变更，将在本页更新并标注最后更新日期。
+        </p>
+        <p class="page-updated">
+          最后更新：<time datetime="2026-12-04">2026-12-04</time>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

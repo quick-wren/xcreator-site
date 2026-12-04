@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "关于我们 — XCreator",
+  url: "https://www.xcreator.org/about/",
+  inLanguage: "zh-CN",
+  description:
+    "XCreator 是什么、怎么做内容，以及如何联系我们。",
+};
+---
+
+<Base
+  title="关于我们 — XCreator"
+  description="XCreator 是什么、怎么做内容，以及如何联系我们。XCreator 深耕法律、科技、金融与商业四个领域，中英双语，每篇引用来源、定期复核。"
+  lang="zh"
+  canonical="https://www.xcreator.org/about/"
+  alternateHref="https://www.xcreator.org/en/about/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">About · 关于我们</p>
+        <h2>关于我们</h2>
+        <p>
+          XCreator 是一个内容站，深耕每一个值得做的领域，中英双语。
+        </p>
+      </div>
+      <div class="page-body">
+        <h2>XCreator 是什么</h2>
+        <p>
+          XCreator 从法律开始，逐步覆盖每一个值得深耕的领域。目前上线四个栏目：<a
+            href="https://law.xcreator.org/zh/">法律</a
+          >、<a href="https://finance.xcreator.org/zh/">金融</a>、<a
+            href="https://tech.xcreator.org/zh/">科技</a
+          >与<a href="https://business.xcreator.org/zh/">商业</a>，本站为门户。每个栏目独立运营，上线前先过合规审查。
+        </p>
+        <h2>内容怎么做</h2>
+        <ul>
+          <li>关键事实只引官方与权威机构，每篇附来源链接，读者可以自行核对。</li>
+          <li>摘要为原创表述，不全文复制原文。</li>
+          <li>每篇文章标注最后复核日期，内容过时后及时更新。</li>
+          <li>只提供一般信息，不做个案法律意见，不做投资建议。</li>
+        </ul>
+        <p>
+          具体标准见<a href="/editorial-standards/">编辑标准</a>；本站如何处理您的信息，见<a
+            href="/privacy/">隐私政策</a>。
+        </p>
+        <h2>联系我们</h2>
+        <p>
+          意见、纠错与合作，请发邮件至 <a href="mailto:support@xcreator.org"
+            >support@xcreator.org</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
