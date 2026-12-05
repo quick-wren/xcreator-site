@@ -10,6 +10,10 @@ const digests = (await getCollection("digest"))
 
 const latest = digests[0];
 
+const deeps = (await getCollection("deep"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -100,22 +104,40 @@ const paperBriefs = latest
         快讯之外的长文：把一周或一个月的大事串起来，讲清楚它为什么重要、会往哪走。
       </p>
       <div class="planned-grid">
-        <div class="planned-card">
-          <span class="tag tag-planned">筹备中</span>
-          <h3>模型选型方法论</h3>
-          <p>质量、速度、价格三者怎么一起看；榜单分数与实际体验的差距在哪。</p>
-        </div>
-        <div class="planned-card">
-          <span class="tag tag-planned">筹备中</span>
-          <h3>智能体工程实践</h3>
-          <p>搜索智能体、编码智能体怎么做评测、怎么排障：只写真正跑通过的东西。</p>
-        </div>
-        <div class="planned-card">
-          <span class="tag tag-planned">筹备中</span>
-          <h3>本地部署指南</h3>
-          <p>开源模型在本地跑起来：硬件、推理框架与成本的实测记录。</p>
-        </div>
+        {
+          deeps.map((d) => {
+            const slug = d.id.split("/").pop()!.replace(/\.md$/, "");
+            return (
+              <a class="planned-card planned-card-link" href={`/${lang}/deep/${slug}/`}>
+                <span class="tag tag-live">已发布</span>
+                <h3>{d.data.title}</h3>
+                <p>{d.data.description}</p>
+              </a>
+            );
+          })
+        }
       </div>
+    </section>
+
+    <section class="home-section" id="tools">
+      <h2>小工具 <span>Tools</span></h2>
+      <p class="section-intro">
+        不用注册、不用上传数据的小工具，都在浏览器里算完。
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href={`/${lang}/tools/llm-cost/`}>
+            LLM API 调用成本估算器
+            <small>选模型、填每月 token 量，算出月费用；预置 6 个主流模型的公开标价</small>
+          </a>
+        </li>
+        <li>
+          <a href={`/${lang}/search/`}>
+            站内搜索
+            <small>搜本站的每日快讯与深度解读，纯前端过滤</small>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section class="home-section" id="papers">

@@ -732,6 +732,202 @@ button:focus-visible {
   }
 }
 
+/* ---------- deep dives (prose) ---------- */
+
+.prose h2 {
+  margin: 36px 0 12px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.prose h3 {
+  margin: 28px 0 10px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.prose li {
+  margin-bottom: 6px;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--accent-soft);
+}
+
+.prose a {
+  overflow-wrap: anywhere;
+}
+
+.prose strong {
+  color: var(--ink);
+}
+
+.planned-card-link {
+  display: block;
+  text-decoration: none;
+}
+
+.planned-card-link:hover {
+  border-color: var(--accent);
+}
+
+.planned-card-link:hover h3 {
+  color: var(--accent-soft);
+}
+
+/* ---------- tools & search ---------- */
+
+.tool {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.tool-field {
+  margin-bottom: 18px;
+}
+
+.tool-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tool-field input,
+.tool-field select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  padding: 11px 14px;
+}
+
+.tool-field input:focus,
+.tool-field select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tool-hint {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
+
+.tool-hint strong {
+  color: var(--muted);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 18px;
+}
+
+.tool-result {
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin-top: 6px;
+}
+
+.tool-result dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 24px;
+}
+
+.tool-result dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tool-result dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tool-result dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tool-result .tool-total dd {
+  color: var(--accent);
+  font-size: 26px;
+}
+
+.tool-notes h2 {
+  margin: 32px 0 10px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.tool-notes ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.tool-notes li {
+  margin-bottom: 6px;
+}
+
+.search-results {
+  margin-top: 8px;
+}
+
+.search-empty {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- footer X link ---------- */
+
+.footer-links a.footer-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.footer-links a.footer-x svg {
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

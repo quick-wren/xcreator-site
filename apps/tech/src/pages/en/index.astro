@@ -10,6 +10,10 @@ const digests = (await getCollection("digest"))
 
 const latest = digests[0];
 
+const deeps = (await getCollection("deep"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -100,22 +104,40 @@ const paperBriefs = latest
         Longer pieces beyond the digest: connecting a week or a month of events, explaining why they matter and where they are heading.
       </p>
       <div class="planned-grid">
-        <div class="planned-card">
-          <span class="tag tag-planned">Planned</span>
-          <h3>How to pick a model</h3>
-          <p>Quality, speed and price read together — and where leaderboard scores diverge from real experience.</p>
-        </div>
-        <div class="planned-card">
-          <span class="tag tag-planned">Planned</span>
-          <h3>Agent engineering in practice</h3>
-          <p>How search and coding agents are evaluated and debugged: only what has actually been built and run.</p>
-        </div>
-        <div class="planned-card">
-          <span class="tag tag-planned">Planned</span>
-          <h3>Self-hosting guide</h3>
-          <p>Running open models locally: hardware, inference stacks and measured costs.</p>
-        </div>
+        {
+          deeps.map((d) => {
+            const slug = d.id.split("/").pop()!.replace(/\.md$/, "");
+            return (
+              <a class="planned-card planned-card-link" href={`/${lang}/deep/${slug}/`}>
+                <span class="tag tag-live">Published</span>
+                <h3>{d.data.title}</h3>
+                <p>{d.data.description}</p>
+              </a>
+            );
+          })
+        }
       </div>
+    </section>
+
+    <section class="home-section" id="tools">
+      <h2>Tools <span>小工具</span></h2>
+      <p class="section-intro">
+        Small tools that need no sign-up and upload nothing — everything is calculated in your browser.
+      </p>
+      <ul class="sources-list">
+        <li>
+          <a href={`/${lang}/tools/llm-cost/`}>
+            LLM API Cost Estimator
+            <small>Pick a model, enter monthly token usage, get a monthly estimate; preset list prices for 6 major models</small>
+          </a>
+        </li>
+        <li>
+          <a href={`/${lang}/search/`}>
+            Site Search
+            <small>Search this site's daily digests and deep dives, filtered client-side</small>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section class="home-section" id="papers">

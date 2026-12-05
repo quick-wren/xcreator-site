@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import Deep from "../../../layouts/Deep.astro";
+
+export async function getStaticPaths() {
+  const deeps = await getCollection("deep");
+  return deeps.map((entry) => {
+    const [lang, file] = entry.id.split("/");
+    const slug = file.replace(/\.md$/, "");
+    return { params: { lang, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+---
+
+<Deep entry={entry} />

@@ -1,0 +1,157 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Site Search — XCreator Tech",
+  url: "https://tech.xcreator.org/en/search/",
+  inLanguage: "en",
+  description:
+    "Search this site's daily digests and deep dives. Pure client-side search; nothing is uploaded.",
+};
+
+const digests = (await getCollection("digest"))
+  .filter((e) => e.data.lang === lang)
+  .map((e) => ({
+    type: "digest",
+    title: e.data.title,
+    description: e.data.description,
+    url: `/${lang}/digest/${e.data.date}/`,
+    date: e.data.date,
+  }));
+
+const deeps = (await getCollection("deep"))
+  .filter((e) => e.data.lang === lang)
+  .map((e) => {
+    const slug = e.id.split("/").pop()!.replace(/\.md$/, "");
+    return {
+      type: "deep",
+      title: e.data.title,
+      description: e.data.description,
+      url: `/${lang}/deep/${slug}/`,
+      date: e.data.date,
+    };
+  });
+
+const index = [...deeps, ...digests].sort((a, b) =>
+  a.date < b.date ? 1 : -1
+);
+const indexJson = JSON.stringify(index);
+---
+
+<Base
+  title="Site Search — XCreator Tech"
+  description="Search this site's daily digests and deep dives. Pure client-side search; nothing is uploaded. Bilingual."
+  lang="en"
+  canonical="https://tech.xcreator.org/en/search/"
+  alternateHref="https://tech.xcreator.org/zh/search/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Site Search</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">Tools · 小工具</p>
+        <h1>Site Search</h1>
+        <p class="article-dek">
+          Search this site's daily digests and deep dives. The index is generated at build time and ships with the page; searching happens entirely in your browser.
+        </p>
+      </header>
+
+      <section class="tool" aria-label="Site search">
+        <div class="tool-field">
+          <label for="q">Keywords</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Try: model selection, agents, self-hosting…"
+            autocomplete="off"
+          />
+          <p class="tool-hint" id="count" aria-live="polite">
+            {index.length} articles in total
+          </p>
+        </div>
+        <ul class="digest-list search-results" id="results"></ul>
+        <p class="search-empty" id="empty" hidden>No matches — try different keywords.</p>
+      </section>
+    </div>
+  </article>
+
+  <script type="application/json" id="search-index" set:html={indexJson} />
+
+  <script is:inline>
+    (function () {
+      var index = JSON.parse(
+        document.getElementById("search-index").textContent
+      );
+      var qEl = document.getElementById("q");
+      var resultsEl = document.getElementById("results");
+      var countEl = document.getElementById("count");
+      var emptyEl = document.getElementById("empty");
+      var total = index.length;
+
+      function typeLabel(t) {
+        return t === "deep" ? "Deep Dive" : "Daily Digest";
+      }
+
+      function render(list) {
+        resultsEl.innerHTML = "";
+        list.forEach(function (item) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = item.url;
+          var time = document.createElement("time");
+          time.setAttribute("datetime", item.date);
+          time.textContent = item.date;
+          var title = document.createElement("span");
+          title.className = "title";
+          title.textContent = item.title;
+          var small = document.createElement("small");
+          small.textContent = item.description;
+          title.appendChild(small);
+          var count = document.createElement("span");
+          count.className = "count";
+          count.textContent = typeLabel(item.type);
+          a.appendChild(time);
+          a.appendChild(title);
+          a.appendChild(count);
+          li.appendChild(a);
+          resultsEl.appendChild(li);
+        });
+        countEl.textContent =
+          list.length === total
+            ? total + " articles in total"
+            : "Found " + list.length + " of " + total + " articles";
+        emptyEl.hidden = list.length > 0;
+      }
+
+      qEl.addEventListener("input", function () {
+        var q = qEl.value.trim().toLowerCase();
+        if (!q) {
+          render(index);
+          return;
+        }
+        render(
+          index.filter(function (item) {
+            return (
+              item.title.toLowerCase().indexOf(q) !== -1 ||
+              item.description.toLowerCase().indexOf(q) !== -1
+            );
+          })
+        );
+      });
+
+      render(index);
+    })();
+  </script>
+</Base>

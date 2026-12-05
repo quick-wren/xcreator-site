@@ -1,0 +1,199 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "LLM API 调用成本估算器 — XCreator Tech",
+  url: "https://tech.xcreator.org/zh/tools/llm-cost/",
+  inLanguage: "zh-CN",
+  description:
+    "按模型单价与每月 token 用量，估算 LLM API 的月费用。纯前端计算，不上传任何数据。",
+};
+
+// Preset list prices, USD per million tokens, standard tier, as read in
+// early December 2026 from each vendor's official pricing page. Prices
+// change — the official page always governs. DeepSeek shows peak rates;
+// off-peak is half.
+const presets = [
+  { name: "Claude Sonnet 5.5", input: 2, output: 10, source: "Anthropic 定价" },
+  { name: "Claude Haiku 5.5（短提示词）", input: 0.1, output: 0.5, source: "Anthropic 定价" },
+  { name: "GPT-5.6 Sol", input: 5, output: 30, source: "OpenAI 定价" },
+  { name: "GPT-5.6 Luna", input: 0.2, output: 1.2, source: "OpenAI 定价" },
+  { name: "Gemini 3.5 Flash", input: 1.5, output: 9, source: "Google Gemini API 定价" },
+  { name: "DeepSeek V4.1 Flash（高峰）", input: 0.3, output: 1.2, source: "DeepSeek 定价" },
+];
+---
+
+<Base
+  title="LLM API 调用成本估算器 — XCreator Tech"
+  description="按模型单价与每月 token 用量，估算 LLM API 的月费用。纯前端计算，不上传任何数据。中英双语。"
+  lang="zh"
+  canonical="https://tech.xcreator.org/zh/tools/llm-cost/"
+  alternateHref="https://tech.xcreator.org/en/tools/llm-cost/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/zh/#tools">小工具</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">LLM API 调用成本估算器</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">小工具 · Tools</p>
+        <h1>LLM API 调用成本估算器</h1>
+        <p class="article-dek">
+          选一个模型（或自己填单价），再填每月 token 用量，算出月费用。全部在浏览器里算，不上传任何数据。
+        </p>
+      </header>
+
+      <section class="tool" aria-label="成本估算器">
+        <div class="tool-field">
+          <label for="preset">模型（预置公开标价）</label>
+          <select id="preset">
+            {
+              presets.map((p, i) => (
+                <option value={i}>
+                  {p.name} — 输入 ${p.input} / 输出 ${p.output} 每百万 token
+                </option>
+              ))
+            }
+            <option value="custom">自定义单价…</option>
+          </select>
+          <p class="tool-hint">
+            预置价为 2026 年 12 月初各厂商官方定价页的标准价（美元 / 每百万 token）。价格会变，<strong>以官方页为准</strong>。DeepSeek 为高峰价，非高峰减半。
+          </p>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="inputPrice">输入单价（美元 / 每百万 token）</label>
+            <input id="inputPrice" type="number" min="0" step="0.01" value="2" inputmode="decimal" />
+          </div>
+          <div class="tool-field">
+            <label for="outputPrice">输出单价（美元 / 每百万 token）</label>
+            <input id="outputPrice" type="number" min="0" step="0.01" value="10" inputmode="decimal" />
+          </div>
+          <div class="tool-field">
+            <label for="inputTokens">每月输入 token 数</label>
+            <input id="inputTokens" type="number" min="0" step="1000" value="10000000" inputmode="numeric" />
+          </div>
+          <div class="tool-field">
+            <label for="outputTokens">每月输出 token 数</label>
+            <input id="outputTokens" type="number" min="0" step="1000" value="2000000" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="tool-result" aria-live="polite">
+          <dl>
+            <div>
+              <dt>输入费用</dt>
+              <dd id="inputCost">$20.00</dd>
+            </div>
+            <div>
+              <dt>输出费用</dt>
+              <dd id="outputCost">$20.00</dd>
+            </div>
+            <div class="tool-total">
+              <dt>每月合计</dt>
+              <dd id="monthlyTotal">$40.00</dd>
+            </div>
+            <div>
+              <dt>每年合计（按月 × 12）</dt>
+              <dd id="yearlyTotal">$480.00</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="tool-notes">
+        <h2>公式与验算</h2>
+        <p>
+          月费用 = 每月输入 token ÷ 1,000,000 × 输入单价 + 每月输出 token ÷ 1,000,000 × 输出单价。
+        </p>
+        <p>
+          验算：Claude Sonnet 5.5（输入 2 美元、输出 10 美元），每月 1000 万输入 + 200 万输出，费用为
+          10 × 2 + 2 × 10 = <strong>40.00 美元</strong>。页面默认值就是这组数，打开即应显示 $40.00。
+        </p>
+        <h2>没算进去的</h2>
+        <p>
+          缓存输入、批量折扣、长上下文加价、图片 / 音频等非文本计费、税费与最低消费都不在公式里；推理模型的思考 token 按输出计费。估算只用于比价与预算，账单以厂商为准。
+        </p>
+        <h2>单价来源</h2>
+        <ul>
+          <li>
+            Anthropic：<a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">anthropic.com/pricing</a>
+          </li>
+          <li>
+            OpenAI：<a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">openai.com/api/pricing</a>
+          </li>
+          <li>
+            Google：<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">ai.google.dev/gemini-api/docs/pricing</a>
+          </li>
+          <li>
+            DeepSeek：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">api-docs.deepseek.com/quick_start/pricing</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline define:vars={{ presets }}>
+    (function () {
+      var presetEl = document.getElementById("preset");
+      var inputPriceEl = document.getElementById("inputPrice");
+      var outputPriceEl = document.getElementById("outputPrice");
+      var inputTokensEl = document.getElementById("inputTokens");
+      var outputTokensEl = document.getElementById("outputTokens");
+      var inputCostEl = document.getElementById("inputCost");
+      var outputCostEl = document.getElementById("outputCost");
+      var monthlyTotalEl = document.getElementById("monthlyTotal");
+      var yearlyTotalEl = document.getElementById("yearlyTotal");
+
+      function num(el) {
+        var v = parseFloat(el.value);
+        return isFinite(v) && v > 0 ? v : 0;
+      }
+
+      function money(n) {
+        return "$" + n.toFixed(2);
+      }
+
+      function calc() {
+        var inCost = (num(inputTokensEl) / 1000000) * num(inputPriceEl);
+        var outCost = (num(outputTokensEl) / 1000000) * num(outputPriceEl);
+        var monthly = inCost + outCost;
+        inputCostEl.textContent = money(inCost);
+        outputCostEl.textContent = money(outCost);
+        monthlyTotalEl.textContent = money(monthly);
+        yearlyTotalEl.textContent = money(monthly * 12);
+      }
+
+      presetEl.addEventListener("change", function () {
+        if (presetEl.value === "custom") return;
+        var p = presets[parseInt(presetEl.value, 10)];
+        inputPriceEl.value = String(p.input);
+        outputPriceEl.value = String(p.output);
+        calc();
+      });
+
+      [inputPriceEl, outputPriceEl, inputTokensEl, outputTokensEl].forEach(
+        function (el) {
+          el.addEventListener("input", function () {
+            presetEl.value = "custom";
+            calc();
+          });
+        }
+      );
+
+      calc();
+    })();
+  </script>
+</Base>

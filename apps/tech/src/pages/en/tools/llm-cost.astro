@@ -1,0 +1,199 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "LLM API Cost Estimator — XCreator Tech",
+  url: "https://tech.xcreator.org/en/tools/llm-cost/",
+  inLanguage: "en",
+  description:
+    "Estimate your monthly LLM API bill from model prices and monthly token usage. Pure front-end calculation; nothing is uploaded.",
+};
+
+// Preset list prices, USD per million tokens, standard tier, as read in
+// early December 2026 from each vendor's official pricing page. Prices
+// change — the official page always governs. DeepSeek shows peak rates;
+// off-peak is half.
+const presets = [
+  { name: "Claude Sonnet 5.5", input: 2, output: 10, source: "Anthropic pricing" },
+  { name: "Claude Haiku 5.5 (short prompts)", input: 0.1, output: 0.5, source: "Anthropic pricing" },
+  { name: "GPT-5.6 Sol", input: 5, output: 30, source: "OpenAI pricing" },
+  { name: "GPT-5.6 Luna", input: 0.2, output: 1.2, source: "OpenAI pricing" },
+  { name: "Gemini 3.5 Flash", input: 1.5, output: 9, source: "Google Gemini API pricing" },
+  { name: "DeepSeek V4.1 Flash (peak)", input: 0.3, output: 1.2, source: "DeepSeek pricing" },
+];
+---
+
+<Base
+  title="LLM API Cost Estimator — XCreator Tech"
+  description="Estimate your monthly LLM API bill from model prices and monthly token usage. Pure front-end calculation; nothing is uploaded. Bilingual."
+  lang="en"
+  canonical="https://tech.xcreator.org/en/tools/llm-cost/"
+  alternateHref="https://tech.xcreator.org/zh/tools/llm-cost/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en/#tools">Tools</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">LLM API Cost Estimator</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">Tools · 小工具</p>
+        <h1>LLM API Cost Estimator</h1>
+        <p class="article-dek">
+          Pick a model (or enter your own prices), add your monthly token usage, and get a monthly estimate. Everything is calculated in your browser; nothing is uploaded.
+        </p>
+      </header>
+
+      <section class="tool" aria-label="Cost estimator">
+        <div class="tool-field">
+          <label for="preset">Model (preset public list prices)</label>
+          <select id="preset">
+            {
+              presets.map((p, i) => (
+                <option value={i}>
+                  {p.name} — input ${p.input} / output ${p.output} per million tokens
+                </option>
+              ))
+            }
+            <option value="custom">Custom prices…</option>
+          </select>
+          <p class="tool-hint">
+            Preset prices are standard list prices from each vendor's official pricing page, read in early December 2026 (USD per million tokens). Prices change — <strong>the official page governs</strong>. DeepSeek shows peak rates; off-peak is half.
+          </p>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-field">
+            <label for="inputPrice">Input price (USD per million tokens)</label>
+            <input id="inputPrice" type="number" min="0" step="0.01" value="2" inputmode="decimal" />
+          </div>
+          <div class="tool-field">
+            <label for="outputPrice">Output price (USD per million tokens)</label>
+            <input id="outputPrice" type="number" min="0" step="0.01" value="10" inputmode="decimal" />
+          </div>
+          <div class="tool-field">
+            <label for="inputTokens">Monthly input tokens</label>
+            <input id="inputTokens" type="number" min="0" step="1000" value="10000000" inputmode="numeric" />
+          </div>
+          <div class="tool-field">
+            <label for="outputTokens">Monthly output tokens</label>
+            <input id="outputTokens" type="number" min="0" step="1000" value="2000000" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="tool-result" aria-live="polite">
+          <dl>
+            <div>
+              <dt>Input cost</dt>
+              <dd id="inputCost">$20.00</dd>
+            </div>
+            <div>
+              <dt>Output cost</dt>
+              <dd id="outputCost">$20.00</dd>
+            </div>
+            <div class="tool-total">
+              <dt>Monthly total</dt>
+              <dd id="monthlyTotal">$40.00</dd>
+            </div>
+            <div>
+              <dt>Yearly total (monthly × 12)</dt>
+              <dd id="yearlyTotal">$480.00</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="tool-notes">
+        <h2>Formula and worked check</h2>
+        <p>
+          Monthly cost = monthly input tokens ÷ 1,000,000 × input price + monthly output tokens ÷ 1,000,000 × output price.
+        </p>
+        <p>
+          Worked check: Claude Sonnet 5.5 (input $2, output $10), 10 million input + 2 million output tokens a month, costs
+          10 × 2 + 2 × 10 = <strong>$40.00</strong>. The page loads with exactly those values, so it should show $40.00 on open.
+        </p>
+        <h2>What is not included</h2>
+        <p>
+          Cached input, batch discounts, long-context surcharges, image / audio and other non-text billing, taxes and minimums are all outside this formula; reasoning tokens on thinking models are billed as output. Use the estimate for comparison and budgeting; the vendor's bill governs.
+        </p>
+        <h2>Price sources</h2>
+        <ul>
+          <li>
+            Anthropic: <a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">anthropic.com/pricing</a>
+          </li>
+          <li>
+            OpenAI: <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">openai.com/api/pricing</a>
+          </li>
+          <li>
+            Google: <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">ai.google.dev/gemini-api/docs/pricing</a>
+          </li>
+          <li>
+            DeepSeek: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">api-docs.deepseek.com/quick_start/pricing</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline define:vars={{ presets }}>
+    (function () {
+      var presetEl = document.getElementById("preset");
+      var inputPriceEl = document.getElementById("inputPrice");
+      var outputPriceEl = document.getElementById("outputPrice");
+      var inputTokensEl = document.getElementById("inputTokens");
+      var outputTokensEl = document.getElementById("outputTokens");
+      var inputCostEl = document.getElementById("inputCost");
+      var outputCostEl = document.getElementById("outputCost");
+      var monthlyTotalEl = document.getElementById("monthlyTotal");
+      var yearlyTotalEl = document.getElementById("yearlyTotal");
+
+      function num(el) {
+        var v = parseFloat(el.value);
+        return isFinite(v) && v > 0 ? v : 0;
+      }
+
+      function money(n) {
+        return "$" + n.toFixed(2);
+      }
+
+      function calc() {
+        var inCost = (num(inputTokensEl) / 1000000) * num(inputPriceEl);
+        var outCost = (num(outputTokensEl) / 1000000) * num(outputPriceEl);
+        var monthly = inCost + outCost;
+        inputCostEl.textContent = money(inCost);
+        outputCostEl.textContent = money(outCost);
+        monthlyTotalEl.textContent = money(monthly);
+        yearlyTotalEl.textContent = money(monthly * 12);
+      }
+
+      presetEl.addEventListener("change", function () {
+        if (presetEl.value === "custom") return;
+        var p = presets[parseInt(presetEl.value, 10)];
+        inputPriceEl.value = String(p.input);
+        outputPriceEl.value = String(p.output);
+        calc();
+      });
+
+      [inputPriceEl, outputPriceEl, inputTokensEl, outputTokensEl].forEach(
+        function (el) {
+          el.addEventListener("input", function () {
+            presetEl.value = "custom";
+            calc();
+          });
+        }
+      );
+
+      calc();
+    })();
+  </script>
+</Base>

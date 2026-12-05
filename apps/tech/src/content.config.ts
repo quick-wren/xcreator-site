@@ -27,4 +27,20 @@ const digest = defineCollection({
   }),
 });
 
-export const collections = { digest };
+// Deep dives: long-form articles. Files live under
+// src/content/deep/<lang>/<slug>.md ; schema mirrors digest minus the
+// per-item list — the article body is the Markdown content itself.
+const deep = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/deep" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    lang: z.enum(["zh", "en"]),
+    date: z.string(), // YYYY-MM-DD
+    sources: z.array(
+      z.object({ label: z.string(), url: z.string().url() })
+    ),
+  }),
+});
+
+export const collections = { digest, deep };

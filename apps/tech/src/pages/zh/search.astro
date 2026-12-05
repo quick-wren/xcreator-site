@@ -1,0 +1,156 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "站内搜索 — XCreator Tech",
+  url: "https://tech.xcreator.org/zh/search/",
+  inLanguage: "zh-CN",
+  description: "搜索本站的每日快讯与深度解读。纯前端搜索，不上传任何数据。",
+};
+
+const digests = (await getCollection("digest"))
+  .filter((e) => e.data.lang === lang)
+  .map((e) => ({
+    type: "digest",
+    title: e.data.title,
+    description: e.data.description,
+    url: `/${lang}/digest/${e.data.date}/`,
+    date: e.data.date,
+  }));
+
+const deeps = (await getCollection("deep"))
+  .filter((e) => e.data.lang === lang)
+  .map((e) => {
+    const slug = e.id.split("/").pop()!.replace(/\.md$/, "");
+    return {
+      type: "deep",
+      title: e.data.title,
+      description: e.data.description,
+      url: `/${lang}/deep/${slug}/`,
+      date: e.data.date,
+    };
+  });
+
+const index = [...deeps, ...digests].sort((a, b) =>
+  a.date < b.date ? 1 : -1
+);
+const indexJson = JSON.stringify(index);
+---
+
+<Base
+  title="站内搜索 — XCreator Tech"
+  description="搜索本站的每日快讯与深度解读。纯前端搜索，不上传任何数据。中英双语。"
+  lang="zh"
+  canonical="https://tech.xcreator.org/zh/search/"
+  alternateHref="https://tech.xcreator.org/en/search/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">站内搜索</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">小工具 · Tools</p>
+        <h1>站内搜索</h1>
+        <p class="article-dek">
+          搜索本站的每日快讯与深度解读。索引在构建时生成、随页面一起下发，搜索全在浏览器里完成。
+        </p>
+      </header>
+
+      <section class="tool" aria-label="站内搜索">
+        <div class="tool-field">
+          <label for="q">关键词</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="例如：模型选型、智能体、本地部署…"
+            autocomplete="off"
+          />
+          <p class="tool-hint" id="count" aria-live="polite">
+            共 {index.length} 篇
+          </p>
+        </div>
+        <ul class="digest-list search-results" id="results"></ul>
+        <p class="search-empty" id="empty" hidden>没有找到相关内容，换个关键词试试。</p>
+      </section>
+    </div>
+  </article>
+
+  <script type="application/json" id="search-index" set:html={indexJson} />
+
+  <script is:inline>
+    (function () {
+      var index = JSON.parse(
+        document.getElementById("search-index").textContent
+      );
+      var qEl = document.getElementById("q");
+      var resultsEl = document.getElementById("results");
+      var countEl = document.getElementById("count");
+      var emptyEl = document.getElementById("empty");
+      var total = index.length;
+
+      function typeLabel(t) {
+        return t === "deep" ? "深度解读" : "每日快讯";
+      }
+
+      function render(list) {
+        resultsEl.innerHTML = "";
+        list.forEach(function (item) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = item.url;
+          var time = document.createElement("time");
+          time.setAttribute("datetime", item.date);
+          time.textContent = item.date;
+          var title = document.createElement("span");
+          title.className = "title";
+          title.textContent = item.title;
+          var small = document.createElement("small");
+          small.textContent = item.description;
+          title.appendChild(small);
+          var count = document.createElement("span");
+          count.className = "count";
+          count.textContent = typeLabel(item.type);
+          a.appendChild(time);
+          a.appendChild(title);
+          a.appendChild(count);
+          li.appendChild(a);
+          resultsEl.appendChild(li);
+        });
+        countEl.textContent =
+          list.length === total
+            ? "共 " + total + " 篇"
+            : "找到 " + list.length + " 篇（共 " + total + " 篇）";
+        emptyEl.hidden = list.length > 0;
+      }
+
+      qEl.addEventListener("input", function () {
+        var q = qEl.value.trim().toLowerCase();
+        if (!q) {
+          render(index);
+          return;
+        }
+        render(
+          index.filter(function (item) {
+            return (
+              item.title.toLowerCase().indexOf(q) !== -1 ||
+              item.description.toLowerCase().indexOf(q) !== -1
+            );
+          })
+        );
+      });
+
+      render(index);
+    })();
+  </script>
+</Base>
