@@ -36,8 +36,8 @@ const jsonLd = {
         读懂财报、理解融资轮次、办好一家公司。只讲一般商业知识，每篇引用权威来源，数字以官方公布为准；不承诺任何商业结果。
       </p>
       <ul class="hero-meta">
-        <li><b>3</b> 篇首批简报</li>
-        <li><b>6</b> 个官方来源</li>
+        <li><b>9</b> 篇简报</li>
+        <li><b>9</b> 个官方来源</li>
         <li><b>中英</b> 双语</li>
       </ul>
     </div>
@@ -73,21 +73,40 @@ const jsonLd = {
         下一批简报的主题。只上核实过的内容，不赶工。
       </p>
       <div class="guides-grid">
-        <div class="guide-card tint-peach">
-          <span class="tag-planned">筹备中</span>
+        <a class="guide-card guide-card-link tint-peach" href="/zh/brief/reading-articles-of-association/">
+          <span class="tag-published">已发布</span>
           <h3>公司章程怎么读</h3>
           <p>章程里的关键条款：股权结构、表决权、董事会与股东权利。</p>
-        </div>
-        <div class="guide-card tint-mint">
-          <span class="tag-planned">筹备中</span>
+        </a>
+        <a class="guide-card guide-card-link tint-mint" href="/zh/brief/trademark-registration-basics/">
+          <span class="tag-published">已发布</span>
           <h3>商标注册基础</h3>
           <p>商标的类别、检索与申请流程，以及常见的驳回原因。</p>
-        </div>
-        <div class="guide-card tint-sky">
-          <span class="tag-planned">筹备中</span>
+        </a>
+        <a class="guide-card guide-card-link tint-sky" href="/zh/brief/cross-border-ecommerce-compliance/">
+          <span class="tag-published">已发布</span>
           <h3>跨境电商合规要点</h3>
           <p>平台规则、税务与数据合规：先知道红线，再谈增长。</p>
-        </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" id="tools">
+      <h2>工具与搜索 <span>Tools &amp; Search</span></h2>
+      <p class="section-intro">
+        随手可用的小工具与站内搜索，全部在浏览器本地运行，不上传任何数据。
+      </p>
+      <div class="guides-grid">
+        <a class="guide-card guide-card-link tint-lavender" href="/zh/tools/equity-voting/">
+          <span class="tag-published">工具</span>
+          <h3>股权比例与表决权测算器</h3>
+          <p>输入各股东出资额，算出持股比例与表决权占比，对照三分之二、过半数、34% 否决线等关键阈值。</p>
+        </a>
+        <a class="guide-card guide-card-link tint-yellow" href="/zh/search/">
+          <span class="tag-published">搜索</span>
+          <h3>站内搜索</h3>
+          <p>按标题、描述、分类或标签搜索本站全部简报。</p>
+        </a>
       </div>
     </section>
 
@@ -133,7 +152,48 @@ const jsonLd = {
             <small>风险投资标准法律文件（模型文件）</small>
           </a>
         </li>
+        <li>
+          <a href="https://cicc.court.gov.cn/html/1/218/62/83/12910.html" target="_blank" rel="noopener noreferrer">
+            最高人民法院国际商事法庭 · 中华人民共和国公司法（2023 年修订）
+            <small>新《公司法》全文：章程、表决权、出资与股权转让</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://sbj.cnipa.gov.cn/" target="_blank" rel="noopener noreferrer">
+            国家知识产权局商标局 · 中国商标网
+            <small>商标注册申请、收费标准与网上服务系统</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.mofcom.gov.cn/zfxxgk/gkml/art/2021/art_1e97a9dbe17b45398e962927596b16f9.html" target="_blank" rel="noopener noreferrer">
+            海关总署公告 2018 年第 194 号 · 跨境电商零售进出口监管
+            <small>跨境电商“三单”传输、1210 与清单核放规则</small>
+          </a>
+        </li>
       </ul>
     </section>
   </div>
 </Base>
+
+<style>
+  .guide-card-link {
+    display: block;
+    text-decoration: none;
+  }
+  .guide-card-link:hover {
+    text-decoration: none;
+  }
+  .tag-published {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+</style>

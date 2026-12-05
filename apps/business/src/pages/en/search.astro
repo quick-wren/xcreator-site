@@ -1,0 +1,162 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const briefs = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.title < b.data.title ? -1 : 1));
+
+const index = briefs.map((b) => ({
+  title: b.data.title,
+  description: b.data.description,
+  category: b.data.category,
+  tags: b.data.tags,
+  reviewedDate: b.data.reviewedDate,
+  url: `/${lang}/brief/${b.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`,
+}));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SearchResultsPage",
+  name: "Site Search — XCreator Business",
+  url: "https://business.xcreator.org/en/search/",
+  inLanguage: ["en"],
+  description:
+    "Search all business briefs on this site by title, description, category or tag. Matching runs entirely in your browser.",
+};
+---
+
+<Base
+  title="Site Search | XCreator Business"
+  description="Search all business briefs on this site by title, description, category or tag. Matching runs entirely in your browser — nothing is uploaded."
+  lang="en"
+  canonical="https://business.xcreator.org/en/search/"
+  alternateHref="https://business.xcreator.org/zh/search/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · Search</p>
+      <h1>Site search<br /><span>站内搜索</span></h1>
+      <p class="lede">
+        Search every business brief on this site by title, description,
+        category or tag. Matching runs entirely in your browser — nothing is
+        uploaded.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="search">
+      <h2>Search briefs <span>搜索简报</span></h2>
+      <div class="tool-box">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Try: trademark, articles, registered capital…"
+          aria-label="Search briefs"
+          autocomplete="off"
+        />
+        <p class="search-count" id="search-count"></p>
+      </div>
+      <ul class="brief-list" id="search-results"></ul>
+      <p class="tool-note" id="search-empty" hidden>No matching briefs — try a different keyword.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+    margin-bottom: 20px;
+  }
+  .tool-box input[type="search"] {
+    font: inherit;
+    font-size: 16px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    box-sizing: border-box;
+  }
+  .tool-box input[type="search"]:focus {
+    outline: 2px solid var(--hatch-widget-focus, #2563eb);
+    outline-offset: 1px;
+  }
+  .search-count {
+    font-size: 14px;
+    color: var(--slate);
+    margin: 12px 0 0;
+  }
+  .tool-note {
+    font-size: 14px;
+    color: var(--slate);
+  }
+</style>
+
+<script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+
+<script>
+  const index = JSON.parse(document.getElementById("search-index").textContent);
+  const input = document.getElementById("search-input");
+  const resultsEl = document.getElementById("search-results");
+  const countEl = document.getElementById("search-count");
+  const emptyEl = document.getElementById("search-empty");
+
+  function render(list) {
+    resultsEl.innerHTML = "";
+    list.forEach(function (item) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.url;
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = item.category;
+      const title = document.createElement("span");
+      title.className = "title";
+      title.textContent = item.title;
+      const small = document.createElement("small");
+      small.textContent = item.description;
+      title.appendChild(small);
+      const time = document.createElement("time");
+      time.setAttribute("datetime", item.reviewedDate);
+      time.textContent = item.reviewedDate;
+      a.appendChild(tag);
+      a.appendChild(title);
+      a.appendChild(time);
+      li.appendChild(a);
+      resultsEl.appendChild(li);
+    });
+    countEl.textContent = index.length + " briefs in total, " + list.length + " matched";
+    emptyEl.hidden = list.length > 0;
+  }
+
+  function search(q) {
+    const query = q.trim().toLowerCase();
+    if (!query) return index;
+    const terms = query.split(/\s+/);
+    return index.filter(function (item) {
+      const hay = [item.title, item.description, item.category]
+        .concat(item.tags)
+        .join(" ")
+        .toLowerCase();
+      return terms.every(function (t) {
+        return hay.indexOf(t) !== -1;
+      });
+    });
+  }
+
+  input.addEventListener("input", function () {
+    render(search(input.value));
+  });
+
+  render(index);
+</script>

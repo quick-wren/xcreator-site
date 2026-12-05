@@ -1,0 +1,310 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Equity and Voting Rights Calculator",
+  url: "https://business.xcreator.org/en/tools/equity-voting/",
+  inLanguage: ["en"],
+  description:
+    "Enter each shareholder's capital contribution to calculate shareholding and voting percentages, with the key thresholds flagged: two-thirds special resolutions, majority ordinary resolutions, the 34% veto line and more. General information, not legal advice.",
+};
+---
+
+<Base
+  title="Equity and Voting Rights Calculator | XCreator Business"
+  description="Enter each shareholder's capital contribution to calculate shareholding and voting percentages, with the key thresholds flagged: two-thirds special resolutions, majority ordinary resolutions, the 34% veto line and more. General information, not legal advice."
+  lang="en"
+  canonical="https://business.xcreator.org/en/tools/equity-voting/"
+  alternateHref="https://business.xcreator.org/zh/tools/equity-voting/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · Tools</p>
+      <h1>Equity &amp; voting rights<br /><span>calculator</span></h1>
+      <p class="lede">
+        Enter each shareholder's capital contribution to see shareholding and
+        voting percentages, checked against the key thresholds under the new
+        Company Law: two-thirds special resolutions, majority ordinary
+        resolutions, the 34% veto line, and the 10% right to propose an
+        interim shareholders' meeting.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>Enter contributions <span>出资额</span></h2>
+      <p class="section-intro">
+        Voting rights follow capital contributions by default (Article 65 of
+        the Company Law); where the articles provide otherwise, the articles
+        prevail. Amounts in RMB (CNY).
+      </p>
+
+      <div class="tool-box">
+        <div id="rows"></div>
+        <div class="tool-actions">
+          <button type="button" id="add-row" class="tool-btn">+ Add shareholder</button>
+          <button type="button" id="fill-example" class="tool-btn tool-btn-ghost">Fill example (600,000 / 300,000 / 100,000)</button>
+          <button type="button" id="reset" class="tool-btn tool-btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <div id="results" class="tool-results" hidden>
+        <h3>Results</h3>
+        <p class="tool-total">Total contributions: <b id="total">—</b></p>
+        <table class="tool-table">
+          <thead>
+            <tr>
+              <th>Shareholder</th>
+              <th>Contribution (RMB)</th>
+              <th>Shareholding</th>
+              <th>Voting rights</th>
+              <th>Thresholds</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+        </table>
+        <div class="callout callout-sky">
+          <p><b>How to read the thresholds (general rules under Articles 62 and 66 of the new Company Law)</b></p>
+          <ul>
+            <li><b>Two-thirds or more (≥ 66.67%)</b>: can pass special resolutions alone — amending the articles, increasing or reducing registered capital, merger, division, dissolution, or changing the company form.</li>
+            <li><b>More than half (&gt; 50%)</b>: can pass ordinary resolutions alone — electing directors and supervisors, approving profit distribution plans, and similar matters.</li>
+            <li><b>More than one-third (&gt; 33.33%, the 34% veto line)</b>: can veto any resolution requiring two-thirds or more.</li>
+            <li><b>One-tenth or more (≥ 10%)</b>: may propose an interim shareholders' meeting (Article 62).</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tool-note">
+        This calculator gives general information only and is not advice on
+        any business decision or legal matter. Actual voting follows the
+        company's articles of association and the Company Law of the People's
+        Republic of China (2023 revision); consult a licensed lawyer for a
+        specific equity arrangement. See our brief "How to Read Articles of
+        Association".
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+  }
+  .tool-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tool-row label {
+    font-size: 14px;
+    color: var(--slate);
+    min-width: 110px;
+  }
+  .tool-row input {
+    font: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    width: 180px;
+  }
+  .tool-row input[name="amount"] {
+    width: 220px;
+  }
+  .tool-row input:focus {
+    outline: 2px solid var(--hatch-widget-focus, #2563eb);
+    outline-offset: 1px;
+  }
+  .tool-row .remove-row {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .tool-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tool-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--canvas);
+    cursor: pointer;
+  }
+  .tool-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--hairline);
+  }
+  .tool-results {
+    margin-top: 28px;
+  }
+  .tool-results h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .tool-total {
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+  .tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14.5px;
+    display: block;
+    overflow-x: auto;
+  }
+  .tool-table th,
+  .tool-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .tool-table th {
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .tool-note {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-top: 20px;
+  }
+</style>
+
+<script>
+  const rowsEl = document.getElementById("rows");
+  const resultsEl = document.getElementById("results");
+  const resultBody = document.getElementById("result-body");
+  const totalEl = document.getElementById("total");
+  let rowCount = 0;
+
+  function addRow(name, amount) {
+    rowCount += 1;
+    const n = rowCount;
+    const div = document.createElement("div");
+    div.className = "tool-row";
+    div.innerHTML =
+      '<label>Shareholder ' + n + "</label>" +
+      '<input type="text" name="name" value="' + (name || "Shareholder " + n) + '" aria-label="Shareholder name" />' +
+      '<input type="number" name="amount" min="0" step="0.01" inputmode="decimal" placeholder="Contribution (RMB)" value="' + (amount || "") + '" aria-label="Contribution amount" />' +
+      '<button type="button" class="remove-row">Remove</button>';
+    div.querySelector(".remove-row").addEventListener("click", function () {
+      div.remove();
+      renumber();
+      calc();
+    });
+    div.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", calc);
+    });
+    rowsEl.appendChild(div);
+  }
+
+  function renumber() {
+    rowsEl.querySelectorAll(".tool-row").forEach(function (row, i) {
+      row.querySelector("label").textContent = "Shareholder " + (i + 1);
+    });
+  }
+
+  function hints(pct) {
+    const out = [];
+    if (pct >= 200 / 3 - 1e-9) out.push("Can pass special resolutions alone");
+    else if (pct > 100 / 3) out.push("Can veto special resolutions");
+    if (pct > 50) out.push("Can pass ordinary resolutions alone");
+    if (pct >= 10) out.push("Can propose an interim meeting");
+    return out.length ? out.join("; ") : "—";
+  }
+
+  function fmt(n) {
+    return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+
+  function calc() {
+    const data = [];
+    let total = 0;
+    rowsEl.querySelectorAll(".tool-row").forEach(function (row) {
+      const name = row.querySelector('input[name="name"]').value.trim() || "Shareholder";
+      const amount = parseFloat(row.querySelector('input[name="amount"]').value) || 0;
+      data.push({ name: name, amount: amount });
+      total += amount;
+    });
+    if (total <= 0) {
+      resultsEl.hidden = true;
+      return;
+    }
+    totalEl.textContent = fmt(total) + " RMB";
+    resultBody.innerHTML = "";
+    data.forEach(function (d) {
+      const pct = (d.amount / total) * 100;
+      const tr = document.createElement("tr");
+      const cells = [
+        d.name,
+        fmt(d.amount),
+        pct.toFixed(2) + "%",
+        pct.toFixed(2) + "%",
+        hints(pct),
+      ];
+      cells.forEach(function (text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      resultBody.appendChild(tr);
+    });
+    resultsEl.hidden = false;
+  }
+
+  document.getElementById("add-row").addEventListener("click", function () {
+    addRow("", "");
+    renumber();
+  });
+  document.getElementById("fill-example").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowCount = 0;
+    addRow("Shareholder A", "600000");
+    addRow("Shareholder B", "300000");
+    addRow("Shareholder C", "100000");
+    renumber();
+    calc();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowCount = 0;
+    addRow("", "");
+    addRow("", "");
+    addRow("", "");
+    renumber();
+    calc();
+  });
+
+  addRow("", "");
+  addRow("", "");
+  addRow("", "");
+  calc();
+</script>

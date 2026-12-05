@@ -777,6 +777,11 @@ a:hover {
   text-decoration: none;
 }
 
+.footer-links a svg {
+  vertical-align: -1px;
+  margin-right: 3px;
+}
+
 .footer-links span {
   margin: 0 8px;
   color: var(--steel);

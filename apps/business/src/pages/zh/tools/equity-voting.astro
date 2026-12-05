@@ -1,0 +1,300 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "股权比例与表决权测算器",
+  url: "https://business.xcreator.org/zh/tools/equity-voting/",
+  inLanguage: ["zh-CN"],
+  description:
+    "输入各股东出资额，测算持股比例与表决权占比，并提示三分之二特别决议、过半数普通决议等关键阈值。通用信息，不构成法律建议。",
+};
+---
+
+<Base
+  title="股权比例与表决权测算器 | XCreator Business"
+  description="输入各股东出资额，测算持股比例与表决权占比，并提示三分之二以上特别决议、过半数普通决议、34% 否决线等关键阈值。通用信息，不构成法律建议。"
+  lang="zh"
+  canonical="https://business.xcreator.org/zh/tools/equity-voting/"
+  alternateHref="https://business.xcreator.org/en/tools/equity-voting/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · 工具</p>
+      <h1>股权比例与表决权<br /><span>测算器</span></h1>
+      <p class="lede">
+        输入各股东的出资额，算出每个人的持股比例与表决权占比，并对照新《公司法》的关键阈值：三分之二以上特别决议、过半数普通决议、34%
+        否决线、10% 临时股东会提议权。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>输入出资额 <span>Contributions</span></h2>
+      <p class="section-intro">
+        默认按出资比例行使表决权（《公司法》第六十五条）；公司章程另有规定的，从其规定。金额单位：元。
+      </p>
+
+      <div class="tool-box">
+        <div id="rows"></div>
+        <div class="tool-actions">
+          <button type="button" id="add-row" class="tool-btn">+ 增加股东</button>
+          <button type="button" id="fill-example" class="tool-btn tool-btn-ghost">填入示例（60 万 / 30 万 / 10 万）</button>
+          <button type="button" id="reset" class="tool-btn tool-btn-ghost">清空</button>
+        </div>
+      </div>
+
+      <div id="results" class="tool-results" hidden>
+        <h3>测算结果</h3>
+        <p class="tool-total">出资总额：<b id="total">—</b></p>
+        <table class="tool-table">
+          <thead>
+            <tr>
+              <th>股东</th>
+              <th>出资额（元）</th>
+              <th>持股比例</th>
+              <th>表决权占比</th>
+              <th>关键阈值提示</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+        </table>
+        <div class="callout callout-sky">
+          <p><b>阈值怎么读（按新《公司法》第六十六条等通用规则）</b></p>
+          <ul>
+            <li><b>三分之二以上（≥ 66.67%）</b>：可单独通过特别决议——修改章程、增减注册资本、合并分立解散、变更公司形式。</li>
+            <li><b>过半数（&gt; 50%）</b>：可单独通过普通决议——选举董事监事、审议批准利润分配方案等。</li>
+            <li><b>超过三分之一（&gt; 33.33%，即 34% 否决线）</b>：可否决任何需要三分之二以上通过的特别决议。</li>
+            <li><b>十分之一以上（≥ 10%）</b>：可提议召开临时股东会会议（第六十二条）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tool-note">
+        本工具为通用信息测算，不构成任何商业决策或法律建议。实际表决以公司章程和《中华人民共和国公司法》（2023 年修订）正式文本为准；涉及具体股权安排请咨询执业律师。详见本站简报《公司章程怎么读》。
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+  }
+  .tool-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tool-row label {
+    font-size: 14px;
+    color: var(--slate);
+    min-width: 52px;
+  }
+  .tool-row input {
+    font: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    width: 180px;
+  }
+  .tool-row input[name="amount"] {
+    width: 220px;
+  }
+  .tool-row input:focus {
+    outline: 2px solid var(--hatch-widget-focus, #2563eb);
+    outline-offset: 1px;
+  }
+  .tool-row .remove-row {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .tool-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tool-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--canvas);
+    cursor: pointer;
+  }
+  .tool-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--hairline);
+  }
+  .tool-results {
+    margin-top: 28px;
+  }
+  .tool-results h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .tool-total {
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+  .tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14.5px;
+    display: block;
+    overflow-x: auto;
+  }
+  .tool-table th,
+  .tool-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .tool-table th {
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .tool-note {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-top: 20px;
+  }
+</style>
+
+<script>
+  const rowsEl = document.getElementById("rows");
+  const resultsEl = document.getElementById("results");
+  const resultBody = document.getElementById("result-body");
+  const totalEl = document.getElementById("total");
+  let rowCount = 0;
+
+  function addRow(name, amount) {
+    rowCount += 1;
+    const n = rowCount;
+    const div = document.createElement("div");
+    div.className = "tool-row";
+    div.innerHTML =
+      '<label>股东 ' + n + "</label>" +
+      '<input type="text" name="name" value="' + (name || "股东" + n) + '" aria-label="股东名称" />' +
+      '<input type="number" name="amount" min="0" step="0.01" inputmode="decimal" placeholder="出资额（元）" value="' + (amount || "") + '" aria-label="出资额" />' +
+      '<button type="button" class="remove-row">删除</button>';
+    div.querySelector(".remove-row").addEventListener("click", function () {
+      div.remove();
+      renumber();
+      calc();
+    });
+    div.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", calc);
+    });
+    rowsEl.appendChild(div);
+  }
+
+  function renumber() {
+    rowsEl.querySelectorAll(".tool-row").forEach(function (row, i) {
+      row.querySelector("label").textContent = "股东 " + (i + 1);
+    });
+  }
+
+  function hints(pct) {
+    const out = [];
+    if (pct >= 200 / 3 - 1e-9) out.push("可单独通过特别决议");
+    else if (pct > 100 / 3) out.push("可否决特别决议");
+    if (pct > 50) out.push("可单独通过普通决议");
+    if (pct >= 10) out.push("可提议召开临时股东会");
+    return out.length ? out.join("；") : "—";
+  }
+
+  function fmt(n) {
+    return n.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+  }
+
+  function calc() {
+    const data = [];
+    let total = 0;
+    rowsEl.querySelectorAll(".tool-row").forEach(function (row) {
+      const name = row.querySelector('input[name="name"]').value.trim() || "股东";
+      const amount = parseFloat(row.querySelector('input[name="amount"]').value) || 0;
+      data.push({ name: name, amount: amount });
+      total += amount;
+    });
+    if (total <= 0) {
+      resultsEl.hidden = true;
+      return;
+    }
+    totalEl.textContent = fmt(total) + " 元";
+    resultBody.innerHTML = "";
+    data.forEach(function (d) {
+      const pct = (d.amount / total) * 100;
+      const tr = document.createElement("tr");
+      const cells = [
+        d.name,
+        fmt(d.amount),
+        pct.toFixed(2) + "%",
+        pct.toFixed(2) + "%",
+        hints(pct),
+      ];
+      cells.forEach(function (text) {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      resultBody.appendChild(tr);
+    });
+    resultsEl.hidden = false;
+  }
+
+  document.getElementById("add-row").addEventListener("click", function () {
+    addRow("", "");
+    renumber();
+  });
+  document.getElementById("fill-example").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowCount = 0;
+    addRow("股东 A", "600000");
+    addRow("股东 B", "300000");
+    addRow("股东 C", "100000");
+    renumber();
+    calc();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    rowsEl.innerHTML = "";
+    rowCount = 0;
+    addRow("", "");
+    addRow("", "");
+    addRow("", "");
+    renumber();
+    calc();
+  });
+
+  addRow("", "");
+  addRow("", "");
+  addRow("", "");
+  calc();
+</script>

@@ -36,8 +36,8 @@ const jsonLd = {
         Reading financial statements, understanding funding rounds, and setting up a company properly. General business knowledge only: every brief cites authoritative sources, figures are as officially published. No promised outcomes.
       </p>
       <ul class="hero-meta">
-        <li><b>3</b> briefs at launch</li>
-        <li><b>6</b> official sources</li>
+        <li><b>9</b> briefs</li>
+        <li><b>9</b> official sources</li>
         <li><b>Bilingual</b> zh / en</li>
       </ul>
     </div>
@@ -73,21 +73,40 @@ const jsonLd = {
         Topics for the next batch of briefs. We publish only what we have verified — no rushing.
       </p>
       <div class="guides-grid">
-        <div class="guide-card tint-peach">
-          <span class="tag-planned">Planned</span>
+        <a class="guide-card guide-card-link tint-peach" href="/en/brief/reading-articles-of-association/">
+          <span class="tag-published">Published</span>
           <h3>How to read articles of association</h3>
           <p>The clauses that matter: share structure, voting rights, the board, and shareholder rights.</p>
-        </div>
-        <div class="guide-card tint-mint">
-          <span class="tag-planned">Planned</span>
+        </a>
+        <a class="guide-card guide-card-link tint-mint" href="/en/brief/trademark-registration-basics/">
+          <span class="tag-published">Published</span>
           <h3>Trademark registration basics</h3>
           <p>Classes, searches, the application process, and the common reasons for refusal.</p>
-        </div>
-        <div class="guide-card tint-sky">
-          <span class="tag-planned">Planned</span>
+        </a>
+        <a class="guide-card guide-card-link tint-sky" href="/en/brief/cross-border-ecommerce-compliance/">
+          <span class="tag-published">Published</span>
           <h3>Cross-border e-commerce compliance</h3>
           <p>Platform rules, tax and data compliance: know the red lines before chasing growth.</p>
-        </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section" id="tools">
+      <h2>Tools &amp; Search <span>工具与搜索</span></h2>
+      <p class="section-intro">
+        Small tools and site search you can use right away — everything runs locally in your browser, nothing is uploaded.
+      </p>
+      <div class="guides-grid">
+        <a class="guide-card guide-card-link tint-lavender" href="/en/tools/equity-voting/">
+          <span class="tag-published">Tool</span>
+          <h3>Equity &amp; voting rights calculator</h3>
+          <p>Enter each shareholder's contribution to see shareholding and voting percentages against the two-thirds, majority and 34% veto thresholds.</p>
+        </a>
+        <a class="guide-card guide-card-link tint-yellow" href="/en/search/">
+          <span class="tag-published">Search</span>
+          <h3>Site search</h3>
+          <p>Search every brief on this site by title, description, category or tag.</p>
+        </a>
       </div>
     </section>
 
@@ -133,7 +152,48 @@ const jsonLd = {
             <small>The model legal documents for venture capital financings</small>
           </a>
         </li>
+        <li>
+          <a href="https://cicc.court.gov.cn/html/1/218/62/83/12910.html" target="_blank" rel="noopener noreferrer">
+            China International Commercial Court — Company Law of the PRC (2023 revision)
+            <small>The full text of the new Company Law: articles, voting rights, contributions and share transfers</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://sbj.cnipa.gov.cn/" target="_blank" rel="noopener noreferrer">
+            Trademark Office, CNIPA — China Trademark Website
+            <small>Trademark applications, fee schedule and the online filing system</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.mofcom.gov.cn/zfxxgk/gkml/art/2021/art_1e97a9dbe17b45398e962927596b16f9.html" target="_blank" rel="noopener noreferrer">
+            GACC Announcement No. 194 of 2018 — Cross-border e-commerce retail supervision
+            <small>The three data sets, code 1210 and release-by-declaration-list rules</small>
+          </a>
+        </li>
       </ul>
     </section>
   </div>
 </Base>
+
+<style>
+  .guide-card-link {
+    display: block;
+    text-decoration: none;
+  }
+  .guide-card-link:hover {
+    text-decoration: none;
+  }
+  .tag-published {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+</style>
