@@ -87,6 +87,13 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
+            slug: "insider-trading-interpretation-2026",
+            title: {
+              zh: "内幕交易司法解释（2026 年修正）概述",
+              en: "Insider Trading Interpretation (2026 Revision) — Overview",
+            },
+          },
+          {
             slug: null,
             title: { zh: "证券法概述", en: "Securities Law — Overview" },
           },
