@@ -1,0 +1,241 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="Contract Deadline Calculator | XCreator Law"
+  description="Enter the signing date, performance period and termination notice period to calculate the performance deadline and notice deadline, with a note on the three-year general limitation period under the PRC Civil Code. General information only."
+  lang="en"
+  canonical="https://law.xcreator.org/en/tools/contract-terms/"
+  alternateHref="https://law.xcreator.org/zh/tools/contract-terms/"
+  alternateLang="zh"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/en/">Law home</a><span aria-hidden="true">/</span><a
+          href="/en/#tools">Tools</a
+        ><span aria-hidden="true">/</span>Contract deadline calculator
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">Tools · 工具</p>
+        <h1>Contract Deadline Calculator</h1>
+        <p class="article-dek">
+          Enter the signing date and performance period to calculate the
+          performance deadline and the termination notice deadline, with a
+          note on the limitation period. Computed entirely in your browser —
+          no data leaves your device.
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>General information only — not advice on an individual case.</strong>
+          This tool applies the general period-calculation rules of the PRC
+          Civil Code (Art. 203) and common practice: the performance period
+          runs from the signing date and the deadline is the day before the
+          period expires — for example, a contract signed 1 January 2026 with
+          a one-year performance period ends on 31 December 2026. The contract
+          itself, or another law, may provide otherwise. Consult a licensed
+          lawyer for a specific matter.
+        </p>
+      </div>
+
+      <form class="tool-form" id="terms-form">
+        <div class="field">
+          <label for="sign-date">Contract signing date</label>
+          <input type="date" id="sign-date" value="2026-01-01" required />
+        </div>
+        <div class="tool-grid">
+          <div class="field">
+            <label for="period-num">Performance period</label>
+            <input
+              type="number"
+              id="period-num"
+              min="1"
+              step="1"
+              value="1"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="period-unit">Unit</label>
+            <select id="period-unit">
+              <option value="days">Days</option>
+              <option value="months">Months</option>
+              <option value="years" selected>Years</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notice-days">Termination notice period (days)</label>
+          <input
+            type="number"
+            id="notice-days"
+            min="0"
+            step="1"
+            value="30"
+            required
+          />
+          <p class="hint">
+            Where the contract allows termination on notice, notice must be
+            given by the notice deadline = performance deadline minus the
+            notice period.
+          </p>
+        </div>
+        <div class="field">
+          <label for="know-date"
+            >Date you knew or should have known the right was infringed (for
+            the limitation note)</label
+          >
+          <input type="date" id="know-date" value="" />
+          <p class="hint">
+            Leave blank to use the performance deadline. The actual start date
+            depends on the facts of the case.
+          </p>
+        </div>
+        <button class="btn-primary" type="submit">Calculate</button>
+      </form>
+
+      <div class="tool-result" id="result" hidden>
+        <h2>Result</h2>
+        <dl>
+          <div>
+            <dt>Performance deadline</dt>
+            <dd id="res-deadline">—</dd>
+          </div>
+          <div>
+            <dt>Termination notice deadline</dt>
+            <dd id="res-notice">—</dd>
+          </div>
+          <div>
+            <dt>General limitation period ends (note)</dt>
+            <dd id="res-limitation">—</dd>
+          </div>
+        </dl>
+        <p class="result-note" id="res-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>How it works</h2>
+        <p>
+          <strong>Performance deadline.</strong> Under Art. 203 of the Civil
+          Code, a period counted in months or years expires on the
+          corresponding date in the expiry month; if that month has no such
+          date, the last day of the month applies. This tool calculates
+          “signing date + performance period − 1 day” (in practice a
+          performance period usually runs from the day after signing).
+          Month-end dates (e.g. 31 January plus one month) are clamped to the
+          last day of the month — follow the contract wording.
+        </p>
+        <p>
+          <strong>Limitation period.</strong> Under Art. 188 of the Civil
+          Code, the general limitation period for claiming protection of civil
+          rights is 3 years, running from the date the right-holder knew or
+          should have known that the right was infringed and who the obligor
+          is. No protection is given more than 20 years after the right was
+          infringed (extension possible in special circumstances). The period
+          may be interrupted or suspended — for example by filing suit, by the
+          right-holder asserting the right, or by the obligor agreeing to
+          perform — which changes the expiry date; this tool does not model
+          that.
+        </p>
+        <h2>Sources</h2>
+        <ul>
+          <li>
+            <a href="https://www.npc.gov.cn/"
+              >National People's Congress — full text of the Civil Code of the
+              PRC (National Laws and Regulations Database)</a
+            >: Art. 188 (limitation period), Art. 203 (calculation of
+            periods).
+          </li>
+          <li>
+            <a href="/en/cn/civil-code-contract/"
+              >Our guide: Overview of Book III (Contracts) of the Civil
+              Code</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function parseDate(s) {
+      var p = s.split("-");
+      return new Date(+p[0], +p[1] - 1, +p[2]);
+    }
+    function fmt(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+    function fmtEn(d) {
+      var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+      ];
+      return (
+        days[d.getDay()] + ", " + months[d.getMonth()] + " " + d.getDate() +
+        ", " + d.getFullYear()
+      );
+    }
+    function addDays(d, n) {
+      var r = new Date(d);
+      r.setDate(r.getDate() + n);
+      return r;
+    }
+    function addMonthsClamp(d, n) {
+      var r = new Date(d.getFullYear(), d.getMonth() + n, 1);
+      var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+      r.setDate(Math.min(d.getDate(), last));
+      return r;
+    }
+    function addYears(d, n) {
+      var r = new Date(d);
+      r.setFullYear(r.getFullYear() + n);
+      return r;
+    }
+
+    function calc() {
+      var sign = document.getElementById("sign-date").value;
+      var num = parseInt(document.getElementById("period-num").value, 10);
+      var unit = document.getElementById("period-unit").value;
+      var notice = parseInt(document.getElementById("notice-days").value, 10);
+      var knowRaw = document.getElementById("know-date").value;
+      if (!sign || !num || num < 1 || isNaN(notice) || notice < 0) return;
+
+      var start = parseDate(sign);
+      var end;
+      if (unit === "days") end = addDays(start, num);
+      else if (unit === "months") end = addMonthsClamp(start, num);
+      else end = addYears(start, num);
+      var deadline = addDays(end, -1);
+      var noticeDeadline = addDays(deadline, -notice);
+
+      var know = knowRaw ? parseDate(knowRaw) : deadline;
+      var limitation = addDays(addYears(know, 3), -1);
+
+      document.getElementById("res-deadline").textContent = fmtEn(deadline);
+      document.getElementById("res-notice").textContent = fmtEn(noticeDeadline);
+      document.getElementById("res-limitation").textContent = fmtEn(limitation);
+      document.getElementById("res-note").textContent =
+        "Check: signed 2026-01-01 with a 1-year performance period, the deadline is 2026-12-31. " +
+        "The limitation date is indicative only: if the infringement became known on " +
+        fmt(know) +
+        ", the general 3-year period would end around " +
+        fmt(limitation) +
+        "; interruption, suspension or the 20-year outer limit can change it.";
+      document.getElementById("result").hidden = false;
+    }
+
+    document.getElementById("terms-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      calc();
+    });
+    calc();
+  </script>
+</Base>

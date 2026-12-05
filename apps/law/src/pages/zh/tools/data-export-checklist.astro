@@ -1,0 +1,276 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="数据出境自查清单 | XCreator Law"
+  description="按 2024 年《促进和规范数据跨境流动规定》三档分流自查：安全评估、标准合同、认证，或豁免。问答式勾选，输出应走哪一档及依据条款。通用信息自查参考，不构成个案法律意见。"
+  lang="zh"
+  canonical="https://law.xcreator.org/zh/tools/data-export-checklist/"
+  alternateHref="https://law.xcreator.org/en/tools/data-export-checklist/"
+  alternateLang="en"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/zh/">法律首页</a><span aria-hidden="true">/</span><a
+          href="/zh/#tools">工具</a
+        ><span aria-hidden="true">/</span>数据出境自查清单
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">工具 · Tools</p>
+        <h1>数据出境自查清单</h1>
+        <p class="article-dek">
+          按 2024 年《促进和规范数据跨境流动规定》三档分流自查：安全评估 /
+          标准合同 / 认证，或豁免。回答下面 5 个问题，得出应走哪一档及依据条款。
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>通用信息自查参考，不构成个案法律意见。</strong
+          >本工具依据网信办《促进和规范数据跨境流动规定》（国家互联网信息办公室令第
+          16
+          号，2024 年 3 月 22
+          日公布施行）第五、七、八条的公开规则作分流提示；“重要数据”的认定、自由贸易试验区负面清单、个案事实都会影响结论。正式出境前请以官方文本与专业意见为准，并履行告知、单独同意、个人信息保护影响评估等义务。
+        </p>
+      </div>
+
+      <form class="tool-form" id="check-form">
+        <div class="check-item">
+          <p class="q">1. 出境数据是否包含“重要数据”？</p>
+          <p class="q-hint">
+            重要数据由相关部门、地区告知或者公开发布；未被告知或公开发布的，不需要作为重要数据申报（第二条）。
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="important" value="yes" /> 是</label>
+            <label><input type="radio" name="important" value="no" checked /> 否</label>
+            <label><input type="radio" name="important" value="unsure" /> 不确定（未被告知或公开发布）</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">2. 数据处理者是否为关键信息基础设施运营者（CIIO）？</p>
+          <p class="q-hint">
+            关键信息基础设施运营者向境外提供个人信息或重要数据的，应当申报安全评估（第七条第一项）。
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="ciio" value="yes" /> 是</label>
+            <label><input type="radio" name="ciio" value="no" checked /> 否</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">3. 出境数据是否包含个人信息？</p>
+          <p class="q-hint">
+            国际贸易、跨境运输、学术合作、跨国生产制造和市场营销等活动中收集和产生的数据向境外提供，不包含个人信息或重要数据的，免予三档程序（第三条）。
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="has-pi" value="yes" checked /> 是</label>
+            <label><input type="radio" name="has-pi" value="no" /> 否</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">4. 是否属于下列法定豁免情形之一？（可多选）</p>
+          <p class="q-hint">
+            第五条第一款第（一）至（三）项。注意：豁免情形不包括重要数据；非关键信息基础设施运营者当年累计向境外提供不满
+            10 万人非敏感个人信息，也属于豁免（第五条第一款第（四）项，由第 5
+            题人数自动判断）。
+          </p>
+          <div class="radio-row">
+            <label><input type="checkbox" id="ex-contract" /> 为订立、履行个人作为一方当事人的合同所必需（如跨境购物、寄递、汇款、支付、开户、机票酒店预订、签证办理、考试服务等）</label>
+            <label><input type="checkbox" id="ex-hr" /> 按依法制定的劳动规章制度和依法签订的集体合同实施跨境人力资源管理所必需</label>
+            <label><input type="checkbox" id="ex-emergency" /> 紧急情况下为保护自然人生命健康和财产安全所必需</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">5. 自当年 1 月 1 日起，累计向境外提供个人信息的个人数量</p>
+          <p class="q-hint">
+            按数据处理者统计，累计计算；非敏感个人信息与敏感个人信息分别计数，任一档被突破即触发更高一档。敏感个人信息包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等，以及不满
+            14 周岁未成年人的个人信息（个保法第二十八条）。
+          </p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="pi-count">非敏感个人信息（人）</label>
+              <input type="number" id="pi-count" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="spi-count">敏感个人信息（人）</label>
+              <input type="number" id="spi-count" min="0" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">得出结论</button>
+      </form>
+
+      <div class="verdict" id="verdict" hidden>
+        <h2 id="verdict-title">—</h2>
+        <div id="verdict-body"></div>
+        <p class="result-note" id="verdict-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>三档分流速览（《促进和规范数据跨境流动规定》）</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>情形（非 CIIO，自当年 1 月 1 日起累计）</th><th>应走程序</th><th>依据</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>重要数据；或 CIIO 向境外提供个人信息、重要数据</td><td>数据出境安全评估</td><td>第七条</td></tr>
+            <tr><td>非敏感个人信息 100 万人以上，或敏感个人信息 1 万人以上</td><td>数据出境安全评估</td><td>第七条第二项</td></tr>
+            <tr><td>非敏感个人信息 10 万人以上、不满 100 万人，或敏感个人信息不满 1 万人</td><td>订立个人信息出境标准合同，或通过个人信息保护认证（二选一）</td><td>第八条</td></tr>
+            <tr><td>非敏感个人信息不满 10 万人，且无敏感个人信息</td><td>免予三档程序</td><td>第五条第一款第（四）项</td></tr>
+            <tr><td>合同必需、跨境人力资源管理、紧急情况（不含重要数据）</td><td>免予三档程序</td><td>第五条第一款第（一）至（三）项</td></tr>
+            <tr><td>不包含个人信息或重要数据（如国际贸易等场景）</td><td>免予三档程序</td><td>第三条</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>有效期与后续义务。</strong
+          >安全评估结果有效期 3
+          年；期满前 60
+          个工作日内可通过所在地省级网信部门申请延长 3 年（第九条）。标准合同须在合同生效之日起
+          10
+          个工作日内向所在地省级网信部门备案，并先完成个人信息保护影响评估；个人信息保护认证的操作细则见《个人信息出境认证办法》（国家网信办、市场监管总局令第
+          20 号，2026 年 1 月 1
+          日起施行）。向境外提供个人信息的，还须按法律、行政法规履行告知、取得个人单独同意、进行个人信息保护影响评估等义务（第十条）。自由贸易试验区可按第六条制定负面清单，区内数据按清单管理。
+        </p>
+        <h2>来源</h2>
+        <ul>
+          <li>
+            <a href="https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm"
+              >国家互联网信息办公室 — 《促进和规范数据跨境流动规定》（国家互联网信息办公室令第
+              16 号，2024 年 3 月 22 日公布施行）</a
+            >
+          </li>
+          <li>
+            <a href="https://www.cac.gov.cn/2025-10/31/c_1763633376984070.htm"
+              >国家互联网信息办公室 — 数据出境安全管理政策问答（2025 年 10
+              月）</a
+            >
+          </li>
+          <li>
+            <a href="/zh/cn/pipl-cross-border/"
+              >本站文章：个人信息保护法与数据出境</a
+            >
+          </li>
+        </ul>
+        <p>
+          《数据出境安全评估办法》（国家互联网信息办公室令第 11
+          号）、《个人信息出境标准合同办法》（国家互联网信息办公室令第 13
+          号）与本规定不一致的，适用本规定（第十三条）。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function radioVal(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : null;
+    }
+    function numVal(id) {
+      var v = parseInt(document.getElementById(id).value, 10);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+
+    function decide() {
+      var important = radioVal("important");
+      var ciio = radioVal("ciio") === "yes";
+      var hasPi = radioVal("has-pi") === "yes";
+      var exemptStatutory =
+        document.getElementById("ex-contract").checked ||
+        document.getElementById("ex-hr").checked ||
+        document.getElementById("ex-emergency").checked;
+      var pi = numVal("pi-count");
+      var spi = numVal("spi-count");
+
+      var tier, title, body, note;
+      if (important === "yes") {
+        tier = "assess";
+        title = "应走：数据出境安全评估";
+        body =
+          "<p>依据：《促进和规范数据跨境流动规定》第七条——向境外提供重要数据的，应当通过所在地省级网信部门向国家网信部门申报数据出境安全评估。</p>" +
+          "<p>下一步：先完成数据出境风险自评估（《数据出境安全评估办法》第五条），再向所在地省级网信部门申报；评估结果有效期 3 年，期满前 60 个工作日内可申请延长 3 年（第九条）。</p>" +
+          "<p>注意：重要数据不适用第五条的豁免情形；被告知掌握重要数据后，如需继续出境，应在被告知或公开发布后 2 个月内申报。</p>";
+        note = "重要数据的识别、申报按相关规定执行；未被告知或公开发布的，不需要作为重要数据申报。";
+      } else if (!hasPi) {
+        tier = "exempt";
+        title = "初步结论：免予三档程序";
+        body =
+          "<p>依据：第三条——国际贸易、跨境运输、学术合作、跨国生产制造和市场营销等活动中收集和产生的数据向境外提供，不包含个人信息或者重要数据的，免予申报安全评估、订立标准合同、通过认证。</p>" +
+          "<p>仍须遵守数据安全保护义务，采取技术措施和其他必要措施保障数据出境安全（第十一条）。</p>";
+        note = "请确认出境数据确实不包含任何个人信息与重要数据；一旦包含，即按其余规则重新分流。";
+      } else if (exemptStatutory) {
+        tier = "exempt";
+        title = "初步结论：免予三档程序（法定豁免情形）";
+        body =
+          "<p>依据：第五条第一款第（一）至（三）项——为订立、履行个人作为一方当事人的合同、跨境人力资源管理、紧急情况下保护生命健康财产安全，确需向境外提供个人信息的，免予申报安全评估、订立标准合同、通过认证；该三项豁免适用于所有数据处理者，包括关键信息基础设施运营者。</p>" +
+          "<p>豁免不等于无义务：仍须履行告知、取得个人单独同意、进行个人信息保护影响评估等义务（第十条），并遵循最小必要原则。</p>";
+        note = "“确需”是关键：出境范围须与合同履行、人力管理或紧急情况直接相关，超出部分不享受豁免。";
+      } else if (ciio && hasPi) {
+        tier = "assess";
+        title = "应走：数据出境安全评估";
+        body =
+          "<p>依据：第七条第一项——关键信息基础设施运营者向境外提供个人信息或者重要数据的，应当申报数据出境安全评估。</p>" +
+          "<p>下一步：完成风险自评估后，通过所在地省级网信部门向国家网信部门申报；评估结果有效期 3 年。</p>";
+        note = "关键信息基础设施运营者不适用第五条第一款第（四）项的“不满 10 万人”豁免，也不受人数门槛保护。";
+      } else if (pi >= 1000000 || spi >= 10000) {
+        tier = "assess";
+        title = "应走：数据出境安全评估";
+        body =
+          "<p>依据：第七条第二项——非关键信息基础设施运营者自当年 1 月 1 日起累计向境外提供 100 万人以上个人信息（不含敏感个人信息）或者 1 万人以上敏感个人信息的，应当申报数据出境安全评估。</p>" +
+          "<p>当前累计：非敏感个人信息 " +
+          pi.toLocaleString("zh-CN") +
+          " 人，敏感个人信息 " +
+          spi.toLocaleString("zh-CN") +
+          " 人。</p>" +
+          "<p>下一步：完成风险自评估后，通过所在地省级网信部门向国家网信部门申报；评估结果有效期 3 年。</p>";
+        note = "计数口径为自当年 1 月 1 日起的累计数；不得通过拆分数量规避更高一档。";
+      } else if (pi >= 100000 || spi > 0) {
+        tier = "contract";
+        title = "应走：个人信息出境标准合同，或个人信息保护认证（二选一）";
+        body =
+          "<p>依据：第八条——非关键信息基础设施运营者自当年 1 月 1 日起累计向境外提供 10 万人以上、不满 100 万人个人信息（不含敏感个人信息）或者不满 1 万人敏感个人信息的，应当依法与境外接收方订立个人信息出境标准合同或者通过个人信息保护认证。</p>" +
+          "<p>当前累计：非敏感个人信息 " +
+          pi.toLocaleString("zh-CN") +
+          " 人，敏感个人信息 " +
+          spi.toLocaleString("zh-CN") +
+          " 人。</p>" +
+          "<p>下一步：标准合同路径——签订网信办标准合同文本，完成个人信息保护影响评估，在合同生效之日起 10 个工作日内向所在地省级网信部门备案；认证路径——向具备资质的认证机构申请个人信息保护认证。</p>";
+        note = "两档人数分别计数；任一档达到安全评估门槛即升级为安全评估。";
+      } else {
+        tier = "exempt";
+        title = "初步结论：免予三档程序（少量个人信息）";
+        body =
+          "<p>依据：第五条第一款第（四）项——关键信息基础设施运营者以外的数据处理者自当年 1 月 1 日起累计向境外提供不满 10 万人个人信息（不含敏感个人信息）的，免予申报安全评估、订立标准合同、通过认证。</p>" +
+          "<p>当前累计：非敏感个人信息 " +
+          pi.toLocaleString("zh-CN") +
+          " 人，无敏感个人信息。</p>" +
+          "<p>仍须履行告知、取得个人单独同意、进行个人信息保护影响评估等义务（第十条）。</p>";
+        note = "累计数按年滚动：当年累计一旦达到 10 万人，即进入标准合同或认证一档；达到 100 万人即进入安全评估一档。";
+      }
+
+      if (important === "unsure") {
+        note +=
+          " 另请注意：你对“重要数据”选择了“不确定”——若之后被相关部门告知或公开发布为重要数据，应在 2 个月内申报安全评估。";
+      }
+
+      var verdict = document.getElementById("verdict");
+      verdict.className = "verdict verdict-" + tier;
+      document.getElementById("verdict-title").textContent = title;
+      document.getElementById("verdict-body").innerHTML = body;
+      document.getElementById("verdict-note").textContent = note;
+      verdict.hidden = false;
+      verdict.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("check-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      decide();
+    });
+  </script>
+</Base>

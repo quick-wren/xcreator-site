@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const entries = (await getCollection("articles", ({ data }) => data.lang === "zh"))
+  .map((entry) => {
+    const slug = entry.id.split("/").pop().replace(/\.md$/, "");
+    return {
+      title: entry.data.title,
+      description: entry.data.description,
+      category: entry.data.category,
+      lawName: entry.data.lawName,
+      reviewedDate: entry.data.reviewedDate,
+      url: "/zh/cn/" + slug + "/",
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, "zh-CN"));
+---
+
+<Base
+  title="站内搜索 | XCreator Law"
+  description="搜索本站法律文章：民法典、新《公司法》、个人信息保护法与数据出境等，按标题、简介、分类匹配，纯前端即时过滤。"
+  lang="zh"
+  canonical="https://law.xcreator.org/zh/search/"
+  alternateHref="https://law.xcreator.org/en/search/"
+  alternateLang="en"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/zh/">法律首页</a><span aria-hidden="true">/</span>站内搜索
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">工具 · Tools</p>
+        <h1>站内搜索</h1>
+        <p class="article-dek">
+          搜索本站文章：标题、简介、分类与所涉法律均可匹配。索引在构建时生成，搜索在浏览器本地完成。
+        </p>
+      </div>
+
+      <form class="search-box" id="search-form" role="search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="输入关键词，如：民法典、个人信息、公司法…"
+          aria-label="搜索本站文章"
+          autocomplete="off"
+        />
+        <button class="btn-primary" style="margin-top:0" type="submit">搜索</button>
+      </form>
+      <p class="search-count" id="search-count"></p>
+      <ul class="search-results" id="search-results"></ul>
+      <p class="search-empty" id="search-empty" hidden>
+        没有找到匹配的文章。换个关键词试试，或浏览<a href="/zh/">法律首页</a>的分类目录。
+      </p>
+    </div>
+  </section>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(entries)}></script>
+
+  <script>
+    var INDEX = JSON.parse(document.getElementById("search-index").textContent);
+    var input = document.getElementById("search-input");
+    var list = document.getElementById("search-results");
+    var count = document.getElementById("search-count");
+    var empty = document.getElementById("search-empty");
+
+    function render(q) {
+      var query = q.trim().toLowerCase();
+      var hits = INDEX.filter(function (e) {
+        if (!query) return true;
+        var hay = (e.title + " " + e.description + " " + e.category + " " + e.lawName).toLowerCase();
+        return query.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      list.innerHTML = "";
+      hits.forEach(function (e) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = e.url;
+        a.textContent = e.title;
+        var p = document.createElement("p");
+        p.textContent = e.description;
+        var meta = document.createElement("p");
+        meta.className = "search-meta";
+        meta.textContent = e.category + " · " + e.lawName + " · 最后复核 " + e.reviewedDate;
+        li.appendChild(a);
+        li.appendChild(p);
+        li.appendChild(meta);
+        list.appendChild(li);
+      });
+      count.textContent = query
+        ? "找到 " + hits.length + " 篇（共 " + INDEX.length + " 篇）"
+        : "共 " + INDEX.length + " 篇文章";
+      empty.hidden = hits.length > 0;
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var initial = params.get("q") || "";
+    input.value = initial;
+    input.addEventListener("input", function () { render(input.value); });
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      render(input.value);
+    });
+    render(initial);
+  </script>
+</Base>

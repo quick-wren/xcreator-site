@@ -1,0 +1,313 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="Litigation / Arbitration Fee Calculator | XCreator Law"
+  description="Calculate court acceptance fees for property cases under Art. 13 of the Measures on Payment of Litigation Costs, and CIETAC arbitration fees under Fee Schedule I of the 2024 CIETAC Rules. General information only."
+  lang="en"
+  canonical="https://law.xcreator.org/en/tools/litigation-fees/"
+  alternateHref="https://law.xcreator.org/zh/tools/litigation-fees/"
+  alternateLang="zh"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/en/">Law home</a><span aria-hidden="true">/</span><a
+          href="/en/#tools">Tools</a
+        ><span aria-hidden="true">/</span>Litigation / arbitration fee calculator
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">Tools · 工具</p>
+        <h1>Litigation / Arbitration Fee Calculator</h1>
+        <p class="article-dek">
+          Enter the amount in dispute to estimate the court acceptance fee and
+          the arbitration fee under the official banded schedules. Computed
+          entirely in your browser — no data leaves your device.
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>General information only — not advice on an individual case.</strong>
+          Court fees follow Art. 13 of the Measures on Payment of Litigation
+          Costs (property cases, cumulative bands). The arbitration figure is
+          an example based on Fee Schedule I of the 2024 CIETAC Arbitration
+          Rules (international / foreign-related cases), plus a RMB 10,000
+          registration fee. Other institutions and domestic cases use
+          different schedules — <strong>always check the institution's own
+          published fee schedule</strong>; the court will confirm the amount
+          when the case is filed.
+        </p>
+      </div>
+
+      <form class="tool-form" id="fee-form">
+        <div class="field">
+          <label for="amount">Amount in dispute / claim amount (RMB)</label>
+          <input
+            type="number"
+            id="amount"
+            min="1"
+            step="1"
+            value="1000000"
+            required
+          />
+          <p class="hint">
+            For property cases, the fee is based on the amount claimed. Checks:
+            RMB 100,000 → RMB 2,300; RMB 1,000,000 → RMB 13,800; RMB
+            10,000,000 → RMB 81,800.
+          </p>
+        </div>
+        <div class="field">
+          <span class="field-label"
+            >Halving (Arts. 15–16 of the Measures on Payment of Litigation
+            Costs)</span
+          >
+          <div class="radio-row">
+            <label
+              ><input type="radio" name="half" value="none" checked /> No
+              reduction</label
+            >
+            <label
+              ><input type="radio" name="half" value="half" /> Settled by
+              mediation / withdrawn, or summary procedure (halved)</label
+            >
+          </div>
+          <p class="hint">
+            On appeal, the fee is based on the part of the first-instance
+            judgment being appealed.
+          </p>
+        </div>
+        <button class="btn-primary" type="submit">Calculate</button>
+      </form>
+
+      <div class="tool-result" id="result" hidden>
+        <h2>Result</h2>
+        <p>
+          Court acceptance fee (property case)<br />
+          <span class="result-big" id="res-lit">—</span>
+        </p>
+        <table class="fee-table" id="breakdown">
+          <thead>
+            <tr><th>Band</th><th>Rate</th><th style="text-align:right">Fee for band</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="result-note" id="res-lit-note"></p>
+        <hr />
+        <p>
+          Arbitration fee example (CIETAC Schedule I, international /
+          foreign-related)<br />
+          <span class="result-big" id="res-arb">—</span>
+        </p>
+        <p class="result-note" id="res-arb-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>Bands: property cases (Art. 13, Measures on Payment of Litigation Costs)</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>Claim amount</th><th>Fee</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Up to RMB 10,000</td><td>RMB 50 per case</td></tr>
+            <tr><td>RMB 10,000 – 100,000</td><td>2.5% of the excess over 10,000</td></tr>
+            <tr><td>RMB 100,000 – 200,000</td><td>2% of the excess over 100,000</td></tr>
+            <tr><td>RMB 200,000 – 500,000</td><td>1.5% of the excess over 200,000</td></tr>
+            <tr><td>RMB 500,000 – 1,000,000</td><td>1% of the excess over 500,000</td></tr>
+            <tr><td>RMB 1,000,000 – 2,000,000</td><td>0.9% of the excess over 1,000,000</td></tr>
+            <tr><td>RMB 2,000,000 – 5,000,000</td><td>0.8% of the excess over 2,000,000</td></tr>
+            <tr><td>RMB 5,000,000 – 10,000,000</td><td>0.7% of the excess over 5,000,000</td></tr>
+            <tr><td>RMB 10,000,000 – 20,000,000</td><td>0.6% of the excess over 10,000,000</td></tr>
+            <tr><td>Over RMB 20,000,000</td><td>0.5% of the excess over 20,000,000</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Non-property, intellectual property, labour and administrative cases
+          have separate standards; application fees (enforcement, preservation
+          etc.) are charged under Art. 14. The losing party bears the costs
+          (Art. 29); parties in genuine difficulty may apply for deferral,
+          reduction or exemption (Art. 44).
+        </p>
+        <h2>Arbitration fee example: CIETAC Fee Schedule I</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>Amount in dispute</th><th>Arbitration fee</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Up to RMB 1,000,000</td><td>4% of the amount, minimum RMB 10,000</td></tr>
+            <tr><td>RMB 1,000,000 – 2,000,000</td><td>RMB 40,000 + 3.5% of the excess over 1,000,000</td></tr>
+            <tr><td>RMB 2,000,000 – 5,000,000</td><td>RMB 75,000 + 2.5% of the excess over 2,000,000</td></tr>
+            <tr><td>RMB 5,000,000 – 10,000,000</td><td>RMB 150,000 + 1.5% of the excess over 5,000,000</td></tr>
+            <tr><td>RMB 10,000,000 – 100,000,000</td><td>RMB 225,000 + 1% of the excess over 10,000,000</td></tr>
+            <tr><td>RMB 100,000,000 – 300,000,000</td><td>RMB 1,125,000 + 0.65% of the excess over 100,000,000</td></tr>
+            <tr><td>RMB 300,000,000 – 1,000,000,000</td><td>RMB 2,425,000 + 0.60% of the excess over 300,000,000</td></tr>
+            <tr><td>RMB 1,000,000,000 – 2,000,000,000</td><td>RMB 6,625,000 + 0.45% of the excess over 1,000,000,000</td></tr>
+            <tr><td>Over RMB 2,000,000,000</td><td>RMB 11,125,000 + 0.4% of the excess over 2,000,000,000; no fee on the part above RMB 3,000,000,000</td></tr>
+          </tbody>
+        </table>
+        <p>
+          A registration fee of RMB 10,000 is charged per case on filing.
+          Schedule I applies to cases under Art. 3(2)(1)–(2) of the CIETAC
+          Rules (international, foreign-related and Hong Kong / Macao /
+          Taiwan cases); domestic cases use Schedule II, which splits the
+          acceptance fee and the handling fee. Check the current rules on the
+          CIETAC website.
+        </p>
+        <h2>Sources</h2>
+        <ul>
+          <li>
+            <a href="https://www.gov.cn/gongbao/content/2007/content_512694.htm"
+              >gov.cn — State Council Order No. 481, Measures on Payment of
+              Litigation Costs (State Council Gazette 2007 No. 4)</a
+            >: Art. 13 property-case bands, in force since 1 April 2007.
+          </li>
+          <li>
+            <a
+              href="https://www.cietac.org/sfs/cms/202312/2024%20Arbitration%20Rules-CN.pdf"
+              >CIETAC — CIETAC Arbitration Rules (in force 1 January 2024),
+              Annex II, Fee Schedule I</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    var LIT_BANDS = [
+      [10000, 0, 50],
+      [100000, 0.025, 0],
+      [200000, 0.02, 0],
+      [500000, 0.015, 0],
+      [1000000, 0.01, 0],
+      [2000000, 0.009, 0],
+      [5000000, 0.008, 0],
+      [10000000, 0.007, 0],
+      [20000000, 0.006, 0],
+      [Infinity, 0.005, 0],
+    ];
+    var ARB_BANDS = [
+      [1000000, 0, 0.04, 0],
+      [2000000, 40000, 0.035, 0],
+      [5000000, 75000, 0.025, 0],
+      [10000000, 150000, 0.015, 0],
+      [100000000, 225000, 0.01, 0],
+      [300000000, 1125000, 0.0065, 0],
+      [1000000000, 2425000, 0.006, 0],
+      [2000000000, 6625000, 0.0045, 0],
+      [Infinity, 11125000, 0.004, 3000000000],
+    ];
+
+    function fmtMoney(n) {
+      return (
+        "¥" +
+        Math.round(n).toLocaleString("en-US", { maximumFractionDigits: 0 })
+      );
+    }
+    function fmtBand(n) {
+      if (n === Infinity) return "over RMB 20,000,000";
+      return "RMB " + n.toLocaleString("en-US");
+    }
+
+    function litFee(amount) {
+      if (amount <= 10000) {
+        return { total: 50, rows: [["Up to RMB 10,000", "RMB 50 per case", 50]] };
+      }
+      var total = 50;
+      var rows = [["Up to RMB 10,000", "RMB 50 per case", 50]];
+      var prev = 10000;
+      for (var i = 1; i < LIT_BANDS.length; i++) {
+        var lim = LIT_BANDS[i][0];
+        var rate = LIT_BANDS[i][1];
+        if (amount <= prev) break;
+        var part = Math.min(amount, lim) - prev;
+        var fee = part * rate;
+        total += fee;
+        rows.push([
+          fmtBand(prev) + " – " + fmtBand(lim),
+          (rate * 100).toFixed(2).replace(/\.?0+$/, "") + "%",
+          fee,
+        ]);
+        prev = lim;
+      }
+      return { total: Math.round(total * 100) / 100, rows: rows };
+    }
+
+    function arbFee(amount) {
+      var prev = 0;
+      for (var i = 0; i < ARB_BANDS.length; i++) {
+        var lim = ARB_BANDS[i][0];
+        var base = ARB_BANDS[i][1];
+        var rate = ARB_BANDS[i][2];
+        var capExcess = ARB_BANDS[i][3];
+        if (amount <= lim) {
+          var excess = amount - prev;
+          if (capExcess) excess = Math.min(excess, capExcess - prev);
+          var fee = base + excess * rate;
+          if (i === 0) fee = Math.max(fee, 10000);
+          return Math.round(fee * 100) / 100;
+        }
+        prev = lim;
+      }
+      return 0;
+    }
+
+    function calc() {
+      var amount = parseFloat(
+        document.getElementById("amount").value.replace(/,/g, "")
+      );
+      if (!amount || amount <= 0) return;
+      var half =
+        document.querySelector('input[name="half"]:checked').value === "half";
+
+      var lit = litFee(amount);
+      var litTotal = half ? lit.total / 2 : lit.total;
+      document.getElementById("res-lit").textContent =
+        fmtMoney(litTotal) + (half ? " (halved)" : "");
+      var tbody = document.querySelector("#breakdown tbody");
+      tbody.innerHTML = "";
+      lit.rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td");
+        td1.textContent = r[0];
+        var td2 = document.createElement("td");
+        td2.textContent = r[1];
+        var td3 = document.createElement("td");
+        td3.className = "num";
+        td3.textContent = fmtMoney(r[2]);
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tbody.appendChild(tr);
+      });
+      document.getElementById("res-lit-note").textContent =
+        "Cumulative total " +
+        fmtMoney(lit.total) +
+        (half ? ", halved to " + fmtMoney(litTotal) + "." : ".") +
+        " Checks: RMB 100,000 → 2,300; RMB 1,000,000 → 13,800; RMB 10,000,000 → 81,800 (before halving).";
+
+      var arb = arbFee(amount);
+      var reg = 10000;
+      document.getElementById("res-arb").textContent =
+        fmtMoney(arb + reg) +
+        " (arbitration fee " +
+        fmtMoney(arb) +
+        " + registration fee " +
+        fmtMoney(reg) +
+        ")";
+      document.getElementById("res-arb-note").textContent =
+        "Example: RMB 1,000,000 in dispute, arbitration fee 40,000 + registration 10,000 = 50,000; " +
+        "RMB 10,000,000, arbitration fee 225,000 + registration 10,000 = 235,000. " +
+        "This is a CIETAC Schedule I example only; domestic cases and the Hong Kong centre use other schedules — check the institution's website.";
+      document.getElementById("result").hidden = false;
+    }
+
+    document.getElementById("fee-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      calc();
+    });
+    calc();
+  </script>
+</Base>

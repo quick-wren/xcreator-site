@@ -1,0 +1,213 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="合同期限计算器 | XCreator Law"
+  description="输入合同签订日期、履行期限与解除通知期，算出履行截止日与解除通知截止日，并提示民法典普通诉讼时效 3 年规则。通用信息，不构成个案法律意见。"
+  lang="zh"
+  canonical="https://law.xcreator.org/zh/tools/contract-terms/"
+  alternateHref="https://law.xcreator.org/en/tools/contract-terms/"
+  alternateLang="en"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/zh/">法律首页</a><span aria-hidden="true">/</span><a
+          href="/zh/#tools">工具</a
+        ><span aria-hidden="true">/</span>合同期限计算器
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">工具 · Tools</p>
+        <h1>合同期限计算器</h1>
+        <p class="article-dek">
+          输入签订日期与履行期限，算出履行截止日、解除通知截止日，并提示诉讼时效。纯前端计算，数据不离开你的浏览器。
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>通用信息，不构成个案法律意见。</strong
+          >本工具按民法典期间计算的一般规则（第 203 条）与实务惯例作算术计算：履行期自签订日起算，截止日为期满之日的前一日；例如
+          2026 年 1 月 1 日签订、履行期 1 年，截止日为 2026 年 12 月
+          31 日。合同另有约定、法律另有规定的，从其约定与规定；具体案件请咨询执业律师。
+        </p>
+      </div>
+
+      <form class="tool-form" id="terms-form">
+        <div class="field">
+          <label for="sign-date">合同签订日期</label>
+          <input type="date" id="sign-date" value="2026-01-01" required />
+        </div>
+        <div class="tool-grid">
+          <div class="field">
+            <label for="period-num">履行期限</label>
+            <input
+              type="number"
+              id="period-num"
+              min="1"
+              step="1"
+              value="1"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="period-unit">期限单位</label>
+            <select id="period-unit">
+              <option value="days">天</option>
+              <option value="months">月</option>
+              <option value="years" selected>年</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notice-days">解除通知期（天）</label>
+          <input
+            type="number"
+            id="notice-days"
+            min="0"
+            step="1"
+            value="30"
+            required
+          />
+          <p class="hint">
+            合同约定解除的，解除方应提前通知对方。通知截止日 = 履行截止日 −
+            通知期天数；须在此日期前发出解除通知。
+          </p>
+        </div>
+        <div class="field">
+          <label for="know-date">知道或应当知道权利受到损害之日（用于诉讼时效提示）</label>
+          <input type="date" id="know-date" value="" />
+          <p class="hint">
+            留空则默认以履行截止日为该日期。实际起算日以个案事实为准。
+          </p>
+        </div>
+        <button class="btn-primary" type="submit">计算</button>
+      </form>
+
+      <div class="tool-result" id="result" hidden>
+        <h2>计算结果</h2>
+        <dl>
+          <div>
+            <dt>履行截止日</dt>
+            <dd id="res-deadline">—</dd>
+          </div>
+          <div>
+            <dt>解除通知截止日</dt>
+            <dd id="res-notice">—</dd>
+          </div>
+          <div>
+            <dt>普通诉讼时效届满日（提示）</dt>
+            <dd id="res-limitation">—</dd>
+          </div>
+        </dl>
+        <p class="result-note" id="res-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>规则说明</h2>
+        <p>
+          <strong>履行截止日。</strong
+          >按民法典第 203
+          条，期间以日、月、年计算；以月、年计算的，到期月、日与开始日相同，到期月没有对应日的，以当月最后一日为到期日。本工具按“签订日
+          + 履行期 − 1 天”计算（实务中履行期通常自签订日次日起算）。月末日期（如
+          1 月 31 日加 1 个月）以当月最后一日折算，请以合同约定为准。
+        </p>
+        <p>
+          <strong>诉讼时效。</strong
+          >民法典第 188
+          条：向人民法院请求保护民事权利的诉讼时效期间为 3
+          年，自权利人知道或者应当知道权利受到损害以及义务人之日起计算；自权利受到损害之日起超过
+          20 年的，人民法院不予保护（有特殊情况的可以申请延长）。时效可以因起诉、权利人主张权利、义务人同意履行等事由中断或中止，届满日会相应变化，本工具不作推算。
+        </p>
+        <h2>来源</h2>
+        <ul>
+          <li>
+            <a href="https://www.npc.gov.cn/"
+              >中国人大网 — 《中华人民共和国民法典》全文（国家法律法规数据库）</a
+            >：第 188 条（诉讼时效期间）、第 203 条（期间的计算）。
+          </li>
+          <li>
+            <a href="/zh/cn/civil-code-contract/"
+              >本站文章：民法典合同编概述</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function parseDate(s) {
+      var p = s.split("-");
+      return new Date(+p[0], +p[1] - 1, +p[2]);
+    }
+    function fmt(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+    function fmtZh(d) {
+      var week = ["日", "一", "二", "三", "四", "五", "六"][d.getDay()];
+      return (
+        d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() +
+        " 日（星期" + week + "）"
+      );
+    }
+    function addDays(d, n) {
+      var r = new Date(d);
+      r.setDate(r.getDate() + n);
+      return r;
+    }
+    function addMonthsClamp(d, n) {
+      var r = new Date(d.getFullYear(), d.getMonth() + n, 1);
+      var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+      r.setDate(Math.min(d.getDate(), last));
+      return r;
+    }
+    function addYears(d, n) {
+      var r = new Date(d);
+      r.setFullYear(r.getFullYear() + n);
+      return r;
+    }
+
+    function calc() {
+      var sign = document.getElementById("sign-date").value;
+      var num = parseInt(document.getElementById("period-num").value, 10);
+      var unit = document.getElementById("period-unit").value;
+      var notice = parseInt(document.getElementById("notice-days").value, 10);
+      var knowRaw = document.getElementById("know-date").value;
+      if (!sign || !num || num < 1 || isNaN(notice) || notice < 0) return;
+
+      var start = parseDate(sign);
+      var end;
+      if (unit === "days") end = addDays(start, num);
+      else if (unit === "months") end = addMonthsClamp(start, num);
+      else end = addYears(start, num);
+      var deadline = addDays(end, -1);
+      var noticeDeadline = addDays(deadline, -notice);
+
+      var know = knowRaw ? parseDate(knowRaw) : deadline;
+      var limitation = addDays(addYears(know, 3), -1);
+
+      document.getElementById("res-deadline").textContent = fmtZh(deadline);
+      document.getElementById("res-notice").textContent = fmtZh(noticeDeadline);
+      document.getElementById("res-limitation").textContent = fmtZh(limitation);
+      document.getElementById("res-note").textContent =
+        "示例核对：2026-01-01 签订、履行期 1 年，履行截止日为 2026-12-31。诉讼时效为提示值：若在 " +
+        fmt(know) +
+        " 知道权利受损，普通时效约于 " +
+        fmt(limitation) +
+        " 届满；时效中断、中止或最长 20 年保护期会改变该日期。";
+      document.getElementById("result").hidden = false;
+    }
+
+    document.getElementById("terms-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      calc();
+    });
+    calc();
+  </script>
+</Base>

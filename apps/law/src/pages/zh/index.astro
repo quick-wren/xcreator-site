@@ -15,9 +15,21 @@ const jsonLd = {
 };
 
 const tools = [
-  { name: "合同期限计算器", note: "履行期、解除通知期、诉讼时效提示" },
-  { name: "诉讼费 / 仲裁费计算器", note: "按标的额分段速算" },
-  { name: "数据出境自查清单", note: "按 2024 年新规三档分流自查" },
+  {
+    name: "合同期限计算器",
+    note: "履行期、解除通知期、诉讼时效提示",
+    href: "/zh/tools/contract-terms/",
+  },
+  {
+    name: "诉讼费 / 仲裁费计算器",
+    note: "按标的额分段速算",
+    href: "/zh/tools/litigation-fees/",
+  },
+  {
+    name: "数据出境自查清单",
+    note: "按 2024 年新规三档分流自查",
+    href: "/zh/tools/data-export-checklist/",
+  },
 ];
 ---
 
@@ -80,10 +92,17 @@ const tools = [
 
     <section class="tools-note" id="tools">
       <h2>工具 · Tools</h2>
+      <ul class="tool-list">
+        {tools.map((t) => (
+          <li>
+            <a href={t.href}>{t.name}</a>
+            <p>{t.note}</p>
+          </li>
+        ))}
+      </ul>
       <p>
-        法律工具正在筹备中，首批三件：{tools
-          .map((t) => `${t.name}（${t.note}）`)
-          .join("、")}。工具只提供通用信息与计算结果，不构成个案意见。
+        工具只提供通用信息与计算结果，不构成个案意见。另有
+        <a href="/zh/search/">站内搜索</a>。
       </p>
     </section>
   </div>

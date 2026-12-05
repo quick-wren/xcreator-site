@@ -1,0 +1,297 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="诉讼费 / 仲裁费计算器 | XCreator Law"
+  description="按《诉讼费用交纳办法》第十三条财产案件分段标准速算案件受理费，并按贸仲 2024 年仲裁规则费用表（一）示例速算仲裁费。通用信息，不构成个案法律意见。"
+  lang="zh"
+  canonical="https://law.xcreator.org/zh/tools/litigation-fees/"
+  alternateHref="https://law.xcreator.org/en/tools/litigation-fees/"
+  alternateLang="en"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/zh/">法律首页</a><span aria-hidden="true">/</span><a
+          href="/zh/#tools">工具</a
+        ><span aria-hidden="true">/</span>诉讼费 / 仲裁费计算器
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">工具 · Tools</p>
+        <h1>诉讼费 / 仲裁费计算器</h1>
+        <p class="article-dek">
+          输入争议金额或诉讼请求金额，按官方分段标准速算案件受理费与仲裁费。纯前端计算，数据不离开你的浏览器。
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>通用信息，不构成个案法律意见。</strong
+          >诉讼费按《诉讼费用交纳办法》第十三条财产案件标准分段累计计算；仲裁费为示例，按中国国际经济贸易仲裁委员会（贸仲，CIETAC）2024
+          年仲裁规则附件二费用表（一）（国际、涉外及港澳台案件）计算，另加立案费
+          1 万元。不同仲裁机构、国内案件费用表不同，<strong>请以具体仲裁机构官网收费标准为准</strong>；法院实际收取以立案法院通知为准。
+        </p>
+      </div>
+
+      <form class="tool-form" id="fee-form">
+        <div class="field">
+          <label for="amount">争议金额 / 诉讼请求金额（人民币元）</label>
+          <input
+            type="number"
+            id="amount"
+            min="1"
+            step="1"
+            value="1000000"
+            required
+          />
+          <p class="hint">
+            财产案件按诉讼请求的金额或价额计算。示例核对：10 万元 → 2,300
+            元；100 万元 → 13,800 元；1,000 万元 → 81,800 元。
+          </p>
+        </div>
+        <div class="field">
+          <span class="field-label">减半情形（《诉讼费用交纳办法》第十五、十六条）</span>
+          <div class="radio-row">
+            <label
+              ><input type="radio" name="half" value="none" checked />
+              不减半</label
+            >
+            <label
+              ><input type="radio" name="half" value="half" />
+              调解结案 / 撤诉，或适用简易程序（减半）</label
+            >
+          </div>
+          <p class="hint">上诉案件按不服一审判决部分的上诉请求数额交纳。</p>
+        </div>
+        <button class="btn-primary" type="submit">计算</button>
+      </form>
+
+      <div class="tool-result" id="result" hidden>
+        <h2>计算结果</h2>
+        <p>
+          案件受理费（财产案件）<br />
+          <span class="result-big" id="res-lit">—</span>
+        </p>
+        <table class="fee-table" id="breakdown">
+          <thead>
+            <tr><th>分段</th><th>费率</th><th style="text-align:right">本段费用</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="result-note" id="res-lit-note"></p>
+        <hr />
+        <p>
+          仲裁费示例（贸仲费用表一，国际 / 涉外案件）<br />
+          <span class="result-big" id="res-arb">—</span>
+        </p>
+        <p class="result-note" id="res-arb-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>分段标准：财产案件（《诉讼费用交纳办法》第十三条）</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>诉讼请求金额</th><th>交纳标准</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>不超过 1 万元</td><td>每件 50 元</td></tr>
+            <tr><td>超过 1 万元至 10 万元</td><td>超过部分按 2.5%</td></tr>
+            <tr><td>超过 10 万元至 20 万元</td><td>超过部分按 2%</td></tr>
+            <tr><td>超过 20 万元至 50 万元</td><td>超过部分按 1.5%</td></tr>
+            <tr><td>超过 50 万元至 100 万元</td><td>超过部分按 1%</td></tr>
+            <tr><td>超过 100 万元至 200 万元</td><td>超过部分按 0.9%</td></tr>
+            <tr><td>超过 200 万元至 500 万元</td><td>超过部分按 0.8%</td></tr>
+            <tr><td>超过 500 万元至 1,000 万元</td><td>超过部分按 0.7%</td></tr>
+            <tr><td>超过 1,000 万元至 2,000 万元</td><td>超过部分按 0.6%</td></tr>
+            <tr><td>超过 2,000 万元</td><td>超过部分按 0.5%</td></tr>
+          </tbody>
+        </table>
+        <p>
+          非财产案件、知识产权、劳动争议、行政案件等另有标准；申请费（执行、保全等）按第十四条另行计算。诉讼费用由败诉方负担（第二十九条）；确有困难的可以申请缓交、减交、免交司法救助（第四十四条）。
+        </p>
+        <h2>仲裁费示例：贸仲费用表（一）</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>争议金额</th><th>仲裁费用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>100 万元以下</td><td>争议金额的 4%，最低不少于 1 万元</td></tr>
+            <tr><td>100 万至 200 万元</td><td>4 万元 + 100 万元以上部分的 3.5%</td></tr>
+            <tr><td>200 万至 500 万元</td><td>7.5 万元 + 200 万元以上部分的 2.5%</td></tr>
+            <tr><td>500 万至 1,000 万元</td><td>15 万元 + 500 万元以上部分的 1.5%</td></tr>
+            <tr><td>1,000 万至 1 亿元</td><td>22.5 万元 + 1,000 万元以上部分的 1%</td></tr>
+            <tr><td>1 亿至 3 亿元</td><td>112.5 万元 + 1 亿元以上部分的 0.65%</td></tr>
+            <tr><td>3 亿至 10 亿元</td><td>242.5 万元 + 3 亿元以上部分的 0.60%</td></tr>
+            <tr><td>10 亿至 20 亿元</td><td>662.5 万元 + 10 亿元以上部分的 0.45%</td></tr>
+            <tr><td>20 亿元以上</td><td>1,112.5 万元 + 20 亿元以上部分的 0.4%，30 亿元以上部分不再计收</td></tr>
+          </tbody>
+        </table>
+        <p>
+          申请仲裁时每案另收立案费 1
+          万元。费用表（一）适用于贸仲仲裁规则第三条第（二）款第 1、2
+          项案件（国际、涉外及港澳台案件）；国内争议案件适用费用表（二），另分案件受理费与案件处理费。请以贸仲官网现行规则为准。
+        </p>
+        <h2>来源</h2>
+        <ul>
+          <li>
+            <a href="https://www.gov.cn/gongbao/content/2007/content_512694.htm"
+              >中国政府网 — 国务院令第 481 号《诉讼费用交纳办法》（2007
+              年第 4 号国务院公报）</a
+            >：第十三条财产案件分段标准，2007 年 4 月 1 日起施行。
+          </li>
+          <li>
+            <a
+              href="https://www.cietac.org/sfs/cms/202312/2024%20Arbitration%20Rules-CN.pdf"
+              >中国国际经济贸易仲裁委员会 — 《中国国际经济贸易仲裁委员会仲裁规则》（2024
+              年 1 月 1 日起施行）附件二费用表（一）</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Litigation fee bands, Art. 13: [upper limit (yuan), rate on the excess]
+    var LIT_BANDS = [
+      [10000, 0, 50],
+      [100000, 0.025, 0],
+      [200000, 0.02, 0],
+      [500000, 0.015, 0],
+      [1000000, 0.01, 0],
+      [2000000, 0.009, 0],
+      [5000000, 0.008, 0],
+      [10000000, 0.007, 0],
+      [20000000, 0.006, 0],
+      [Infinity, 0.005, 0],
+    ];
+    // CIETAC Fee Schedule I (2024 Rules), Annex II: [upper limit, base fee, rate, cap on chargeable excess (0 = none)]
+    var ARB_BANDS = [
+      [1000000, 0, 0.04, 0],
+      [2000000, 40000, 0.035, 0],
+      [5000000, 75000, 0.025, 0],
+      [10000000, 150000, 0.015, 0],
+      [100000000, 225000, 0.01, 0],
+      [300000000, 1125000, 0.0065, 0],
+      [1000000000, 2425000, 0.006, 0],
+      [2000000000, 6625000, 0.0045, 0],
+      [Infinity, 11125000, 0.004, 3000000000],
+    ];
+
+    function fmtMoney(n) {
+      return (
+        "¥" +
+        Math.round(n).toLocaleString("zh-CN", { maximumFractionDigits: 0 })
+      );
+    }
+    function fmtBand(n) {
+      if (n === Infinity) return "2,000 万元以上";
+      if (n >= 10000) return (n / 10000).toLocaleString("zh-CN") + " 万元";
+      return n.toLocaleString("zh-CN") + " 元";
+    }
+
+    function litFee(amount) {
+      if (amount <= 10000) {
+        return {
+          total: 50,
+          rows: [["不超过 1 万元", "每件 50 元", 50]],
+        };
+      }
+      var total = 50;
+      var rows = [["不超过 1 万元", "每件 50 元", 50]];
+      var prev = 10000;
+      for (var i = 1; i < LIT_BANDS.length; i++) {
+        var lim = LIT_BANDS[i][0];
+        var rate = LIT_BANDS[i][1];
+        if (amount <= prev) break;
+        var part = Math.min(amount, lim) - prev;
+        var fee = part * rate;
+        total += fee;
+        rows.push([
+          fmtBand(prev) + " 至 " + fmtBand(lim),
+          (rate * 100).toFixed(2).replace(/\.?0+$/, "") + "%",
+          fee,
+        ]);
+        prev = lim;
+      }
+      return { total: Math.round(total * 100) / 100, rows: rows };
+    }
+
+    function arbFee(amount) {
+      var prev = 0;
+      for (var i = 0; i < ARB_BANDS.length; i++) {
+        var lim = ARB_BANDS[i][0];
+        var base = ARB_BANDS[i][1];
+        var rate = ARB_BANDS[i][2];
+        var capExcess = ARB_BANDS[i][3];
+        if (amount <= lim) {
+          var excess = amount - prev;
+          if (capExcess) excess = Math.min(excess, capExcess - prev);
+          var fee = base + excess * rate;
+          if (i === 0) fee = Math.max(fee, 10000);
+          return Math.round(fee * 100) / 100;
+        }
+        prev = lim;
+      }
+      return 0;
+    }
+
+    function calc() {
+      var amount = parseFloat(
+        document.getElementById("amount").value.replace(/,/g, "")
+      );
+      if (!amount || amount <= 0) return;
+      var half =
+        document.querySelector('input[name="half"]:checked').value === "half";
+
+      var lit = litFee(amount);
+      var litTotal = half ? lit.total / 2 : lit.total;
+      document.getElementById("res-lit").textContent =
+        fmtMoney(litTotal) + (half ? "（已减半）" : "");
+      var tbody = document.querySelector("#breakdown tbody");
+      tbody.innerHTML = "";
+      lit.rows.forEach(function (r) {
+        var tr = document.createElement("tr");
+        var td1 = document.createElement("td");
+        td1.textContent = r[0];
+        var td2 = document.createElement("td");
+        td2.textContent = r[1];
+        var td3 = document.createElement("td");
+        td3.className = "num";
+        td3.textContent = fmtMoney(r[2]);
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tbody.appendChild(tr);
+      });
+      document.getElementById("res-lit-note").textContent =
+        "分段累计合计 " +
+        fmtMoney(lit.total) +
+        (half ? "，减半后 " + fmtMoney(litTotal) + "。" : "。") +
+        "示例核对：10 万元 2,300 元；100 万元 13,800 元；1,000 万元 81,800 元（不减半）。";
+
+      var arb = arbFee(amount);
+      var reg = 10000;
+      document.getElementById("res-arb").textContent =
+        fmtMoney(arb + reg) +
+        "（仲裁费 " +
+        fmtMoney(arb) +
+        " + 立案费 " +
+        fmtMoney(reg) +
+        "）";
+      document.getElementById("res-arb-note").textContent =
+        "示例：争议金额 100 万元，仲裁费 4 万元 + 立案费 1 万元，合计 5 万元；" +
+        "1,000 万元，仲裁费 22.5 万元 + 立案费 1 万元，合计 23.5 万元。" +
+        "本栏仅为贸仲费用表（一）示例，国内案件与香港仲裁中心另有费用表，请以机构官网为准。";
+      document.getElementById("result").hidden = false;
+    }
+
+    document.getElementById("fee-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      calc();
+    });
+    calc();
+  </script>
+</Base>

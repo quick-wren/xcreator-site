@@ -1,0 +1,301 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title="Cross-Border Data Transfer Self-Check | XCreator Law"
+  description="Self-check under the 2024 Provisions on Facilitating and Regulating Cross-Border Data Flows: security assessment, standard contract, certification, or exemption. Answer five questions to see which tier applies and on what basis. General information only."
+  lang="en"
+  canonical="https://law.xcreator.org/en/tools/data-export-checklist/"
+  alternateHref="https://law.xcreator.org/zh/tools/data-export-checklist/"
+  alternateLang="zh"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/en/">Law home</a><span aria-hidden="true">/</span><a
+          href="/en/#tools">Tools</a
+        ><span aria-hidden="true">/</span>Cross-border data self-check
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">Tools · 工具</p>
+        <h1>Cross-Border Data Transfer Self-Check</h1>
+        <p class="article-dek">
+          Self-check under the 2024 Provisions on Facilitating and Regulating
+          Cross-Border Data Flows — security assessment / standard contract /
+          certification, or exemption. Answer the five questions to see which
+          tier applies and on what basis.
+        </p>
+      </div>
+
+      <div class="disclaimer">
+        <p>
+          <strong>General self-check reference only — not advice on an individual case.</strong>
+          This tool applies the published rules of the Provisions on
+          Facilitating and Regulating Cross-Border Data Flows (CAC Order No.
+          16, effective 22 March 2024), Arts. 5, 7 and 8. How “important data”
+          is identified, free-trade-zone negative lists and the facts of a
+          specific case can change the answer. Before transferring data
+          abroad, rely on the official text and professional advice, and
+          perform the duties of notice, separate consent and personal
+          information protection impact assessment.
+        </p>
+      </div>
+
+      <form class="tool-form" id="check-form">
+        <div class="check-item">
+          <p class="q">1. Does the data leaving China include “important data”?</p>
+          <p class="q-hint">
+            Important data is data identified or published as such by the
+            relevant departments or regions; data not so identified or
+            published need not be declared as important data (Art. 2).
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="important" value="yes" /> Yes</label>
+            <label><input type="radio" name="important" value="no" checked /> No</label>
+            <label><input type="radio" name="important" value="unsure" /> Not sure (not identified or published)</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">2. Is the data handler a critical information infrastructure operator (CIIO)?</p>
+          <p class="q-hint">
+            A CIIO providing personal information or important data abroad must
+            declare a security assessment (Art. 7(1)).
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="ciio" value="yes" /> Yes</label>
+            <label><input type="radio" name="ciio" value="no" checked /> No</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">3. Does the data leaving China include personal information?</p>
+          <p class="q-hint">
+            Data collected or generated in international trade, cross-border
+            transport, academic cooperation, multinational manufacturing and
+            marketing that contains neither personal information nor important
+            data is exempt from all three mechanisms (Art. 3).
+          </p>
+          <div class="radio-row">
+            <label><input type="radio" name="has-pi" value="yes" checked /> Yes</label>
+            <label><input type="radio" name="has-pi" value="no" /> No</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">4. Does a statutory exemption apply? (tick all that apply)</p>
+          <p class="q-hint">
+            Art. 5(1)(i)–(iii). Note: the exemptions do not cover important
+            data. A non-CIIO providing non-sensitive personal information of
+            fewer than 100,000 individuals since 1 January is also exempt
+            (Art. 5(1)(iv)) — decided automatically from question 5.
+          </p>
+          <div class="radio-row">
+            <label><input type="checkbox" id="ex-contract" /> Necessary to conclude or perform a contract to which the individual is a party (e.g. cross-border shopping, delivery, remittance, payment, account opening, flight/hotel booking, visa, exams)</label>
+            <label><input type="checkbox" id="ex-hr" /> Necessary for cross-border human resources management under lawfully made labour rules and a lawfully concluded collective contract</label>
+            <label><input type="checkbox" id="ex-emergency" /> Necessary in an emergency to protect the life, health or property of a natural person</label>
+          </div>
+        </div>
+
+        <div class="check-item">
+          <p class="q">5. How many individuals' personal information have you provided abroad since 1 January of the current year (cumulative)?</p>
+          <p class="q-hint">
+            Counted per data handler, cumulatively. Non-sensitive and sensitive
+            personal information are counted separately — breaching either
+            threshold triggers the higher tier. Sensitive personal information
+            includes biometrics, religious belief, specific identity, medical
+            health, financial accounts, whereabouts, and personal information of
+            minors under 14 (PIPL Art. 28).
+          </p>
+          <div class="tool-grid">
+            <div class="field">
+              <label for="pi-count">Non-sensitive personal information (individuals)</label>
+              <input type="number" id="pi-count" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="spi-count">Sensitive personal information (individuals)</label>
+              <input type="number" id="spi-count" min="0" step="1" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" type="submit">See the result</button>
+      </form>
+
+      <div class="verdict" id="verdict" hidden>
+        <h2 id="verdict-title">—</h2>
+        <div id="verdict-body"></div>
+        <p class="result-note" id="verdict-note"></p>
+      </div>
+
+      <div class="prose tool-sources">
+        <h2>The three tiers at a glance (Provisions on Facilitating and Regulating Cross-Border Data Flows)</h2>
+        <table class="fee-table">
+          <thead>
+            <tr><th>Scenario (non-CIIO, cumulative since 1 January)</th><th>Mechanism</th><th>Basis</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Important data; or a CIIO providing personal information or important data</td><td>Data export security assessment</td><td>Art. 7</td></tr>
+            <tr><td>Non-sensitive personal information of 1,000,000+ individuals, or sensitive personal information of 10,000+ individuals</td><td>Data export security assessment</td><td>Art. 7(2)</td></tr>
+            <tr><td>Non-sensitive personal information of 100,000+ but fewer than 1,000,000 individuals, or sensitive personal information of fewer than 10,000 individuals</td><td>Standard Contract for outbound transfer of personal information, or personal information protection certification (either)</td><td>Art. 8</td></tr>
+            <tr><td>Non-sensitive personal information of fewer than 100,000 individuals, and no sensitive personal information</td><td>Exempt from all three mechanisms</td><td>Art. 5(1)(iv)</td></tr>
+            <tr><td>Contract necessity, cross-border HR management, emergency (excluding important data)</td><td>Exempt from all three mechanisms</td><td>Art. 5(1)(i)–(iii)</td></tr>
+            <tr><td>No personal information or important data (e.g. international trade)</td><td>Exempt from all three mechanisms</td><td>Art. 3</td></tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Validity and follow-up duties.</strong> A security
+          assessment result is valid for 3 years; an extension of 3 years may
+          be applied for through the provincial cyberspace authority within 60
+          working days before expiry (Art. 9). A standard contract must be
+          filed with the provincial cyberspace authority within 10 working
+          days after it takes effect, after a personal information protection
+          impact assessment. Detailed rules for certification are in the
+          Measures for Personal Information Protection Certification (CAC /
+          SAMR Order No. 20, effective 1 January 2026). Providing personal
+          information abroad also requires notice, the individual's separate
+          consent and a personal information protection impact assessment as
+          required by law (Art. 10). Pilot free trade zones may set negative
+          lists under Art. 6.
+        </p>
+        <h2>Sources</h2>
+        <ul>
+          <li>
+            <a href="https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm"
+              >Cyberspace Administration of China — Provisions on Facilitating
+              and Regulating Cross-Border Data Flows (CAC Order No. 16,
+              effective 22 March 2024)</a
+            >
+          </li>
+          <li>
+            <a href="https://www.cac.gov.cn/2025-10/31/c_1763633376984070.htm"
+              >Cyberspace Administration of China — Q&amp;A on data export
+              security management policy (October 2025)</a
+            >
+          </li>
+          <li>
+            <a href="/en/cn/pipl-cross-border/"
+              >Our guide: PIPL and cross-border data transfer</a
+            >
+          </li>
+        </ul>
+        <p>
+          Where the Measures for the Security Assessment of Outbound Data
+          Transfers (CAC Order No. 11) and the Measures for the Standard
+          Contract for Outbound Cross-Border Transfer of Personal Information
+          (CAC Order No. 13) conflict with these Provisions, the Provisions
+          prevail (Art. 13).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function radioVal(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : null;
+    }
+    function numVal(id) {
+      var v = parseInt(document.getElementById(id).value, 10);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+
+    function decide() {
+      var important = radioVal("important");
+      var ciio = radioVal("ciio") === "yes";
+      var hasPi = radioVal("has-pi") === "yes";
+      var exemptStatutory =
+        document.getElementById("ex-contract").checked ||
+        document.getElementById("ex-hr").checked ||
+        document.getElementById("ex-emergency").checked;
+      var pi = numVal("pi-count");
+      var spi = numVal("spi-count");
+
+      var tier, title, body, note;
+      if (important === "yes") {
+        tier = "assess";
+        title = "Route: data export security assessment";
+        body =
+          "<p>Basis: Art. 7 — a data handler providing important data abroad must declare a data export security assessment through the provincial cyberspace authority to the CAC.</p>" +
+          "<p>Next steps: complete a self-assessment of the export risks (Art. 5 of the Measures for the Security Assessment of Outbound Data Transfers), then file with the provincial cyberspace authority. The result is valid for 3 years and may be extended by 3 years if applied for within 60 working days before expiry (Art. 9).</p>" +
+          "<p>Note: the Art. 5 exemptions do not apply to important data. Once data is identified or published as important data, declare within 2 months if the export continues.</p>";
+        note = "Identification and declaration of important data follow the relevant rules; data not identified or published as such need not be declared as important data.";
+      } else if (!hasPi) {
+        tier = "exempt";
+        title = "Preliminary result: exempt from all three mechanisms";
+        body =
+          "<p>Basis: Art. 3 — data collected or generated in international trade, cross-border transport, academic cooperation, multinational manufacturing and marketing that contains neither personal information nor important data is exempt from the security assessment, the standard contract and certification.</p>" +
+          "<p>Data security duties still apply: take technical and other necessary measures to keep the export secure (Art. 11).</p>";
+        note = "Confirm the exported data truly contains no personal information or important data; if it does, re-run the check under the other rules.";
+      } else if (exemptStatutory) {
+        tier = "exempt";
+        title = "Preliminary result: exempt (statutory exemption)";
+        body =
+          "<p>Basis: Art. 5(1)(i)–(iii) — providing personal information abroad is exempt from the security assessment, the standard contract and certification where it is necessary to conclude or perform a contract to which the individual is a party, for cross-border human resources management, or in an emergency to protect life, health or property. These three exemptions apply to all data handlers, including CIIOs.</p>" +
+          "<p>Exemption is not the end of the duties: notice, the individual's separate consent and a personal information protection impact assessment are still required (Art. 10), and processing must stay to the minimum necessary.</p>";
+        note = "“Necessary” is the key word: the exported data must be directly related to the contract, the HR management or the emergency; anything beyond that is not exempt.";
+      } else if (ciio && hasPi) {
+        tier = "assess";
+        title = "Route: data export security assessment";
+        body =
+          "<p>Basis: Art. 7(1) — a critical information infrastructure operator providing personal information or important data abroad must declare a data export security assessment.</p>" +
+          "<p>Next steps: complete a risk self-assessment, then file through the provincial cyberspace authority with the CAC. The result is valid for 3 years.</p>";
+        note = "CIIOs cannot use the “fewer than 100,000 individuals” exemption in Art. 5(1)(iv) and are not protected by the volume thresholds.";
+      } else if (pi >= 1000000 || spi >= 10000) {
+        tier = "assess";
+        title = "Route: data export security assessment";
+        body =
+          "<p>Basis: Art. 7(2) — a non-CIIO that has cumulatively provided abroad, since 1 January of the current year, personal information (excluding sensitive personal information) of 1,000,000 or more individuals, or sensitive personal information of 10,000 or more individuals, must declare a data export security assessment.</p>" +
+          "<p>Your cumulative figures: non-sensitive personal information of " +
+          pi.toLocaleString("en-US") +
+          " individuals; sensitive personal information of " +
+          spi.toLocaleString("en-US") +
+          " individuals.</p>" +
+          "<p>Next steps: complete a risk self-assessment, then file through the provincial cyberspace authority with the CAC. The result is valid for 3 years.</p>";
+        note = "Counts are cumulative since 1 January of the current year; splitting volumes to avoid a higher tier is not permitted.";
+      } else if (pi >= 100000 || spi > 0) {
+        tier = "contract";
+        title = "Route: Standard Contract, or personal information protection certification (either)";
+        body =
+          "<p>Basis: Art. 8 — a non-CIIO that has cumulatively provided abroad, since 1 January of the current year, personal information (excluding sensitive personal information) of 100,000 or more but fewer than 1,000,000 individuals, or sensitive personal information of fewer than 10,000 individuals, must conclude a Standard Contract for outbound transfer of personal information with the overseas recipient or obtain personal information protection certification.</p>" +
+          "<p>Your cumulative figures: non-sensitive personal information of " +
+          pi.toLocaleString("en-US") +
+          " individuals; sensitive personal information of " +
+          spi.toLocaleString("en-US") +
+          " individuals.</p>" +
+          "<p>Next steps — standard contract route: sign the CAC standard contract text, complete a personal information protection impact assessment, and file with the provincial cyberspace authority within 10 working days after the contract takes effect. Certification route: apply to a qualified certification body.</p>";
+        note = "The two headcounts are tracked separately; reaching the security assessment threshold on either one moves the transfer up a tier.";
+      } else {
+        tier = "exempt";
+        title = "Preliminary result: exempt (small volume of personal information)";
+        body =
+          "<p>Basis: Art. 5(1)(iv) — a data handler other than a CIIO that has cumulatively provided abroad, since 1 January of the current year, personal information of fewer than 100,000 individuals (excluding sensitive personal information) is exempt from the security assessment, the standard contract and certification.</p>" +
+          "<p>Your cumulative figures: non-sensitive personal information of " +
+          pi.toLocaleString("en-US") +
+          " individuals; no sensitive personal information.</p>" +
+          "<p>Notice, the individual's separate consent and a personal information protection impact assessment are still required (Art. 10).</p>";
+        note = "The count rolls by calendar year: once the cumulative figure reaches 100,000 in a year, the transfer moves to the standard contract or certification tier; at 1,000,000 it moves to the security assessment tier.";
+      }
+
+      if (important === "unsure") {
+        note +=
+          " Note: you answered “not sure” on important data — if the data is later identified or published as important data, declare a security assessment within 2 months.";
+      }
+
+      var verdict = document.getElementById("verdict");
+      verdict.className = "verdict verdict-" + tier;
+      document.getElementById("verdict-title").textContent = title;
+      document.getElementById("verdict-body").innerHTML = body;
+      document.getElementById("verdict-note").textContent = note;
+      verdict.hidden = false;
+      verdict.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("check-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      decide();
+    });
+  </script>
+</Base>

@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const entries = (await getCollection("articles", ({ data }) => data.lang === "en"))
+  .map((entry) => {
+    const slug = entry.id.split("/").pop().replace(/\.md$/, "");
+    return {
+      title: entry.data.title,
+      description: entry.data.description,
+      category: entry.data.category,
+      lawName: entry.data.lawName,
+      reviewedDate: entry.data.reviewedDate,
+      url: "/en/cn/" + slug + "/",
+    };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, "en"));
+---
+
+<Base
+  title="Search | XCreator Law"
+  description="Search this site's law guides: the Civil Code, the revised Company Law, PIPL and cross-border data transfer. Matches titles, descriptions and categories, filtered entirely in your browser."
+  lang="en"
+  canonical="https://law.xcreator.org/en/search/"
+  alternateHref="https://law.xcreator.org/zh/search/"
+  alternateLang="zh"
+>
+  <section class="article">
+    <div class="wrap article-inner">
+      <p class="crumbs">
+        <a href="/en/">Law home</a><span aria-hidden="true">/</span>Search
+      </p>
+
+      <div class="article-head">
+        <p class="article-kicker">Tools · 工具</p>
+        <h1>Search this site</h1>
+        <p class="article-dek">
+          Search the law guides on this site — titles, descriptions,
+          categories and the laws they cover. The index is generated at build
+          time; searching happens locally in your browser.
+        </p>
+      </div>
+
+      <form class="search-box" id="search-form" role="search">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Try: Civil Code, personal information, Company Law…"
+          aria-label="Search this site"
+          autocomplete="off"
+        />
+        <button class="btn-primary" style="margin-top:0" type="submit">Search</button>
+      </form>
+      <p class="search-count" id="search-count"></p>
+      <ul class="search-results" id="search-results"></ul>
+      <p class="search-empty" id="search-empty" hidden>
+        No matching articles. Try another keyword, or browse the categories on
+        the <a href="/en/">law home page</a>.
+      </p>
+    </div>
+  </section>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(entries)}></script>
+
+  <script>
+    var INDEX = JSON.parse(document.getElementById("search-index").textContent);
+    var input = document.getElementById("search-input");
+    var list = document.getElementById("search-results");
+    var count = document.getElementById("search-count");
+    var empty = document.getElementById("search-empty");
+
+    function render(q) {
+      var query = q.trim().toLowerCase();
+      var hits = INDEX.filter(function (e) {
+        if (!query) return true;
+        var hay = (e.title + " " + e.description + " " + e.category + " " + e.lawName).toLowerCase();
+        return query.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      list.innerHTML = "";
+      hits.forEach(function (e) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = e.url;
+        a.textContent = e.title;
+        var p = document.createElement("p");
+        p.textContent = e.description;
+        var meta = document.createElement("p");
+        meta.className = "search-meta";
+        meta.textContent = e.category + " · " + e.lawName + " · Last reviewed " + e.reviewedDate;
+        li.appendChild(a);
+        li.appendChild(p);
+        li.appendChild(meta);
+        list.appendChild(li);
+      });
+      count.textContent = query
+        ? hits.length + " of " + INDEX.length + " articles match"
+        : INDEX.length + " articles in total";
+      empty.hidden = hits.length > 0;
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var initial = params.get("q") || "";
+    input.value = initial;
+    input.addEventListener("input", function () { render(input.value); });
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      render(input.value);
+    });
+    render(initial);
+  </script>
+</Base>

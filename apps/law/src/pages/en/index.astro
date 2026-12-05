@@ -18,14 +18,17 @@ const tools = [
   {
     name: "Contract deadline calculator",
     note: "performance periods, termination notice, limitation periods",
+    href: "/en/tools/contract-terms/",
   },
   {
     name: "Litigation / arbitration fee calculator",
     note: "banded calculation by claim amount",
+    href: "/en/tools/litigation-fees/",
   },
   {
     name: "Cross-border data self-check list",
     note: "self-assessment under the 2024 three-tier rules",
+    href: "/en/tools/data-export-checklist/",
   },
 ];
 ---
@@ -92,11 +95,18 @@ const tools = [
 
     <section class="tools-note" id="tools">
       <h2>Tools · 工具</h2>
+      <ul class="tool-list">
+        {tools.map((t) => (
+          <li>
+            <a href={t.href}>{t.name}</a>
+            <p>{t.note}</p>
+          </li>
+        ))}
+      </ul>
       <p>
-        Legal tools are in preparation — the first three:{" "}
-        {tools.map((t) => `${t.name} (${t.note})`).join("; ")}. Tools provide
-        general information and calculations only, not advice on individual
-        cases.
+        Tools provide general information and calculations only, not advice on
+        individual cases. There is also a{" "}
+        <a href="/en/search/">site search</a>.
       </p>
     </section>
   </div>
