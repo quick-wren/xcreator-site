@@ -49,13 +49,13 @@ const t = {
 
 const homeHref = lang === "zh" ? "/zh/" : "/en/";
 const aboutHref =
-  lang === "zh" ? "https://xcreator.org/about/" : "https://xcreator.org/en/about/";
+  lang === "zh" ? "https://xcreator.org/zh/about/" : "https://xcreator.org/en/about/";
 const standardsHref =
   lang === "zh"
-    ? "https://xcreator.org/editorial-standards/"
+    ? "https://xcreator.org/zh/editorial-standards/"
     : "https://xcreator.org/en/editorial-standards/";
 const privacyHref =
-  lang === "zh" ? "https://xcreator.org/privacy/" : "https://xcreator.org/en/privacy/";
+  lang === "zh" ? "https://xcreator.org/zh/privacy/" : "https://xcreator.org/en/privacy/";
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 import "../styles/global.css";
@@ -77,7 +77,7 @@ import "../styles/global.css";
     <link
       rel="alternate"
       hreflang="x-default"
-      href="https://law.xcreator.org/zh/"
+      href="https://law.xcreator.org/en/"
     />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -134,7 +134,7 @@ import "../styles/global.css";
         <p class="footer-note">{t.footerNote}</p>
         <p class="footer-note">{t.footerTrust}</p>
         <p class="footer-links">
-          <a href="https://www.xcreator.org/">{t.portalLink}</a>
+          <a href={lang === "zh" ? "https://www.xcreator.org/zh/" : "https://www.xcreator.org/en/"}>{t.portalLink}</a>
           <span aria-hidden="true">·</span>
           <a href={homeHref}>
             {lang === "zh" ? "法律首页" : "Law home"}
