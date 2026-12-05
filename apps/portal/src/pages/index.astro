@@ -102,15 +102,19 @@ const updates = [
       <p class="lede">
         从法律开始，逐步覆盖每一个值得深耕的领域。每一篇文章都有官方来源、定期复核；每一个工具都先过合规审查。
       </p>
-      <form class="search" onsubmit="return false" role="search">
+      <form class="search" action="/search/" method="get" role="search">
         <input
           type="search"
+          name="q"
           placeholder="搜索法律条文、指南与工具…"
           aria-label="站内搜索"
         />
         <button type="submit">搜索</button>
       </form>
-      <p class="search-note">站内搜索即将上线，目前可直接浏览各领域。</p>
+      <p class="search-note"><a href="/search/">搜索门户全部页面</a> · 各领域站的文章在对应领域站内搜索。</p>
+      <p class="hero-x">
+        关注我们：<a class="x-link" href="https://x.com/leo_theoness" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) — @leo_theoness"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@leo_theoness</a>
+      </p>
       <ul class="hero-meta">
         <li><b>4</b> 个领域已上线</li>
         <li><b>10</b> 篇内容已发布</li>

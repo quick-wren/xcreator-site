@@ -1,0 +1,196 @@
+---
+import Base from "../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "搜索 — XCreator",
+  url: "https://www.xcreator.org/search/",
+  inLanguage: "zh-CN",
+  description:
+    "搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。",
+};
+
+// 手工维护的门户搜索索引：门户全部有价值页面 + 四个领域站首页入口。
+// 各领域站的文章不在此索引中，入口条目附对应领域站的站内搜索链接。
+const index = [
+  {
+    title: "XCreator — 知之深，行之远",
+    desc: "XCreator 门户首页：法律、金融、科技与商业四个领域入口与最近发布。",
+    href: "/",
+    tag: "门户",
+    keywords: "首页 门户 home",
+  },
+  {
+    title: "关于我们",
+    desc: "XCreator 是什么、怎么做内容，以及如何联系我们。",
+    href: "/about/",
+    tag: "门户",
+    keywords: "关于 about 联系 我们",
+  },
+  {
+    title: "编辑标准",
+    desc: "XCreator 的内容标准：来源、摘要、边界与更正。",
+    href: "/editorial-standards/",
+    tag: "门户",
+    keywords: "编辑标准 standards 来源 更正 摘要",
+  },
+  {
+    title: "隐私政策",
+    desc: "本站不收集个人信息；通过邮件联系时只用邮箱回复您的问题。",
+    href: "/privacy/",
+    tag: "门户",
+    keywords: "隐私 privacy 个人信息",
+  },
+  {
+    title: "法律",
+    desc: "中国法律与联合国安理会五常商务法律：民法典、新《公司法》、个人信息保护法与数据出境。",
+    href: "https://law.xcreator.org/zh/",
+    tag: "领域",
+    keywords: "法律 law 民法典 公司法 个人信息保护法 数据出境",
+    searchHref: "https://law.xcreator.org/zh/search/",
+    searchLabel: "在法律站内搜索",
+  },
+  {
+    title: "金融",
+    desc: "利率、存款保障与金融制度：美联储利率机制、LPR 与存款保险。",
+    href: "https://finance.xcreator.org/zh/",
+    tag: "领域",
+    keywords: "金融 finance 利率 LPR 存款保险 美联储 联邦基金利率",
+    searchHref: "https://finance.xcreator.org/zh/search/",
+    searchLabel: "在金融站内搜索",
+  },
+  {
+    title: "科技",
+    desc: "前沿技术每日快讯：模型、论文、榜单与工程实践，每条都有来源。",
+    href: "https://tech.xcreator.org/zh/",
+    tag: "领域",
+    keywords: "科技 technology 模型 论文 快讯 AI 人工智能 榜单",
+    searchHref: "https://tech.xcreator.org/zh/search/",
+    searchLabel: "在科技站内搜索",
+  },
+  {
+    title: "商业",
+    desc: "创业、财报与公司运营：读懂三张表、融资轮次与香港公司注册。",
+    href: "https://business.xcreator.org/zh/",
+    tag: "领域",
+    keywords: "商业 business 财报 融资 香港公司 创业",
+    searchHref: "https://business.xcreator.org/zh/search/",
+    searchLabel: "在商业站内搜索",
+  },
+];
+---
+
+<Base
+  title="搜索 — XCreator"
+  description="搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。"
+  lang="zh"
+  canonical="https://www.xcreator.org/search/"
+  alternateHref="https://www.xcreator.org/en/search/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Search · 搜索</p>
+        <h2>搜索</h2>
+        <p>搜索门户页面与四个领域站入口。各领域站的文章不在本站索引中，请在对应领域站内搜索。</p>
+      </div>
+
+      <form class="search search-page" action="/search/" method="get" role="search">
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="搜索法律、金融、科技、商业与门户页面…"
+          aria-label="站内搜索"
+          autocomplete="off"
+        />
+        <button type="submit">搜索</button>
+      </form>
+
+      <p class="search-count" id="search-count" aria-live="polite"></p>
+
+      <ul class="updates search-results" id="search-results">
+        {
+          index.map((item) => (
+            <li
+              data-search={`${item.title} ${item.desc} ${item.tag} ${item.keywords}`.toLowerCase()}
+            >
+              <a href={item.href}>
+                <span class="tag">{item.tag}</span>
+                <span class="title">
+                  {item.title}
+                  <small>{item.desc}</small>
+                </span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              {item.searchHref && (
+                <a class="domain-search-anchor" href={item.searchHref} aria-label={item.searchLabel}>
+                  {item.searchLabel} →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="search-empty" id="search-empty" hidden>
+        <p>
+          没有找到相关内容。试试其他关键词，或直接去各领域站内搜索文章：
+        </p>
+        <p class="search-empty-links">
+          <a href="https://law.xcreator.org/zh/search/">法律站搜索</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://finance.xcreator.org/zh/search/">金融站搜索</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://tech.xcreator.org/zh/search/">科技站搜索</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://business.xcreator.org/zh/search/">商业站搜索</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("search-input");
+      var list = document.getElementById("search-results");
+      var items = Array.prototype.slice.call(list.querySelectorAll("li"));
+      var count = document.getElementById("search-count");
+      var empty = document.getElementById("search-empty");
+      var total = items.length;
+
+      function run(q) {
+        var query = (q || "").trim().toLowerCase();
+        var tokens = query.split(/\s+/).filter(Boolean);
+        var shown = 0;
+        items.forEach(function (li) {
+          var hay = li.getAttribute("data-search") || "";
+          var ok = tokens.every(function (t) {
+            return hay.indexOf(t) !== -1;
+          });
+          li.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        empty.hidden = shown !== 0;
+        if (!query) {
+          count.textContent = "共 " + total + " 个页面与领域入口";
+        } else if (shown === 0) {
+          count.textContent = "没有找到与“" + query + "”相关的内容";
+        } else {
+          count.textContent = "找到 " + shown + " 条与“" + query + "”相关的结果";
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("q") || "";
+      input.value = q;
+      run(q);
+      input.addEventListener("input", function () {
+        run(input.value);
+      });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,198 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Search — XCreator",
+  url: "https://www.xcreator.org/en/search/",
+  inLanguage: "en",
+  description:
+    "Search XCreator portal pages and the four domain entry points. Articles live on each domain — search them there.",
+};
+
+// Hand-maintained portal search index: every valuable portal page plus the
+// four domain homepages. Articles are not in this index; each domain entry
+// carries a link to that domain's own site search.
+const index = [
+  {
+    title: "XCreator — Know Deeply, Go Further",
+    desc: "XCreator portal home: entry points to the law, finance, technology and business domains, plus the latest pieces.",
+    href: "/en/",
+    tag: "Portal",
+    keywords: "home portal",
+  },
+  {
+    title: "About",
+    desc: "What XCreator is, how its content is made, and how to reach us.",
+    href: "/en/about/",
+    tag: "Portal",
+    keywords: "about contact us",
+  },
+  {
+    title: "Editorial Standards",
+    desc: "XCreator's content standards: sources, summaries, boundaries and corrections.",
+    href: "/en/editorial-standards/",
+    tag: "Portal",
+    keywords: "editorial standards sources corrections summary",
+  },
+  {
+    title: "Privacy",
+    desc: "We collect no personal information; email contact is used only to answer your question.",
+    href: "/en/privacy/",
+    tag: "Portal",
+    keywords: "privacy personal information",
+  },
+  {
+    title: "Law",
+    desc: "Chinese law and the business law of the five permanent members of the UN Security Council: the Civil Code, the new Company Law, PIPL and cross-border data transfer.",
+    href: "https://law.xcreator.org/en/",
+    tag: "Domain",
+    keywords: "law civil code company law pipl data transfer",
+    searchHref: "https://law.xcreator.org/en/search/",
+    searchLabel: "Search within the Law domain",
+  },
+  {
+    title: "Finance",
+    desc: "Rates, deposit protection and how the financial system works: the Fed funds rate, the LPR and deposit insurance.",
+    href: "https://finance.xcreator.org/en/",
+    tag: "Domain",
+    keywords: "finance rates lpr deposit insurance fed funds rate",
+    searchHref: "https://finance.xcreator.org/en/search/",
+    searchLabel: "Search within the Finance domain",
+  },
+  {
+    title: "Technology",
+    desc: "A daily digest of frontier technology: models, papers, leaderboards and engineering practice, every item sourced.",
+    href: "https://tech.xcreator.org/en/",
+    tag: "Domain",
+    keywords: "technology tech models papers digest ai leaderboard",
+    searchHref: "https://tech.xcreator.org/en/search/",
+    searchLabel: "Search within the Technology domain",
+  },
+  {
+    title: "Business",
+    desc: "Starting up, reading financial statements and running a company: the three core statements, funding rounds and incorporating in Hong Kong.",
+    href: "https://business.xcreator.org/en/",
+    tag: "Domain",
+    keywords: "business financial statements funding hong kong startup",
+    searchHref: "https://business.xcreator.org/en/search/",
+    searchLabel: "Search within the Business domain",
+  },
+];
+---
+
+<Base
+  title="Search — XCreator"
+  description="Search XCreator portal pages and the four domain entry points. Articles live on each domain — search them there."
+  lang="en"
+  canonical="https://www.xcreator.org/en/search/"
+  alternateHref="https://www.xcreator.org/search/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Search</p>
+        <h2>Search</h2>
+        <p>Search portal pages and the four domain entry points. Articles are not indexed here — search them on the relevant domain.</p>
+      </div>
+
+      <form class="search search-page" action="/en/search/" method="get" role="search">
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="Search law, finance, technology, business and portal pages…"
+          aria-label="Site search"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="search-count" id="search-count" aria-live="polite"></p>
+
+      <ul class="updates search-results" id="search-results">
+        {
+          index.map((item) => (
+            <li
+              data-search={`${item.title} ${item.desc} ${item.tag} ${item.keywords}`.toLowerCase()}
+            >
+              <a href={item.href}>
+                <span class="tag">{item.tag}</span>
+                <span class="title">
+                  {item.title}
+                  <small>{item.desc}</small>
+                </span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              {item.searchHref && (
+                <a class="domain-search-anchor" href={item.searchHref} aria-label={item.searchLabel}>
+                  {item.searchLabel} →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="search-empty" id="search-empty" hidden>
+        <p>
+          Nothing matched. Try different keywords, or search articles directly on a domain:
+        </p>
+        <p class="search-empty-links">
+          <a href="https://law.xcreator.org/en/search/">Law search</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://finance.xcreator.org/en/search/">Finance search</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://tech.xcreator.org/en/search/">Tech search</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://business.xcreator.org/en/search/">Business search</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("search-input");
+      var list = document.getElementById("search-results");
+      var items = Array.prototype.slice.call(list.querySelectorAll("li"));
+      var count = document.getElementById("search-count");
+      var empty = document.getElementById("search-empty");
+      var total = items.length;
+
+      function run(q) {
+        var query = (q || "").trim().toLowerCase();
+        var tokens = query.split(/\s+/).filter(Boolean);
+        var shown = 0;
+        items.forEach(function (li) {
+          var hay = li.getAttribute("data-search") || "";
+          var ok = tokens.every(function (t) {
+            return hay.indexOf(t) !== -1;
+          });
+          li.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        empty.hidden = shown !== 0;
+        if (!query) {
+          count.textContent = "All " + total + " pages and domain entries";
+        } else if (shown === 0) {
+          count.textContent = "No results for “" + query + "”";
+        } else {
+          count.textContent =
+            shown + (shown === 1 ? " result" : " results") + " for “" + query + "”";
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("q") || "";
+      input.value = q;
+      run(q);
+      input.addEventListener("input", function () {
+        run(input.value);
+      });
+    })();
+  </script>
+</Base>

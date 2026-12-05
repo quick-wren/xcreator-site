@@ -274,6 +274,102 @@ button:focus-visible {
   font-size: 13.5px;
 }
 
+.search-note a {
+  color: var(--gold-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.search-note a:hover {
+  color: var(--accent);
+}
+
+/* ---------- search page ---------- */
+
+.search-page {
+  margin: 0;
+}
+
+.search-count {
+  margin: 18px 0 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.updates.search-results a {
+  grid-template-columns: 92px 1fr auto;
+}
+
+.search-results .domain-search-anchor {
+  display: block;
+  padding: 0 4px 18px;
+  color: var(--gold-soft);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.search-results .domain-search-anchor:hover {
+  color: var(--accent);
+}
+
+.search-empty {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.search-empty-links a {
+  color: var(--gold-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.search-empty-links a:hover {
+  color: var(--accent);
+}
+
+.search-empty-links span {
+  margin: 0 8px;
+  color: var(--faint);
+}
+
+/* ---------- X link ---------- */
+
+.x-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.x-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.footer-links .x-link svg {
+  width: 13px;
+  height: 13px;
+}
+
+.hero-x {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.hero-x a {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.hero-x a:hover {
+  color: var(--accent);
+}
+
 .hero-meta {
   display: flex;
   justify-content: center;
@@ -723,6 +819,10 @@ button:focus-visible {
     grid-template-columns: 1fr;
     gap: 4px;
     padding: 18px 2px;
+  }
+
+  .updates.search-results a {
+    grid-template-columns: 1fr;
   }
 
   .updates .arrow {
