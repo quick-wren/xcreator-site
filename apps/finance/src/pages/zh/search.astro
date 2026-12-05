@@ -1,0 +1,183 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const index = (await getCollection("briefs"))
+  .filter((e) => e.data.lang === lang)
+  .map((e) => ({
+    title: e.data.title,
+    description: e.data.description,
+    category: e.data.category,
+    tags: e.data.tags,
+    url: `/${lang}/brief/${e.id.replace(/^[a-z]{2}\//, "").replace(/\.md$/, "")}/`,
+    reviewedDate: e.data.reviewedDate,
+  }))
+  .sort((a, b) => (a.title < b.title ? -1 : 1));
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "站内搜索 — XCreator Finance",
+  url: "https://finance.xcreator.org/zh/search/",
+  inLanguage: "zh-CN",
+  description: "搜索本站金融简报：按标题、描述或标签匹配，仅限本站内容。",
+};
+---
+
+<Base
+  title="站内搜索 — XCreator Finance"
+  description="搜索本站金融简报：按标题、描述或标签匹配，仅限本站内容。"
+  lang="zh"
+  canonical="https://finance.xcreator.org/zh/search/"
+  alternateHref="https://finance.xcreator.org/en/search/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · 搜索</p>
+      <h1>站内搜索<br /><strong>找一篇简报</strong></h1>
+      <p class="lede">
+        搜索本站已发布的金融简报，按标题、描述或标签匹配。索引在构建时生成，搜索完全在浏览器里进行。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="search">
+      <div class="search-box">
+        <label for="q">搜索简报</label>
+        <input
+          id="q"
+          type="search"
+          placeholder="例如：CPI、利率、债券、汇率……"
+          autocomplete="off"
+        />
+      </div>
+      <p class="section-intro" id="count" aria-live="polite"></p>
+      <ul class="brief-list" id="results"></ul>
+      <p class="section-intro" id="empty" hidden>
+        没有找到匹配的简报。换个关键词试试，例如“利率”“CPI”“债券”。
+      </p>
+      <p class="table-note">
+        目前只支持本站简报的站内搜索；跨站搜索暂不支持。
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+
+  <script>
+    const docs = JSON.parse(document.getElementById("search-index").textContent);
+    const input = document.getElementById("q");
+    const list = document.getElementById("results");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+
+    function render(query) {
+      const q = query.trim().toLowerCase();
+      const hits = q
+        ? docs.filter((d) =>
+            [d.title, d.description, d.category, d.tags.join(" ")]
+              .join(" ")
+              .toLowerCase()
+              .includes(q)
+          )
+        : docs;
+      list.innerHTML = "";
+      hits.forEach((d) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = d.url;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = d.category;
+        const title = document.createElement("span");
+        title.className = "title";
+        title.textContent = d.title;
+        const small = document.createElement("small");
+        small.textContent = d.description;
+        title.appendChild(small);
+        const time = document.createElement("time");
+        time.dateTime = d.reviewedDate;
+        time.textContent = d.reviewedDate;
+        a.append(tag, title, time);
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      count.textContent = q
+        ? `找到 ${hits.length} 篇（共 ${docs.length} 篇）`
+        : `共 ${docs.length} 篇简报`;
+      empty.hidden = hits.length !== 0;
+    }
+
+    input.addEventListener("input", () => render(input.value));
+    render("");
+  </script>
+</Base>
+
+<style>
+  .tool-hero {
+    padding: 72px 0 8px;
+  }
+  .tool-hero .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+  .tool-hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .tool-hero h1 strong {
+    font-weight: 700;
+  }
+  .tool-hero .lede {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-mute);
+    max-width: 680px;
+    margin: 0;
+  }
+  .search-box {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .search-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .search-box input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 17px;
+    padding: 12px 14px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  .search-box input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  @media (max-width: 640px) {
+    .tool-hero h1 {
+      font-size: 38px;
+    }
+  }
+</style>

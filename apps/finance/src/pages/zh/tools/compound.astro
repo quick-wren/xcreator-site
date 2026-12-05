@@ -1,0 +1,290 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "zh";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "复利与定投收益测算器 — XCreator Finance",
+  url: "https://finance.xcreator.org/zh/tools/compound/",
+  inLanguage: "zh-CN",
+  applicationCategory: "FinanceApplication",
+  description:
+    "输入本金、每月定投、年化收益率和年限，测算期末总额、本金合计与收益。纯前端计算，数据不离开浏览器。测算演示，不构成投资建议。",
+};
+---
+
+<Base
+  title="复利与定投收益测算器 — XCreator Finance"
+  description="输入本金、每月定投、年化收益率和年限，测算期末总额、本金合计与收益。纯前端计算，测算演示，不构成投资建议。"
+  lang="zh"
+  canonical="https://finance.xcreator.org/zh/tools/compound/"
+  alternateHref="https://finance.xcreator.org/en/tools/compound/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · 工具</p>
+      <h1>复利与定投<br /><strong>收益测算器</strong></h1>
+      <p class="lede">
+        输入本金、每月定投金额、年化收益率和年限，算出期末总额、本金合计与收益。全部计算都在你的浏览器里完成，不上传任何数据。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>测算 <span>Calculator</span></h2>
+      <p class="section-intro">
+        假设每月定投发生在月末、收益按月复利。默认填的是一个验算示例：每月定投 1000 元、年化 5%、10 年，期末约 155,282 元。
+      </p>
+
+      <form class="calc-form" id="calc-form">
+        <div class="field">
+          <label for="principal">本金（元）</label>
+          <input id="principal" type="number" min="0" step="100" value="0" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="monthly">每月定投（元）</label>
+          <input id="monthly" type="number" min="0" step="100" value="1000" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="rate">年化收益率（%）</label>
+          <input id="rate" type="number" min="-100" max="100" step="0.1" value="5" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="years">年限（年）</label>
+          <input id="years" type="number" min="1" max="60" step="1" value="10" inputmode="numeric" />
+        </div>
+        <button class="calc-btn" type="submit">计算</button>
+      </form>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="result-card result-main">
+          <span>期末总额</span>
+          <strong id="out-total">—</strong>
+        </div>
+        <div class="result-card">
+          <span>本金合计</span>
+          <strong id="out-principal">—</strong>
+        </div>
+        <div class="result-card">
+          <span>收益</span>
+          <strong id="out-gain">—</strong>
+        </div>
+      </div>
+
+      <div class="year-table-wrap" id="year-table-wrap" hidden>
+        <h3>按年明细</h3>
+        <table class="key-table" id="year-table">
+          <thead>
+            <tr><th>年末</th><th>累计投入</th><th>期末总额</th></tr>
+          </thead>
+          <tbody id="year-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        测算演示，不构成投资建议。年化收益率是假设值，实际收益会波动，也可能为负；定投不保证盈利，也不保证不亏损。
+      </p>
+    </section>
+
+    <section class="home-section" id="how">
+      <h2>公式与说明 <span>How it works</span></h2>
+      <div class="prose">
+        <p>
+          月利率 = 年化收益率 ÷ 12，总月数 = 年限 × 12。期末总额 = 本金的复利终值 +
+          每月定投的年金终值（定投发生在月末）：
+        </p>
+        <p>
+          期末总额 = 本金 × (1 + 月利率)<sup>总月数</sup> + 每月定投 × [((1 + 月利率)<sup>总月数</sup> −
+          1) ÷ 月利率]
+        </p>
+        <p>
+          年化收益率为 0 时，期末总额 = 本金 + 每月定投 × 总月数。复利的关键是时间：同样的每月定投，拉长年限对期末总额的影响远大于提高收益率——但收益率越高，不确定性也越大。
+        </p>
+        <p>
+          验算示例：本金 0、每月定投 1000 元、年化 5%、10 年（120 个月）。月利率 0.4167%，(1.004167)<sup>120</sup> ≈
+          1.6470，期末总额 ≈ 1000 × 155.28 ≈ <strong>155,282 元</strong>，其中本金合计 120,000
+          元，收益约 35,282 元。
+        </p>
+      </div>
+      <p class="section-intro">
+        <a href="/zh/brief/bonds-yield-price/">相关阅读：债券入门：收益率与价格 →</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("calc-form");
+    const fmt = (n) =>
+      "¥" +
+      Math.round(n).toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+
+    function calculate() {
+      const principal = Math.max(0, Number(document.getElementById("principal").value) || 0);
+      const monthly = Math.max(0, Number(document.getElementById("monthly").value) || 0);
+      const annual = Number(document.getElementById("rate").value) || 0;
+      const years = Math.min(60, Math.max(1, Math.floor(Number(document.getElementById("years").value) || 1)));
+
+      const r = annual / 100 / 12;
+      const n = years * 12;
+      let total;
+      if (r === 0) {
+        total = principal + monthly * n;
+      } else {
+        const growth = Math.pow(1 + r, n);
+        total = principal * growth + monthly * ((growth - 1) / r);
+      }
+      const invested = principal + monthly * n;
+      const gain = total - invested;
+
+      document.getElementById("out-total").textContent = fmt(total);
+      document.getElementById("out-principal").textContent = fmt(invested);
+      document.getElementById("out-gain").textContent =
+        (gain >= 0 ? "+" : "−") + fmt(Math.abs(gain)).slice(1);
+
+      const tbody = document.getElementById("year-tbody");
+      tbody.innerHTML = "";
+      for (let y = 1; y <= years; y++) {
+        const m = y * 12;
+        let bal;
+        if (r === 0) {
+          bal = principal + monthly * m;
+        } else {
+          const g = Math.pow(1 + r, m);
+          bal = principal * g + monthly * ((g - 1) / r);
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>第 " + y + " 年</td><td>" + fmt(principal + monthly * m) + "</td><td>" + fmt(bal) + "</td>";
+        tbody.appendChild(tr);
+      }
+      document.getElementById("year-table-wrap").hidden = false;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculate();
+    });
+    form.addEventListener("input", calculate);
+    calculate();
+  </script>
+</Base>
+
+<style>
+  .tool-hero {
+    padding: 72px 0 8px;
+  }
+  .tool-hero .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+  .tool-hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .tool-hero h1 strong {
+    font-weight: 700;
+  }
+  .tool-hero .lede {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-mute);
+    max-width: 680px;
+    margin: 0;
+  }
+  .calc-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .calc-btn {
+    align-self: end;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .result-card {
+    background: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .result-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .result-card strong {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .result-main {
+    background: var(--canvas);
+    border-color: var(--primary);
+  }
+  .year-table-wrap h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .year-table-wrap {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 640px) {
+    .tool-hero h1 {
+      font-size: 38px;
+    }
+  }
+</style>
