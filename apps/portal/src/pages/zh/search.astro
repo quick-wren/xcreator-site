@@ -1,11 +1,11 @@
 ---
-import Base from "../layouts/Base.astro";
+import Base from "../../layouts/Base.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "搜索 — XCreator",
-  url: "https://www.xcreator.org/search/",
+  url: "https://www.xcreator.org/zh/search/",
   inLanguage: "zh-CN",
   description:
     "搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。",
@@ -17,28 +17,28 @@ const index = [
   {
     title: "XCreator — 知之深，行之远",
     desc: "XCreator 门户首页：法律、金融、科技与商业四个领域入口与最近发布。",
-    href: "/",
+    href: "/zh/",
     tag: "门户",
     keywords: "首页 门户 home",
   },
   {
     title: "关于我们",
     desc: "XCreator 是什么、怎么做内容，以及如何联系我们。",
-    href: "/about/",
+    href: "/zh/about/",
     tag: "门户",
     keywords: "关于 about 联系 我们",
   },
   {
     title: "编辑标准",
     desc: "XCreator 的内容标准：来源、摘要、边界与更正。",
-    href: "/editorial-standards/",
+    href: "/zh/editorial-standards/",
     tag: "门户",
     keywords: "编辑标准 standards 来源 更正 摘要",
   },
   {
     title: "隐私政策",
     desc: "本站不收集个人信息；通过邮件联系时只用邮箱回复您的问题。",
-    href: "/privacy/",
+    href: "/zh/privacy/",
     tag: "门户",
     keywords: "隐私 privacy 个人信息",
   },
@@ -85,7 +85,7 @@ const index = [
   title="搜索 — XCreator"
   description="搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。"
   lang="zh"
-  canonical="https://www.xcreator.org/search/"
+  canonical="https://www.xcreator.org/zh/search/"
   alternateHref="https://www.xcreator.org/en/search/"
   alternateLang="en"
   jsonLd={jsonLd}
@@ -98,7 +98,7 @@ const index = [
         <p>搜索门户页面与四个领域站入口。各领域站的文章不在本站索引中，请在对应领域站内搜索。</p>
       </div>
 
-      <form class="search search-page" action="/search/" method="get" role="search">
+      <form class="search search-page" action="/zh/search/" method="get" role="search">
         <input
           id="search-input"
           type="search"

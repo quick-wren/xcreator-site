@@ -33,7 +33,7 @@ const t = {
     navUpdates: "Latest",
     navAbout: "About",
     switchLabel: "中文",
-    switchHref: "/",
+    switchHref: "/zh/",
     footerNote:
       "Content on this site is general information only and does not constitute legal, investment or other professional advice. Consult a licensed professional for specific matters.",
     footerAbout: "About",
@@ -45,10 +45,10 @@ const t = {
   },
 }[lang];
 
-const aboutHref = lang === "zh" ? "/about/" : "/en/about/";
+const aboutHref = lang === "zh" ? "/zh/about/" : "/en/about/";
 const standardsHref =
-  lang === "zh" ? "/editorial-standards/" : "/en/editorial-standards/";
-const privacyHref = lang === "zh" ? "/privacy/" : "/en/privacy/";
+  lang === "zh" ? "/zh/editorial-standards/" : "/en/editorial-standards/";
+const privacyHref = lang === "zh" ? "/zh/privacy/" : "/en/privacy/";
 
 import "../styles/global.css";
 ---
@@ -69,7 +69,7 @@ import "../styles/global.css";
     <link
       rel="alternate"
       hreflang="x-default"
-      href="https://www.xcreator.org/"
+      href="https://www.xcreator.org/en/"
     />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -104,14 +104,14 @@ import "../styles/global.css";
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={lang === "zh" ? "/" : "/en/"}>
+        <a class="brand" href={lang === "zh" ? "/zh/" : "/en/"}>
           <span class="brand-mark" aria-hidden="true">X</span>
           <span class="brand-name">XCREATOR</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href={lang === "zh" ? "/#domains" : "/en/#domains"}>{t.navDomains}</a>
-          <a href={lang === "zh" ? "/#updates" : "/en/#updates"}>{t.navUpdates}</a>
-          <a href={lang === "zh" ? "/#about" : "/en/#about"}>{t.navAbout}</a>
+          <a href={lang === "zh" ? "/zh/#domains" : "/en/#domains"}>{t.navDomains}</a>
+          <a href={lang === "zh" ? "/zh/#updates" : "/en/#updates"}>{t.navUpdates}</a>
+          <a href={lang === "zh" ? "/zh/#about" : "/en/#about"}>{t.navAbout}</a>
         </nav>
         <a class="lang-switch" href={t.switchHref} lang={alternateLang === "zh" ? "zh-CN" : "en"}>
           {t.switchLabel}
