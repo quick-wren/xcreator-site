@@ -157,6 +157,13 @@ export const taxonomy: TaxonomySection[] = [
             slug: null,
             title: { zh: "行政处罚法概述", en: "Administrative Penalty Law — Overview" },
           },
+          {
+            slug: "anti-doping-interpretation-2026",
+            title: {
+              zh: "妨害兴奋剂管理司法解释（2026 年）概述",
+              en: "Anti-Doping Criminal Interpretation (2026) — Overview",
+            },
+          },
         ],
       },
       {
