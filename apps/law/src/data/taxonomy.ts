@@ -98,8 +98,11 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "证券法概述", en: "Securities Law — Overview" },
           },
           {
-            slug: null,
-            title: { zh: "反不正当竞争法概述", en: "Anti-Unfair Competition Law — Overview" },
+            slug: "anti-unfair-competition-law-2025",
+            title: {
+              zh: "反不正当竞争法概述（2025 年修订）",
+              en: "Anti-Unfair Competition Law — Overview (2025 Revision)",
+            },
           },
           {
             slug: null,
