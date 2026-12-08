@@ -48,7 +48,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "民法典合同编概述", en: "Contract Book — Overview" },
           },
           {
-            slug: null,
+            slug: "civil-code-property-rights",
             title: { zh: "民法典物权编概述", en: "Property Rights Book — Overview" },
           },
           {
