@@ -52,6 +52,10 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "民法典物权编概述", en: "Property Rights Book — Overview" },
           },
           {
+            slug: "civil-code-tort-liability",
+            title: { zh: "民法典侵权责任编概述", en: "Tort Liability Book — Overview" },
+          },
+          {
             slug: null,
             title: { zh: "民法典侵权责任编概述", en: "Tort Liability Book — Overview" },
           },
