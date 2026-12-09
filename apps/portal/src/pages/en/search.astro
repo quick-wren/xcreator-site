@@ -8,16 +8,16 @@ const jsonLd = {
   url: "https://www.xcreator.org/en/search/",
   inLanguage: "en",
   description:
-    "Search XCreator portal pages and the four domain entry points. Articles live on each domain — search them there.",
+    "Search XCreator portal pages and the five domain entry points. Articles live on each domain — search them there.",
 };
 
 // Hand-maintained portal search index: every valuable portal page plus the
-// four domain homepages. Articles are not in this index; each domain entry
+// five domain homepages. Articles are not in this index; each domain entry
 // carries a link to that domain's own site search.
 const index = [
   {
     title: "XCreator — Know Deeply, Go Further",
-    desc: "XCreator portal home: entry points to the law, finance, technology and business domains, plus the latest pieces.",
+    desc: "XCreator portal home: entry points to the law, finance, technology, business and research domains, plus the latest pieces.",
     href: "/en/",
     tag: "Portal",
     keywords: "home portal",
@@ -79,12 +79,19 @@ const index = [
     searchHref: "https://business.xcreator.org/en/search/",
     searchLabel: "Search within the Business domain",
   },
+  {
+    title: "Research",
+    desc: "One niche problem at a time, followed to the end: a continuous record of what was observed, tried and iterated — evidence kept apart from verdicts, every step labelled. First studies in preparation.",
+    href: "https://research.xcreator.org/en/",
+    tag: "Domain",
+    keywords: "research studies experiments notes method",
+  },
 ];
 ---
 
 <Base
   title="Search — XCreator"
-  description="Search XCreator portal pages and the four domain entry points. Articles live on each domain — search them there."
+  description="Search XCreator portal pages and the five domain entry points. Articles live on each domain — search them there."
   lang="en"
   canonical="https://www.xcreator.org/en/search/"
   alternateHref="https://www.xcreator.org/zh/search/"
@@ -96,7 +103,7 @@ const index = [
       <div class="section-head">
         <p class="section-kicker">Search</p>
         <h2>Search</h2>
-        <p>Search portal pages and the four domain entry points. Articles are not indexed here — search them on the relevant domain.</p>
+        <p>Search portal pages and the five domain entry points. Articles are not indexed here — search them on the relevant domain.</p>
       </div>
 
       <form class="search search-page" action="/en/search/" method="get" role="search">
@@ -104,7 +111,7 @@ const index = [
           id="search-input"
           type="search"
           name="q"
-          placeholder="Search law, finance, technology, business and portal pages…"
+          placeholder="Search law, finance, technology, business, research and portal pages…"
           aria-label="Site search"
           autocomplete="off"
         />

@@ -317,6 +317,13 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* Three-item variant (Standards): the five-column grid leaves two empty
+ * columns with only three items, so the third box ends mid-container
+ * with a large empty area to its right. */
+.method-steps-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 /* ---------- study list: changelog rows ---------- */
 
 .study-list {
@@ -990,6 +997,14 @@ button:focus-visible {
   }
 }
 
+@media (max-width: 480px) {
+  /* The full "RESEARCH · 研究手记" brand tag overflows 320px screens;
+   * the hero kicker already carries the label. */
+  .brand-tech {
+    display: none;
+  }
+}
+
 /* ---------- prose ---------- */
 
 .prose h2 {
@@ -1095,6 +1110,15 @@ button:focus-visible {
   border-radius: 8px;
   overflow: hidden;
   font-feature-settings: "tnum";
+}
+
+/* Wide tables (e.g. the weight tables in study logs) scroll horizontally
+ * on narrow screens instead of overflowing the viewport. */
+.prose table,
+.update-log table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .prose th,

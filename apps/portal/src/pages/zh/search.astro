@@ -8,15 +8,15 @@ const jsonLd = {
   url: "https://www.xcreator.org/zh/search/",
   inLanguage: "zh-CN",
   description:
-    "搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。",
+    "搜索 XCreator 门户页面与五个领域站入口。各领域站的文章请在对应领域站内搜索。",
 };
 
-// 手工维护的门户搜索索引：门户全部有价值页面 + 四个领域站首页入口。
+// 手工维护的门户搜索索引：门户全部有价值页面 + 五个领域站首页入口。
 // 各领域站的文章不在此索引中，入口条目附对应领域站的站内搜索链接。
 const index = [
   {
     title: "XCreator — 知之深，行之远",
-    desc: "XCreator 门户首页：法律、金融、科技与商业四个领域入口与最近发布。",
+    desc: "XCreator 门户首页：法律、金融、科技、商业与研究五个领域入口与最近发布。",
     href: "/zh/",
     tag: "门户",
     keywords: "首页 门户 home",
@@ -78,12 +78,19 @@ const index = [
     searchHref: "https://business.xcreator.org/zh/search/",
     searchLabel: "在商业站内搜索",
   },
+  {
+    title: "研究",
+    desc: "一个细分问题，跟到底：连续记录最初发现了什么、实践过什么、迭代了些什么，证据与结论分开呈现，每步都有验证状态。首批研究整理中。",
+    href: "https://research.xcreator.org/zh/",
+    tag: "领域",
+    keywords: "研究 research 课题 实验 记录 方法",
+  },
 ];
 ---
 
 <Base
   title="搜索 — XCreator"
-  description="搜索 XCreator 门户页面与四个领域站入口。各领域站的文章请在对应领域站内搜索。"
+  description="搜索 XCreator 门户页面与五个领域站入口。各领域站的文章请在对应领域站内搜索。"
   lang="zh"
   canonical="https://www.xcreator.org/zh/search/"
   alternateHref="https://www.xcreator.org/en/search/"
@@ -95,7 +102,7 @@ const index = [
       <div class="section-head">
         <p class="section-kicker">Search · 搜索</p>
         <h2>搜索</h2>
-        <p>搜索门户页面与四个领域站入口。各领域站的文章不在本站索引中，请在对应领域站内搜索。</p>
+        <p>搜索门户页面与五个领域站入口。各领域站的文章不在本站索引中，请在对应领域站内搜索。</p>
       </div>
 
       <form class="search search-page" action="/zh/search/" method="get" role="search">
@@ -103,7 +110,7 @@ const index = [
           id="search-input"
           type="search"
           name="q"
-          placeholder="搜索法律、金融、科技、商业与门户页面…"
+          placeholder="搜索法律、金融、科技、商业、研究与门户页面…"
           aria-label="站内搜索"
           autocomplete="off"
         />
