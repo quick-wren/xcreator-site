@@ -1,0 +1,23 @@
+# XCreator Research — 研究手记
+
+> One niche problem at a time, followed to the end. Each study is a continuous
+> record: what phenomenon was observed, what was tried, what was iterated, and
+> how it was resolved or validated. The process is the introduction.
+
+> 一个细分问题持续研究，留下连续记录：最初怎么发现的，实践过什么，迭代了
+> 些什么，最终如何解决或验证完成。一路走来的过程就是最好的介绍。
+
+## Studies — 研究课题
+
+- First studies are in preparation. / 首批研究整理中。
+
+## About
+
+- [Research home （研究首页）](https://research.xcreator.org/zh/)
+- [Research home (English)](https://research.xcreator.org/en/)
+- [XCreator portal](https://www.xcreator.org/)
+
+## Note on records
+
+- Records are sanitised before publication: no real IP addresses, email
+  addresses, keys, tokens or account identifiers appear on this site.

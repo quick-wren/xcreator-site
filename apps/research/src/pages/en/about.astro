@@ -1,0 +1,99 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About XCreator Research",
+  url: "https://research.xcreator.org/en/about/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "What this site is, how a study is documented, and the standards every record follows.",
+};
+---
+
+<Base
+  title="About — XCreator Research"
+  description="What this site is, how a study is documented, and the standards every record follows: evidence kept apart from verdicts, a status on every step, and sanitised records."
+  lang="en"
+  canonical="https://research.xcreator.org/en/about/"
+  alternateHref="https://research.xcreator.org/zh/about/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/en/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">About · 关于</p>
+        <h1>Research, written down as it happens.</h1>
+        <p class="article-dek">
+          One niche problem at a time, followed to the end — in the open, step
+          by step.
+        </p>
+      </header>
+
+      <div class="prose">
+        <p>
+          This site records real research as it happens. Each study follows
+          one narrow problem: what phenomenon was observed, what was tried,
+          what was iterated, and how it was resolved or validated. The record
+          is the work — read in order, it shows how the thinking advanced.
+          That is the point: the process is the introduction, so the work does
+          not need to be re-introduced each time.
+        </p>
+
+        <h2>How a study is documented</h2>
+        <p>
+          Every step follows the same five moves, in order: observe,
+          hypothesise, attempt, measure, conclude. The attempt is written so
+          someone else can reproduce it; the result is given as data, in
+          tables where that fits, with sources behind the numbers. A study is
+          published step by step — a new record appears when the study moves,
+          not on a schedule.
+        </p>
+
+        <h2>Evidence and verdict, kept apart</h2>
+        <p>
+          Evidence and judgement are never mixed. The body of a record holds
+          the phenomenon, the hypothesis, the attempt and the measured result.
+          The conclusion sits in its own box, labelled with the step's status:
+          verified, pending, or falsified. A falsified hypothesis is still a
+          result — it is recorded, not hidden. Nothing is overstated, and
+          nothing unverified is written as fact.
+        </p>
+
+        <h2>Status, on every step and every study</h2>
+        <p>
+          Each step carries one of three marks: verified, pending, or
+          falsified. Each study carries one of six: in progress, verified,
+          falsified, completed, paused, or abandoned. The timeline is dated
+          throughout, so the record has a version feel: what was known, and
+          when.
+        </p>
+
+        <h2>Sanitised records</h2>
+        <p>
+          Records are sanitised before publication. No real IP addresses,
+          email addresses, keys, tokens or account identifiers appear anywhere
+          on this site; figures are given at a level that can be checked
+          without exposing the underlying systems.
+        </p>
+
+        <h2>What this site is not</h2>
+        <p>
+          It is not a news feed and not a tutorial collection. It does not
+          chase topics of the day, and it does not publish filler to keep a
+          cadence. If a study has not moved, nothing is posted.
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>

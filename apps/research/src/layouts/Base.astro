@@ -1,0 +1,163 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  lang: "zh" | "en";
+  canonical: string;
+  alternateHref: string;
+  alternateLang: "zh" | "en";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, lang, canonical, alternateHref, alternateLang, jsonLd } =
+  Astro.props;
+
+const t = {
+  zh: {
+    navStudies: "研究课题",
+    navAbout: "关于",
+    switchLabel: "EN",
+    switchHref: "/en/",
+    portalLink: "XCreator 门户",
+    footerNote:
+      "本站记录的是一项项研究的真实过程：发现了什么现象、做了哪些尝试、迭代了些什么，最终如何解决或验证完成。记录发表前做过脱敏处理，不含真实 IP 地址、邮箱、密钥或账号信息。",
+    footerAbout: "关于我们",
+    footerStandards: "编辑标准",
+    footerPrivacy: "隐私政策",
+    footerTrust:
+      "每条记录只写核实过的内容，不编数据；事实与数字以记录中引用的来源为准。",
+    footerRights: "© 2026 XCreator Research · 保留所有权利",
+  },
+  en: {
+    navStudies: "Studies",
+    navAbout: "About",
+    switchLabel: "中文",
+    switchHref: "/zh/",
+    portalLink: "XCreator Portal",
+    footerNote:
+      "This site records real research as it happens: what phenomenon was observed, what was tried, what was iterated, and how it was resolved or validated. Records are sanitised before publication — no real IP addresses, email addresses, keys or account identifiers appear here.",
+    footerAbout: "About",
+    footerStandards: "Editorial Standards",
+    footerPrivacy: "Privacy",
+    footerTrust:
+      "Every record states only what was verified; no figures are invented. Facts and numbers follow the sources cited in the record.",
+    footerRights: "© 2026 XCreator Research · All rights reserved",
+  },
+}[lang];
+
+const homeHref = lang === "zh" ? "/zh/" : "/en/";
+const aboutHref =
+  lang === "zh" ? "https://xcreator.org/zh/about/" : "https://xcreator.org/en/about/";
+const standardsHref =
+  lang === "zh"
+    ? "https://xcreator.org/zh/editorial-standards/"
+    : "https://xcreator.org/en/editorial-standards/";
+const privacyHref =
+  lang === "zh" ? "https://xcreator.org/zh/privacy/" : "https://xcreator.org/en/privacy/";
+const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={alternateLang === "zh" ? "zh-CN" : "en"}
+      href={alternateHref}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://research.xcreator.org/en/"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="XCreator Research" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:locale"
+      content={lang === "zh" ? "zh_CN" : "en_US"}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    {
+      jsonLdArray.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={homeHref}>
+          <span class="brand-mark" aria-hidden="true">X</span>
+          <span class="brand-name">XCREATOR</span>
+          <span class="brand-tech">RESEARCH · {lang === "zh" ? "研究手记" : "Research"}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href={`/${lang}/#studies`}>{t.navStudies}</a>
+          <a href={`/${lang}/about/`}>{t.navAbout}</a>
+        </nav>
+        <a
+          class="lang-switch"
+          href={t.switchHref}
+          lang={alternateLang === "zh" ? "zh-CN" : "en"}
+        >
+          {t.switchLabel}
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-note">{t.footerNote}</p>
+        <p class="footer-note">{t.footerTrust}</p>
+        <p class="footer-links">
+          <a href={lang === "zh" ? "https://www.xcreator.org/zh/" : "https://www.xcreator.org/en/"}>{t.portalLink}</a>
+          <span aria-hidden="true">·</span>
+          <a href={homeHref}>
+            {lang === "zh" ? "研究首页" : "Research home"}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href={aboutHref}>{t.footerAbout}</a>
+          <span aria-hidden="true">·</span>
+          <a href={standardsHref}>{t.footerStandards}</a>
+          <span aria-hidden="true">·</span>
+          <a href={privacyHref}>{t.footerPrivacy}</a>
+          <span aria-hidden="true">·</span>
+          <a
+            class="footer-x"
+            href="https://x.com/leo_theoness"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter) — @leo_theoness"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            @leo_theoness
+          </a>
+        </p>
+        <p class="footer-rights">{t.footerRights}</p>
+      </div>
+    </footer>
+  </body>
+</html>

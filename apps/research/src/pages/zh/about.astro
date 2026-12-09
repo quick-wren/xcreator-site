@@ -1,0 +1,87 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "关于 XCreator Research",
+  url: "https://research.xcreator.org/zh/about/",
+  inLanguage: ["zh-CN", "en"],
+  description: "本站是什么、课题是怎么记录的、每条记录遵守的标准。",
+};
+---
+
+<Base
+  title="关于 — XCreator Research"
+  description="本站是什么、课题是怎么记录的、每条记录遵守的标准：证据与结论分开呈现，每步都有验证状态，记录做过脱敏。"
+  lang="zh"
+  canonical="https://research.xcreator.org/zh/about/"
+  alternateHref="https://research.xcreator.org/en/about/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">关于</span>
+      </nav>
+
+      <header class="article-head">
+        <p class="article-kicker">About · 关于</p>
+        <h1>研究，一边做，一边记下来。</h1>
+        <p class="article-dek">
+          一个细分问题，跟到底——公开地、一步一步地记。
+        </p>
+      </header>
+
+      <div class="prose">
+        <p>
+          本站记录真实的研究过程。每个课题跟一个细分问题：最初发现了什么
+          现象、实践过什么、迭代了些什么，最终如何解决或验证完成。记录本
+          身就是工作——按顺序读下来，能看到思路是怎么一步步变对的。这正是
+          本站的意义：一路走来的过程就是最好的介绍，工作不需要每次都重新
+          介绍自己。
+        </p>
+
+        <h2>课题是怎么记录的</h2>
+        <p>
+          每一步都按同样的五个动作写，顺序固定：发现、假设、尝试、结果、
+          结论。尝试写到别人能照着复现；结果以数据呈现，适合的用表格，数
+          字背后有来源。课题按步骤发表——研究有进展才写新记录，不按日程
+          凑数。
+        </p>
+
+        <h2>证据与结论，分开呈现</h2>
+        <p>
+          证据与判断从不混在一起。记录的正文写现象、假设、尝试和测到的结
+          果；结论单独成框，带上这一步的状态：已验证、待验证或已证伪。被证
+          伪的假设同样是结果，会记下来，不会藏起来。不夸大，不把没核实的
+          东西写成事实。
+        </p>
+
+        <h2>状态：每步、每个课题都有</h2>
+        <p>
+          每一步带三种状态之一：已验证、待验证、已证伪。每个课题带六种状
+          态之一：进行中、已验证、已证伪、已完成、已搁置、已放弃。时间线全
+          程带日期，记录有版本感：什么时候、知道了什么。
+        </p>
+
+        <h2>记录做过脱敏</h2>
+        <p>
+          记录发表前做过脱敏处理：真实 IP 地址、邮箱、密钥、账号信息不会
+          出现在本站任何地方；数字给到可核查的程度，但不暴露底层系统。
+        </p>
+
+        <h2>本站不是什么</h2>
+        <p>
+          它不是资讯站，也不是教程合集。不追当天热点，不为凑更新频率发东
+          西。课题没有进展，就什么都不发。
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>

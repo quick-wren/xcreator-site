@@ -1,0 +1,168 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "zh";
+
+const studies = (await getCollection("study"))
+  .filter((e) => e.data.lang === lang);
+
+const logs = await getCollection("log");
+const logCount = (slug: string) =>
+  logs.filter((e) => e.data.lang === lang && e.data.study === slug).length;
+
+// 进行中的课题在前，其余按最近更新排序。
+const order = { "in-progress": 0, verified: 1, falsified: 1, completed: 1, paused: 2, abandoned: 3 } as Record<string, number>;
+const sorted = [...studies].sort(
+  (a, b) =>
+    (order[a.data.status] ?? 2) - (order[b.data.status] ?? 2) ||
+    (a.data.updated < b.data.updated ? 1 : -1)
+);
+
+const statusLabel = {
+  "in-progress": "进行中",
+  verified: "已验证",
+  falsified: "已证伪",
+  completed: "已完成",
+  paused: "已搁置",
+  abandoned: "已放弃",
+} as Record<string, string>;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Research — 研究手记",
+  url: "https://research.xcreator.org/zh/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "一个细分问题持续研究，留下连续记录：最初怎么发现的，实践过什么，迭代了些什么，最终如何解决或验证完成。一路走来的过程就是最好的介绍。",
+};
+---
+
+<Base
+  title="XCreator Research — 研究手记 | 一个问题，跟到底"
+  description="一个细分问题持续研究，留下连续记录：最初怎么发现的，实践过什么，迭代了些什么，最终如何解决或验证完成。一路走来的过程就是最好的介绍。中英双语。"
+  lang="zh"
+  canonical="https://research.xcreator.org/zh/"
+  alternateHref="https://research.xcreator.org/en/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="research-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Research · 研究手记</p>
+      <h1>一个问题，<span>跟到底。</span></h1>
+      <p class="lede">
+        每个课题跟一个细分问题：最初发现了什么现象、实践过什么、迭代了些
+        什么，最终如何解决或验证完成。一路走来的过程就是最好的介绍。
+      </p>
+      <ul class="hero-meta">
+        <li><b>事件驱动</b> 的记录</li>
+        <li><b>证据</b> 与结论分开呈现</li>
+        <li><b>中英</b> 双语</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="method">
+      <h2>记录方法 <span>How a study is documented</span></h2>
+      <p class="section-intro">
+        每个课题的每一步都按同样的五个动作写，顺序固定。记录写到别人能
+        复现的程度，读者一眼能分清什么是证据、什么是判断。
+      </p>
+      <ol class="method-steps">
+        <li>
+          <h3>发现</h3>
+          <p>出现了什么现象，附上能说明它的数据。</p>
+        </li>
+        <li>
+          <h3>假设</h3>
+          <p>可能是什么原因，写成可以被证伪的样子。</p>
+        </li>
+        <li>
+          <h3>尝试</h3>
+          <p>做了什么，写到别人能照着复现。</p>
+        </li>
+        <li>
+          <h3>结果</h3>
+          <p>尝试返回了什么，用表格呈现，数字有来源。</p>
+        </li>
+        <li>
+          <h3>结论</h3>
+          <p>这一步的判断，标注已验证、待验证或已证伪。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="home-section" id="studies">
+      <h2>研究课题 <span>Studies</span></h2>
+      <p class="section-intro">
+        进行中的课题在前，已完结的沉在下面，各带结论。一个课题以结论收
+        尾——已验证、已证伪或已完成，而不只是以最后一条记录收尾。
+      </p>
+      {
+        sorted.length === 0 ? (
+          <div class="empty-state">
+            <p>首批研究整理中。</p>
+            <p>
+              前三篇研究正在撰写与审核。记录按事件更新——一次新尝试、一个结
+              果、一个结论——不按日程凑数。
+            </p>
+          </div>
+        ) : (
+          <ul class="study-list">
+            {sorted.map((s) => {
+              const slug = s.id.split("/")[1];
+              const n = logCount(slug);
+              return (
+                <li>
+                  <a href={`/${lang}/studies/${slug}/`}>
+                    <time datetime={s.data.updated}>{s.data.updated}</time>
+                    <span>
+                      <span class="study-card-top">
+                        <span class={`status-badge status-${s.data.status}`}>
+                          {statusLabel[s.data.status] ?? s.data.status}
+                        </span>
+                        <span class="domain-tag">{s.data.domain}</span>
+                      </span>
+                      <h3>
+                        {s.data.title}
+                        <small>{s.data.description}</small>
+                      </h3>
+                    </span>
+                    <span class="count">{n} 条记录</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </section>
+
+    <section class="home-section" id="standards">
+      <h2>记录标准 <span>Standards</span></h2>
+      <p class="section-intro">
+        本站每条记录都遵守的三条规则。
+      </p>
+      <ol class="method-steps">
+        <li>
+          <h3>先证据，后结论</h3>
+          <p>数据与方法写在正文，判断单独成框、带上状态标注。</p>
+        </li>
+        <li>
+          <h3>每步都有状态</h3>
+          <p>每一步标注已验证、待验证或已证伪，不夸大、不写没核实的东西。</p>
+        </li>
+        <li>
+          <h3>记录做过脱敏</h3>
+          <p>真实 IP、邮箱、密钥、账号信息不会出现在本站任何地方。</p>
+        </li>
+      </ol>
+      <p class="section-intro" style="margin-top: 20px;">
+        <a href={`/${lang}/about/`}>关于本站 →</a>
+      </p>
+    </section>
+  </div>
+</Base>

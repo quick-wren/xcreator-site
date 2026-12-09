@@ -1,0 +1,175 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const lang = "en";
+
+const studies = (await getCollection("study"))
+  .filter((e) => e.data.lang === lang);
+
+const logs = await getCollection("log");
+const logCount = (slug: string) =>
+  logs.filter((e) => e.data.lang === lang && e.data.study === slug).length;
+
+// In-progress studies first; the rest by most recently updated.
+const order = { "in-progress": 0, verified: 1, falsified: 1, completed: 1, paused: 2, abandoned: 3 } as Record<string, number>;
+const sorted = [...studies].sort(
+  (a, b) =>
+    (order[a.data.status] ?? 2) - (order[b.data.status] ?? 2) ||
+    (a.data.updated < b.data.updated ? 1 : -1)
+);
+
+const statusLabel = {
+  "in-progress": "In progress",
+  verified: "Verified",
+  falsified: "Falsified",
+  completed: "Completed",
+  paused: "Paused",
+  abandoned: "Abandoned",
+} as Record<string, string>;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "XCreator Research — Research Notes",
+  url: "https://research.xcreator.org/en/",
+  inLanguage: ["zh-CN", "en"],
+  description:
+    "One niche problem at a time, followed to the end. Each study is a continuous record: what was observed, what was tried, what was iterated, and how it was resolved or validated.",
+};
+---
+
+<Base
+  title="XCreator Research — Research Notes | One Problem, Followed to the End"
+  description="One niche problem at a time, followed to the end. Each study is a continuous record: what was observed, what was tried, what was iterated, and how it was resolved or validated. Bilingual (Chinese / English)."
+  lang="en"
+  canonical="https://research.xcreator.org/en/"
+  alternateHref="https://research.xcreator.org/zh/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="research-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Research · 研究手记</p>
+      <h1>One problem, <span>followed to the end.</span></h1>
+      <p class="lede">
+        Each study follows one niche problem over time: what phenomenon was
+        observed, what was tried, what was iterated — and how it was resolved
+        or validated. The process is the introduction.
+      </p>
+      <ul class="hero-meta">
+        <li><b>Event-driven</b> records</li>
+        <li><b>Evidence</b> kept apart from verdicts</li>
+        <li><b>Bilingual</b> en / zh</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="method">
+      <h2>How a study is documented <span>记录方法</span></h2>
+      <p class="section-intro">
+        Every step of a study follows the same five moves, in order. The
+        record is written so someone else can reproduce the attempt — and so
+        the reader can tell, at a glance, what is evidence and what is
+        judgement.
+      </p>
+      <ol class="method-steps">
+        <li>
+          <h3>Observe</h3>
+          <p>What phenomenon showed up, with the data that shows it.</p>
+        </li>
+        <li>
+          <h3>Hypothesise</h3>
+          <p>What might explain it, stated so it can be wrong.</p>
+        </li>
+        <li>
+          <h3>Attempt</h3>
+          <p>What was tried, written to be reproducible.</p>
+        </li>
+        <li>
+          <h3>Measure</h3>
+          <p>What the attempt returned, in tables, with sources.</p>
+        </li>
+        <li>
+          <h3>Conclude</h3>
+          <p>The verdict, labelled verified, pending or falsified.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="home-section" id="studies">
+      <h2>Studies <span>研究课题</span></h2>
+      <p class="section-intro">
+        In-progress studies first; finished ones settle below, each with its
+        verdict. A study ends in a conclusion — verified, falsified, or
+        completed — not just in a last entry.
+      </p>
+      {
+        sorted.length === 0 ? (
+          <div class="empty-state">
+            <p>First studies in preparation.</p>
+            <p>
+              The first three studies are being written and reviewed. New
+              records appear when a study moves — a new attempt, a result, a
+              verdict — not on a schedule.
+            </p>
+          </div>
+        ) : (
+          <ul class="study-list">
+            {sorted.map((s) => {
+              const slug = s.id.split("/")[1];
+              const n = logCount(slug);
+              return (
+                <li>
+                  <a href={`/${lang}/studies/${slug}/`}>
+                    <time datetime={s.data.updated}>{s.data.updated}</time>
+                    <span>
+                      <span class="study-card-top">
+                        <span class={`status-badge status-${s.data.status}`}>
+                          {statusLabel[s.data.status] ?? s.data.status}
+                        </span>
+                        <span class="domain-tag">{s.data.domain}</span>
+                      </span>
+                      <h3>
+                        {s.data.title}
+                        <small>{s.data.description}</small>
+                      </h3>
+                    </span>
+                    <span class="count">
+                      {n} {n === 1 ? "step" : "steps"}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </section>
+
+    <section class="home-section" id="standards">
+      <h2>Standards <span>记录标准</span></h2>
+      <p class="section-intro">
+        Three rules every record on this site follows.
+      </p>
+      <ol class="method-steps">
+        <li>
+          <h3>Evidence, then verdict</h3>
+          <p>Data and method in the body; the judgement in its own box, labelled.</p>
+        </li>
+        <li>
+          <h3>Status on every step</h3>
+          <p>Each step is marked verified, pending or falsified. Nothing is overstated.</p>
+        </li>
+        <li>
+          <h3>Sanitised records</h3>
+          <p>No real IPs, emails, keys or account identifiers appear anywhere.</p>
+        </li>
+      </ol>
+      <p class="section-intro" style="margin-top: 20px;">
+        <a href={`/${lang}/about/`}>About this site →</a>
+      </p>
+    </section>
+  </div>
+</Base>

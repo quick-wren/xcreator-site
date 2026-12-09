@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import Study from "../../../layouts/Study.astro";
+
+export async function getStaticPaths() {
+  const studies = await getCollection("study");
+  return studies.map((entry) => {
+    const [lang, slug] = entry.id.split("/");
+    return { params: { lang, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+---
+
+<Study entry={entry} />
