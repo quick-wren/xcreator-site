@@ -98,7 +98,7 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
-            slug: null,
+            slug: "securities-law",
             title: { zh: "证券法概述", en: "Securities Law — Overview" },
           },
           {
