@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "隐私政策 — XCreator Tech",
+  url: "https://tech.xcreator.org/zh/privacy/",
+  inLanguage: "zh-CN",
+  description: "XCreator 科技的隐私政策：本站不收集个人信息。",
+};
+---
+
+<Base
+  title="隐私政策 — XCreator Tech"
+  description="XCreator 科技的隐私政策：本站没有账号、没有注册，不收集个人信息，不使用第三方统计工具；通过邮件联系时只用邮箱回复您的问题。"
+  lang="zh"
+  canonical="https://tech.xcreator.org/zh/privacy/"
+  alternateHref="https://tech.xcreator.org/en/privacy/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">Privacy · 隐私政策</p>
+        <h1>隐私政策</h1>
+        <p class="article-dek">
+          本站不收集个人信息。以下说明我们实际的做法。
+        </p>
+      </header>
+      <div class="prose">
+        <h2>我们不收集什么</h2>
+        <ul>
+          <li>本站没有账号，没有注册，不要求提供任何个人信息。</li>
+          <li>本站不使用任何第三方统计或分析工具，不记录访客行为。</li>
+        </ul>
+        <h2>邮件联系</h2>
+        <p>
+          通过 <a href="mailto:support@xcreator.org">support@xcreator.org</a>
+          联系我们时，我们只会用您的邮箱地址回复您的问题，不会用于其他用途，也不会分享给第三方。
+        </p>
+        <h2>广告与 Cookie</h2>
+        <p>
+          本站目前没有投放广告。如未来展示 Google AdSense 等第三方广告，Google 可能会使用 Cookie，根据您此前对本站或其他网站的访问记录展示广告。您可以通过
+          <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google 广告设置</a>
+          选择停用个性化广告，详情见
+          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 的广告技术政策</a>。
+        </p>
+        <h2>第三方服务</h2>
+        <ul>
+          <li>页面字体通过 Google Fonts 加载，浏览器加载字体时会向 Google 发出请求；除此之外，本站不加载任何第三方脚本。</li>
+          <li>站内链接可能指向外部网站，其隐私做法以对方为准。</li>
+        </ul>
+        <h2>本政策的变更</h2>
+        <p>
+          本政策如有变更，将在本页更新并标注最后更新日期。
+        </p>
+        <p>
+          最后更新：<time datetime="2026-12-11">2026-12-11</time>
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>
