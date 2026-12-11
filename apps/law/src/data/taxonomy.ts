@@ -129,7 +129,7 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
-            slug: null,
+            slug: "data-security-law",
             title: { zh: "数据安全法概述", en: "Data Security Law — Overview" },
           },
           {
