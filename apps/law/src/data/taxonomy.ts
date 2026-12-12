@@ -57,10 +57,6 @@ export const taxonomy: TaxonomySection[] = [
           },
           {
             slug: null,
-            title: { zh: "民法典侵权责任编概述", en: "Tort Liability Book — Overview" },
-          },
-          {
-            slug: null,
             title: { zh: "民法典人格权编概述", en: "Personality Rights Book — Overview" },
           },
           {
@@ -133,8 +129,8 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "数据安全法概述", en: "Data Security Law — Overview" },
           },
           {
-            slug: null,
-            title: { zh: "网络安全法概述", en: "Cybersecurity Law — Overview" },
+            slug: "cybersecurity-law",
+            title: { zh: "网络安全法概述（2025 年修正）", en: "Cybersecurity Law — Overview (2025 Amendment)" },
           },
         ],
       },
