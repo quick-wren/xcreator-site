@@ -62,11 +62,21 @@ const catLabel = (id: string) => channels.find((c) => c.id === id)![zh ? "zh" : 
 
   <div class="wrap">
     {lead && (
-      <a class={`lead-card cover-${lead.cat}`} href={`/${lang}/digest/${latest.data.date}/#item-1`}>
-        <div class="lead-cover"><span class="cover-cat">{catLabel(lead.cat)}</span><span class="cover-mark">XCreator</span></div>
+      <a class="lead-card" href={`/${lang}/digest/${latest.data.date}/#item-1`}>
+        <div class={`lead-cover cover-${lead.cat}`}>
+          <div class="cover-top"><span class="cover-cat">{catLabel(lead.cat)}</span><span class="cover-date">{latest.data.date}</span></div>
+          <h2 class="cover-title">{lead.item.title}</h2>
+          <div class="cover-foot">
+            <div class="cover-stats">
+              <span><strong>{items.length}</strong>{zh ? " 条今日精选" : " stories today"}</span>
+              <span><strong>{aaTop[0].score}</strong>{zh ? " 榜单最高分" : " top index score"}</span>
+              <span><strong>{channels.length}</strong>{zh ? " 个频道" : " channels"}</span>
+            </div>
+            <div class="cover-bottom"><span class="cover-mark">XCreator</span><span class="cover-source">{lead.item.sourceLabel}</span></div>
+          </div>
+        </div>
         <div class="lead-body">
           <p class="lead-tag">{t.lead} · {latest.data.date}</p>
-          <h2>{lead.item.title}</h2>
           <p>{lead.item.summary}</p>
           <p class="why">{lead.item.why}</p>
           <span class="lead-cta">{t.readDigest} →</span>
