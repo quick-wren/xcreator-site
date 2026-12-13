@@ -105,7 +105,7 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
-            slug: null,
+            slug: "e-commerce-law",
             title: { zh: "电子商务法概述", en: "E-Commerce Law — Overview" },
           },
         ],
