@@ -994,3 +994,18 @@ button:focus-visible {
 .board-cost { font-family: var(--font-mono); color: var(--muted); text-align: right; }
 @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, 1fr); } .lead-card { grid-template-columns: 1fr; } .lead-cover { min-height: 0; } .cover-title { max-width: none; } .lead-body { padding: 26px 28px 30px; } }
 @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } .board-row { grid-template-columns: 22px 130px 1fr 38px 54px; gap: 8px; } .lead-cover { padding: 24px; gap: 22px; } .cover-title { font-size: clamp(1.7rem, 8vw, 2.3rem); } .cover-stats { gap: 10px 20px; } .cover-stats strong { font-size: 1.45rem; } .cover-mark { font-size: 1.6rem; } }
+
+/* ---------- digest item pages ---------- */
+.digest-item { scroll-margin-top: 90px; }
+.digest-item:target { background: var(--surface); border-radius: 8px; }
+.item-title-link { color: inherit; text-decoration: none; }
+.item-title-link:hover { color: var(--accent); }
+.item-lede { font-size: 18.5px; line-height: 1.75; }
+.item-back { font-family: var(--font-mono); font-size: 13.5px; margin: 28px 0 0; }
+.item-back a { color: var(--accent); text-decoration: none; }
+.item-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.item-nav a { border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.45; }
+.item-nav a:hover { border-color: var(--accent); }
+.item-nav small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.item-nav-next { text-align: right; }
+@media (max-width: 640px) { .item-nav { grid-template-columns: 1fr; } }

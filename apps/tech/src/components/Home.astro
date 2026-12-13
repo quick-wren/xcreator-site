@@ -35,8 +35,8 @@ const rest = items.slice(1);
 const maxScore = Math.max(...aaTop.map((r) => r.score));
 
 const t = zh
-  ? { kicker: "XCreator Tech · 科技编辑部", h1: "AI 前沿，每日精选", lede: "模型、论文、产品、安全与榜单。每天一期简报，每条都链回一手来源——只写核实过的，不做二手转述。", lead: "今日头条", all: "全部", digest: "每日简报", archive: "往期简报", deep: "深度解读", boards: "模型榜单", boardIntro: `Artificial Analysis Intelligence Index v5.0.2（九项评测、四类等权），${boardDate} 读取。分数之外看每任务成本——头部模型分数趋同，成本与可靠性才是选型变量。`, cost: "每任务成本", arena: "LMArena 文本榜 · 人类盲测偏好", arenaNote: `${arenaDate} 读取，实时排名见原榜。`, items: "条", readDigest: "读今日简报", sources: "每日信源", tools: "小工具" }
-  : { kicker: "XCreator Tech · The Frontier Desk", h1: "The AI frontier, edited daily", lede: "Models, papers, products, safety and leaderboards. One digest a day, every item linked to its first-hand source — only what we verified, no second-hand retellings.", lead: "Lead story", all: "All", digest: "Daily Digest", archive: "Archive", deep: "Deep Dives", boards: "Model Leaderboard", boardIntro: `Artificial Analysis Intelligence Index v5.0.2 (nine evaluations, four equally weighted categories), read ${boardDate}. Beyond the score, watch cost per task — as headline scores converge, cost and reliability decide selection.`, cost: "Cost / task", arena: "LMArena Text · blind human preference", arenaNote: `Read ${arenaDate}; live rankings on the board itself.`, items: "items", readDigest: "Read today's digest", sources: "Daily Sources", tools: "Tools" };
+  ? { kicker: "XCreator Tech · 科技编辑部", h1: "AI 前沿，每日精选", lede: "模型、论文、产品、安全与榜单。每天一期简报，每条都链回一手来源——只写核实过的，不做二手转述。", lead: "今日头条", all: "全部", digest: "每日简报", archive: "往期简报", deep: "深度解读", boards: "模型榜单", boardIntro: `Artificial Analysis Intelligence Index v5.0.2（九项评测、四类等权），${boardDate} 读取。分数之外看每任务成本——头部模型分数趋同，成本与可靠性才是选型变量。`, cost: "每任务成本", arena: "LMArena 文本榜 · 人类盲测偏好", arenaNote: `${arenaDate} 读取，实时排名见原榜。`, items: "条", readDigest: "读这条", sources: "每日信源", tools: "小工具" }
+  : { kicker: "XCreator Tech · The Frontier Desk", h1: "The AI frontier, edited daily", lede: "Models, papers, products, safety and leaderboards. One digest a day, every item linked to its first-hand source — only what we verified, no second-hand retellings.", lead: "Lead story", all: "All", digest: "Daily Digest", archive: "Archive", deep: "Deep Dives", boards: "Model Leaderboard", boardIntro: `Artificial Analysis Intelligence Index v5.0.2 (nine evaluations, four equally weighted categories), read ${boardDate}. Beyond the score, watch cost per task — as headline scores converge, cost and reliability decide selection.`, cost: "Cost / task", arena: "LMArena Text · blind human preference", arenaNote: `Read ${arenaDate}; live rankings on the board itself.`, items: "items", readDigest: "Read this story", sources: "Daily Sources", tools: "Tools" };
 
 const jsonLd = {
   "@context": "https://schema.org", "@type": "CollectionPage",
@@ -62,7 +62,7 @@ const catLabel = (id: string) => channels.find((c) => c.id === id)![zh ? "zh" : 
 
   <div class="wrap">
     {lead && (
-      <a class="lead-card" href={`/${lang}/digest/${latest.data.date}/#item-1`}>
+      <a class="lead-card" href={`/${lang}/digest/${latest.data.date}/1/`}>
         <div class={`lead-cover cover-${lead.cat}`}>
           <div class="cover-top"><span class="cover-cat">{catLabel(lead.cat)}</span><span class="cover-date">{latest.data.date}</span></div>
           <h2 class="cover-title">{lead.item.title}</h2>
@@ -86,7 +86,7 @@ const catLabel = (id: string) => channels.find((c) => c.id === id)![zh ? "zh" : 
 
     <section class="card-grid" id="stories" aria-label={t.digest}>
       {rest.map(({ item, i, cat }) => (
-        <a class="story-card" data-cat={cat} href={`/${lang}/digest/${latest.data.date}/#item-${i + 1}`}>
+        <a class="story-card" data-cat={cat} href={`/${lang}/digest/${latest.data.date}/${i + 1}/`}>
           <div class={`story-cover cover-${cat}`}><span class="cover-cat">{catLabel(cat)}</span></div>
           <div class="story-body">
             <h3>{item.title}</h3>
