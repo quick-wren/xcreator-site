@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const papers = await getCollection("paper");
+  return papers.map((p) => ({
+    params: { lang: p.data.lang, slug: p.id.split("/").pop()!.replace(/\.md$/, "") },
+    props: { entry: p },
+  }));
+}
+const { entry } = Astro.props;
+const lang = entry.data.lang;
+const zh = lang === "zh";
+const { Content } = await render(entry);
+const d = entry.data;
+const t = zh
+  ? { verdict: "一句话结论", numbers: "关键数字", claims: "论文声称", independent: "独立核验", original: "原文", safety: "AI 安全", deployment: "AI 落地", note: "本文为摘要与评论，不转载原文；数字均标注出处，声称与核验分开呈现。" }
+  : { verdict: "Verdict in one line", numbers: "Key numbers", claims: "What the paper claims", independent: "Independent checks", original: "Original", safety: "AI Safety", deployment: "AI Deployment", note: "Summary and commentary only; no full-text reproduction. Figures are sourced, and claims are kept separate from independent checks." };
+---
+
+<Base title={`${d.title} | XCreator Research`} description={d.description} lang={lang} canonical={`https://research.xcreator.org/${lang}/papers/${entry.id.split("/").pop()!.replace(/\.md$/, "")}/`} alternateHref={`https://research.xcreator.org/${zh ? "en" : "zh"}/papers/${entry.id.split("/").pop()!.replace(/\.md$/, "")}/`} alternateLang={zh ? "en" : "zh"}>
+  <article class="wrap paper-reading">
+    <p class="kicker"><span class={`track track-${d.track}`}>{d.track === "safety" ? t.safety : t.deployment}</span> · {d.date}</p>
+    <h1>{d.title}</h1>
+    <p class="paper-cite">{d.paperTitle}<br />{d.authors} · {d.venue} · {d.published} · <a href={d.paperUrl} target="_blank" rel="noopener noreferrer">{t.original} ↗</a></p>
+
+    <aside class="verdict-box">
+      <p class="verdict-label">{t.verdict}</p>
+      <p class="verdict-text">{d.conclusion}</p>
+    </aside>
+
+    {d.keyNumbers.length > 0 && (
+      <section class="key-numbers" aria-label={t.numbers}>
+        {d.keyNumbers.map((n) => (
+          <div class="key-number"><span class="key-value">{n.value}</span><span class="key-label">{n.label}</span></div>
+        ))}
+      </section>
+    )}
+
+    <div class="paper-body"><Content /></div>
+
+    {(d.claims.length > 0 || d.independent.length > 0) && (
+      <section class="claims-grid">
+        <div><h2>{t.claims}</h2><ul>{d.claims.map((c) => <li>{c}</li>)}</ul></div>
+        <div><h2>{t.independent}</h2><ul>{d.independent.map((c) => <li>{c}</li>)}</ul></div>
+      </section>
+    )}
+
+    <footer class="paper-foot">
+      <p>{t.note}</p>
+      <ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
+    </footer>
+  </article>
+</Base>

@@ -66,4 +66,31 @@ const log = defineCollection({
   }),
 });
 
-export const collections = { study, log };
+
+// Paper readings: structured close readings of frontier papers in two
+// tracks — AI deployment (落地) and AI safety (安全, defensive side only).
+// Files live under src/content/papers/<lang>/<slug>.md. Frontmatter holds
+// the verdict layer (one-line conclusion, claims vs independent checks);
+// the body follows the fixed section template in the reading layout.
+const paper = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/papers" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    lang: z.enum(["zh", "en"]),
+    date: z.string(),
+    track: z.enum(["deployment", "safety"]),
+    paperTitle: z.string(),
+    authors: z.string(),
+    venue: z.string(),
+    published: z.string(),
+    paperUrl: z.string().url(),
+    conclusion: z.string(),
+    keyNumbers: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    claims: z.array(z.string()).default([]),
+    independent: z.array(z.string()).default([]),
+    sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+  }),
+});
+
+export const collections = { study, log, paper };

@@ -15,6 +15,7 @@ const { title, description, lang, canonical, alternateHref, alternateLang, jsonL
 const t = {
   zh: {
     navStudies: "研究课题",
+    navPapers: "论文解读",
     navAbout: "关于",
     switchLabel: "EN",
     switchHref: "/en/",
@@ -30,6 +31,7 @@ const t = {
   },
   en: {
     navStudies: "Studies",
+    navPapers: "Paper Readings",
     navAbout: "About",
     switchLabel: "中文",
     switchHref: "/zh/",
@@ -90,7 +92,7 @@ import "../styles/global.css";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     {
@@ -109,6 +111,7 @@ import "../styles/global.css";
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href={`/${lang}/#studies`}>{t.navStudies}</a>
+          <a href={`/${lang}/papers/`}>{t.navPapers}</a>
           <a href={`/${lang}/about/`}>{t.navAbout}</a>
         </nav>
         <a

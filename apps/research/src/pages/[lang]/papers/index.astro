@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: "zh" } }, { params: { lang: "en" } }];
+}
+const lang = Astro.params.lang as "zh" | "en";
+const zh = lang === "zh";
+const papers = (await getCollection("paper"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+const slugOf = (id: string) => id.split("/").pop()!.replace(/\.md$/, "");
+const t = zh
+  ? { title: "论文解读 — AI 落地与 AI 安全", lede: "顶刊与顶会前沿论文的结构化精读：结论先行、方法拆解、数据核验、局限质疑。安全方向只做防御侧研究。摘要与评论，不转载全文。", safety: "AI 安全", deployment: "AI 落地" }
+  : { title: "Paper Readings — AI Deployment & AI Safety", lede: "Structured close readings of frontier papers: verdict first, method dissected, numbers checked, limitations pressed. Safety coverage is defensive-side only. Summary and commentary; no full-text reproduction.", safety: "AI Safety", deployment: "AI Deployment" };
+---
+
+<Base title={`${t.title} | XCreator Research`} description={t.lede} lang={lang} canonical={`https://research.xcreator.org/${lang}/papers/`} alternateHref={`https://research.xcreator.org/${zh ? "en" : "zh"}/papers/`} alternateLang={zh ? "en" : "zh"}>
+  <section class="wrap paper-index">
+    <p class="kicker">XCreator Research</p>
+    <h1>{t.title}</h1>
+    <p class="lede">{t.lede}</p>
+    <div class="paper-list">
+      {papers.map((p) => (
+        <a class="paper-card" href={`/${lang}/papers/${slugOf(p.id)}/`}>
+          <span class={`track track-${p.data.track}`}>{p.data.track === "safety" ? t.safety : t.deployment}</span>
+          <h2>{p.data.title}</h2>
+          <p class="paper-cite">{p.data.paperTitle} · {p.data.venue} · {p.data.published}</p>
+          <p>{p.data.conclusion}</p>
+          <p class="paper-meta">{p.data.date}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
