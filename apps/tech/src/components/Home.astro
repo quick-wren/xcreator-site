@@ -1,0 +1,157 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { aaTop, arenaTop, boardDate, arenaDate } from "../data/leaderboard";
+
+interface Props { lang: "zh" | "en" }
+const { lang } = Astro.props;
+const zh = lang === "zh";
+
+const digests = (await getCollection("digest"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+const latest = digests[0];
+const deeps = (await getCollection("deep"))
+  .filter((e) => e.data.lang === lang)
+  .sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+
+// Channel classification by keyword — content pipeline unchanged, the
+// daily digest items are sorted into editorial channels at render time.
+const channels = [
+  { id: "models", zh: "模型", en: "Models", re: /GPT|Claude|Gemini|模型|发布|ships|launch|release|Astra|Fable|Neon|Carbon|Opus/i },
+  { id: "papers", zh: "论文", en: "Papers", re: /论文|paper|arXiv|Bench|研究|study|AlphaFold/i },
+  { id: "products", zh: "产品", en: "Products", re: /产品|product|app|工具|tool|Transcribe|API|定价|pricing/i },
+  { id: "safety", zh: "安全", en: "Safety", re: /安全|safety|misalign|对齐|法案|Act|监管|hallucinat|幻觉|open-weight|开源权重/i },
+  { id: "boards", zh: "榜单", en: "Leaderboards", re: /榜|leaderboard|Arena|Index|排名|rank|eval|评测/i },
+];
+const classify = (title: string) =>
+  channels.find((c) => c.re.test(title))?.id ?? "models";
+
+const items = latest
+  ? latest.data.items.map((item, i) => ({ item, i, cat: classify(item.title) }))
+  : [];
+const lead = items[0];
+const rest = items.slice(1);
+const maxScore = Math.max(...aaTop.map((r) => r.score));
+
+const t = zh
+  ? { kicker: "XCreator Tech · 科技编辑部", h1: "AI 前沿，每日精选", lede: "模型、论文、产品、安全与榜单。每天一期简报，每条都链回一手来源——只写核实过的，不做二手转述。", lead: "今日头条", all: "全部", digest: "每日简报", archive: "往期简报", deep: "深度解读", boards: "模型榜单", boardIntro: `Artificial Analysis Intelligence Index v5.0.2（九项评测、四类等权），${boardDate} 读取。分数之外看每任务成本——头部模型分数趋同，成本与可靠性才是选型变量。`, cost: "每任务成本", arena: "LMArena 文本榜 · 人类盲测偏好", arenaNote: `${arenaDate} 读取，实时排名见原榜。`, items: "条", readDigest: "读今日简报", sources: "每日信源", tools: "小工具" }
+  : { kicker: "XCreator Tech · The Frontier Desk", h1: "The AI frontier, edited daily", lede: "Models, papers, products, safety and leaderboards. One digest a day, every item linked to its first-hand source — only what we verified, no second-hand retellings.", lead: "Lead story", all: "All", digest: "Daily Digest", archive: "Archive", deep: "Deep Dives", boards: "Model Leaderboard", boardIntro: `Artificial Analysis Intelligence Index v5.0.2 (nine evaluations, four equally weighted categories), read ${boardDate}. Beyond the score, watch cost per task — as headline scores converge, cost and reliability decide selection.`, cost: "Cost / task", arena: "LMArena Text · blind human preference", arenaNote: `Read ${arenaDate}; live rankings on the board itself.`, items: "items", readDigest: "Read today's digest", sources: "Daily Sources", tools: "Tools" };
+
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "CollectionPage",
+  name: "XCreator Tech", url: `https://tech.xcreator.org/${lang}/`,
+  inLanguage: zh ? "zh-CN" : "en", description: t.lede,
+};
+const catLabel = (id: string) => channels.find((c) => c.id === id)![zh ? "zh" : "en"];
+---
+
+<Base title={zh ? "XCreator Tech — 科技 | AI 前沿每日精选" : "XCreator Tech — The AI Frontier, Edited Daily"} description={t.lede} lang={lang} canonical={`https://tech.xcreator.org/${lang}/`} alternateHref={`https://tech.xcreator.org/${zh ? "en" : "zh"}/`} alternateLang={zh ? "en" : "zh"} jsonLd={jsonLd}>
+  <section class="desk-hero">
+    <div class="wrap">
+      <p class="kicker">{t.kicker} · {latest?.data.date}</p>
+      <h1>{t.h1}</h1>
+      <p class="lede">{t.lede}</p>
+      <nav class="channel-bar" aria-label="Channels">
+        <button class="chip is-active" data-filter="all">{t.all}</button>
+        {channels.map((c) => <button class="chip" data-filter={c.id}>{zh ? c.zh : c.en}</button>)}
+        <a class="chip chip-link" href="#boards">{t.boards}</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {lead && (
+      <a class={`lead-card cover-${lead.cat}`} href={`/${lang}/digest/${latest.data.date}/#item-1`}>
+        <div class="lead-cover"><span class="cover-cat">{catLabel(lead.cat)}</span><span class="cover-mark">XCreator</span></div>
+        <div class="lead-body">
+          <p class="lead-tag">{t.lead} · {latest.data.date}</p>
+          <h2>{lead.item.title}</h2>
+          <p>{lead.item.summary}</p>
+          <p class="why">{lead.item.why}</p>
+          <span class="lead-cta">{t.readDigest} →</span>
+        </div>
+      </a>
+    )}
+
+    <section class="card-grid" id="stories" aria-label={t.digest}>
+      {rest.map(({ item, i, cat }) => (
+        <a class="story-card" data-cat={cat} href={`/${lang}/digest/${latest.data.date}/#item-${i + 1}`}>
+          <div class={`story-cover cover-${cat}`}><span class="cover-cat">{catLabel(cat)}</span></div>
+          <div class="story-body">
+            <h3>{item.title}</h3>
+            <p>{item.summary.slice(0, 150)}…</p>
+            <p class="story-meta">{item.sourceLabel} · {latest.data.date}</p>
+          </div>
+        </a>
+      ))}
+      {deeps.map((d) => {
+        const slug = d.id.split("/").pop()!.replace(/\.md$/, "");
+        return (
+          <a class="story-card" data-cat="papers" href={`/${lang}/deep/${slug}/`}>
+            <div class="story-cover cover-deep"><span class="cover-cat">{t.deep}</span></div>
+            <div class="story-body"><h3>{d.data.title}</h3><p>{d.data.description}</p><p class="story-meta">{d.data.date}</p></div>
+          </a>
+        );
+      })}
+    </section>
+
+    <section class="home-section" id="boards">
+      <h2>{t.boards} <span>{zh ? "Leaderboard" : "模型榜单"}</span></h2>
+      <p class="section-intro">{t.boardIntro}</p>
+      <div class="board-viz">
+        {aaTop.map((r, i) => (
+          <div class="board-row">
+            <span class="board-rank">{i + 1}</span>
+            <span class="board-model">{r.model}<small>{r.maker} · {r.setting}</small></span>
+            <span class="board-bar"><i style={`width:${(r.score / maxScore) * 100}%`}></i></span>
+            <span class="board-score">{r.score}</span>
+            <span class="board-cost" title={t.cost}>${r.costPerTask.toFixed(2)}</span>
+          </div>
+        ))}
+      </div>
+      <p class="board-note">{zh ? "来源" : "Source"}: <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">Artificial Analysis</a> · {boardDate} · {t.cost} (USD)</p>
+      <h3 class="board-sub">{t.arena}</h3>
+      <div class="board-viz board-viz-sm">
+        {arenaTop.map((r, i) => (
+          <div class="board-row">
+            <span class="board-rank">{i + 1}</span>
+            <span class="board-model">{r.model}</span>
+            <span class="board-bar"><i style={`width:${(r.score / arenaTop[0].score) * 100}%`}></i></span>
+            <span class="board-score">{r.score}</span>
+          </div>
+        ))}
+      </div>
+      <p class="board-note">{zh ? "来源" : "Source"}: <a href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer">LMArena</a> · {t.arenaNote}</p>
+    </section>
+
+    <section class="home-section" id="archive">
+      <h2>{t.archive} <span>{zh ? "Archive" : "往期简报"}</span></h2>
+      <ul class="digest-list">
+        {digests.map((d) => (
+          <li><a href={`/${lang}/digest/${d.data.date}/`}><time datetime={d.data.date}>{d.data.date}</time><span class="title">{d.data.title}<small>{d.data.description}</small></span><span class="count">{d.data.items.length} {t.items}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="home-section" id="tools">
+      <h2>{t.tools} <span>{zh ? "Tools" : "小工具"}</span></h2>
+      <ul class="sources-list">
+        <li><a href={`/${lang}/tools/llm-cost/`}>{zh ? "LLM API 成本估算" : "LLM API Cost Estimator"}<small>{zh ? "选模型、填用量，浏览器本地计算月成本" : "Pick a model, enter usage, estimate monthly cost locally"}</small></a></li>
+        <li><a href={`/${lang}/search/`}>{zh ? "站内搜索" : "Site Search"}<small>{zh ? "搜索简报与深度解读" : "Search digests and deep dives"}</small></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".story-card").forEach((card) => {
+          card.style.display = f === "all" || card.dataset.cat === f ? "" : "none";
+        });
+      });
+    });
+  </script>
+</Base>
