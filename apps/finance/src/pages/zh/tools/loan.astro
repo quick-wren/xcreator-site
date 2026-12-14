@@ -1,0 +1,294 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "zh";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "贷款月供测算器 — XCreator Finance",
+  url: "https://finance.xcreator.org/zh/tools/loan/",
+  inLanguage: "zh-CN",
+  applicationCategory: "FinanceApplication",
+  description:
+    "输入贷款金额、年利率和年限，对比等额本息与等额本金的月供、总利息与还款总额。纯前端计算，数据不离开浏览器。测算演示，不构成借贷建议。",
+};
+---
+
+<Base
+  title="贷款月供测算器 — XCreator Finance"
+  description="输入贷款金额、年利率和年限，对比等额本息与等额本金的月供、总利息与还款总额。纯前端计算，测算演示，不构成借贷建议。"
+  lang="zh"
+  canonical="https://finance.xcreator.org/zh/tools/loan/"
+  alternateHref="https://finance.xcreator.org/en/tools/loan/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · 工具</p>
+      <h1>贷款月供<br /><strong>测算器</strong></h1>
+      <p class="lede">
+        输入贷款金额、年利率和年限，同时算出等额本息与等额本金两种还款方式的月供和总利息。全部计算都在你的浏览器里完成，不上传任何数据。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>测算 <span>Calculator</span></h2>
+      <p class="section-intro">
+        默认填的是一个验算示例：贷款 100 万元、年利率 3.6%、30 年（360 期）。等额本息月供约 4,546 元、总利息约 636,723
+        元；等额本金首月约 5,778 元、逐月递减、总利息 541,500 元。
+      </p>
+
+      <form class="calc-form" id="calc-form">
+        <div class="field">
+          <label for="principal">贷款金额（元）</label>
+          <input id="principal" type="number" min="0" step="10000" value="1000000" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="rate">年利率（%）</label>
+          <input id="rate" type="number" min="0" max="100" step="0.01" value="3.6" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="years">年限（年）</label>
+          <input id="years" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" />
+        </div>
+        <button class="calc-btn" type="submit">计算</button>
+      </form>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="result-card result-main">
+          <span>等额本息 · 每月月供</span>
+          <strong id="out-annuity-monthly">—</strong>
+        </div>
+        <div class="result-card">
+          <span>等额本息 · 总利息</span>
+          <strong id="out-annuity-interest">—</strong>
+        </div>
+        <div class="result-card">
+          <span>等额本金 · 首月月供</span>
+          <strong id="out-equal-first">—</strong>
+        </div>
+        <div class="result-card">
+          <span>等额本金 · 总利息</span>
+          <strong id="out-equal-interest">—</strong>
+        </div>
+      </div>
+
+      <div class="year-table-wrap" id="detail-wrap" hidden>
+        <h3>两种方式对比</h3>
+        <table class="key-table" id="detail-table">
+          <thead>
+            <tr><th>项目</th><th>等额本息</th><th>等额本金</th></tr>
+          </thead>
+          <tbody id="detail-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        测算演示，不构成借贷建议。实际月供以贷款合同为准：利率可能随 LPR 调整，银行的计息天数、放款日与还款日安排也会造成小额差异。
+      </p>
+    </section>
+
+    <section class="home-section" id="how">
+      <h2>公式与说明 <span>How it works</span></h2>
+      <div class="prose">
+        <p>月利率 = 年利率 ÷ 12，总期数 = 年限 × 12。</p>
+        <p>
+          <strong>等额本息</strong>：每月还款额固定。月供 = 贷款金额 × 月利率 × (1 + 月利率)<sup>总期数</sup> ÷ [(1 +
+          月利率)<sup>总期数</sup> − 1]。前期月供中利息占比高、本金占比低，后期反过来。
+        </p>
+        <p>
+          <strong>等额本金</strong>：每月归还的本金固定（贷款金额 ÷ 总期数），利息按剩余本金计算，所以月供逐月递减。总利息 =
+          贷款金额 × 月利率 × (总期数 + 1) ÷ 2。同样金额、利率和年限下，等额本金总利息更少，但前期月供更高。
+        </p>
+        <p>
+          验算示例：100 万元、年利率 3.6%（月利率 0.3%）、360 期。等额本息月供 = 1,000,000 × 0.003 × 1.003<sup>360</sup> ÷
+          (1.003<sup>360</sup> − 1) ≈ <strong>4,546 元</strong>，总利息约 636,723 元；等额本金首月 = 1,000,000 ÷ 360 +
+          1,000,000 × 0.003 ≈ <strong>5,778 元</strong>，末月约 2,786 元，总利息 541,500 元。
+        </p>
+      </div>
+      <p class="section-intro">
+        <a href="/zh/tools/compound/">相关工具：复利与定投收益测算器 →</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("calc-form");
+    const fmt = (n) =>
+      "¥" + Math.round(n).toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+
+    function calculate() {
+      const principal = Math.max(0, Number(document.getElementById("principal").value) || 0);
+      const annual = Math.max(0, Number(document.getElementById("rate").value) || 0);
+      const years = Math.min(50, Math.max(1, Math.floor(Number(document.getElementById("years").value) || 1)));
+
+      const r = annual / 100 / 12;
+      const n = years * 12;
+
+      let annuityMonthly, annuityInterest;
+      if (r === 0) {
+        annuityMonthly = principal / n;
+        annuityInterest = 0;
+      } else {
+        const growth = Math.pow(1 + r, n);
+        annuityMonthly = (principal * r * growth) / (growth - 1);
+        annuityInterest = annuityMonthly * n - principal;
+      }
+
+      const equalPrincipalPart = principal / n;
+      const equalFirst = equalPrincipalPart + principal * r;
+      const equalLast = equalPrincipalPart + equalPrincipalPart * r;
+      const equalInterest = (principal * r * (n + 1)) / 2;
+
+      document.getElementById("out-annuity-monthly").textContent = fmt(annuityMonthly);
+      document.getElementById("out-annuity-interest").textContent = fmt(annuityInterest);
+      document.getElementById("out-equal-first").textContent = fmt(equalFirst);
+      document.getElementById("out-equal-interest").textContent = fmt(equalInterest);
+
+      const rows = [
+        ["每月月供", fmt(annuityMonthly) + "（固定）", fmt(equalFirst) + " → " + fmt(equalLast) + "（逐月递减）"],
+        ["总利息", fmt(annuityInterest), fmt(equalInterest)],
+        ["还款总额", fmt(principal + annuityInterest), fmt(principal + equalInterest)],
+        ["利息差", "—", "少付 " + fmt(annuityInterest - equalInterest)],
+      ];
+      const tbody = document.getElementById("detail-tbody");
+      tbody.innerHTML = "";
+      rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+        row.forEach(function (text) {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById("detail-wrap").hidden = false;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculate();
+    });
+    form.addEventListener("input", calculate);
+    calculate();
+  </script>
+</Base>
+
+<style>
+  .tool-hero {
+    padding: 72px 0 8px;
+  }
+  .tool-hero .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+  .tool-hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .tool-hero h1 strong {
+    font-weight: 700;
+  }
+  .tool-hero .lede {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-mute);
+    max-width: 680px;
+    margin: 0;
+  }
+  .calc-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .calc-btn {
+    align-self: end;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .result-card {
+    background: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .result-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .result-card strong {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .result-main {
+    background: var(--canvas);
+    border-color: var(--primary);
+  }
+  .year-table-wrap h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .year-table-wrap {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 640px) {
+    .tool-hero h1 {
+      font-size: 38px;
+    }
+  }
+</style>

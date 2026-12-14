@@ -1,0 +1,248 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "en";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "China Individual Income Tax Calculator",
+  url: "https://business.xcreator.org/en/tools/income-tax/",
+  inLanguage: ["en"],
+  description:
+    "Estimate China individual income tax on comprehensive income using the current annual rate table: enter annual income, social insurance and housing fund, and special additional deductions. An estimate only — not tax advice.",
+};
+---
+
+<Base
+  title="China Individual Income Tax Calculator | XCreator Business"
+  description="Estimate China individual income tax on comprehensive income using the current annual rate table: enter annual income, social insurance and housing fund, and special additional deductions. An estimate only — not tax advice."
+  lang="en"
+  canonical="https://business.xcreator.org/en/tools/income-tax/"
+  alternateHref="https://business.xcreator.org/zh/tools/income-tax/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · Tools</p>
+      <h1>China individual income tax<br /><span>calculator</span></h1>
+      <p class="lede">
+        Estimate tax on comprehensive income (工资薪金等综合所得) using the current annual rate
+        table: enter annual income, social insurance and housing fund contributions, and monthly
+        special additional deductions. Everything runs locally in your browser — nothing is uploaded.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>Income & deductions <span>输入收入与扣除</span></h2>
+      <p class="section-intro">
+        The defaults are a worked example: ¥240,000 annual income, ¥36,000 social insurance and housing fund, ¥2,000 a month in special additional deductions. Taxable income = 240,000 − 60,000 (basic allowance) − 36,000 − 24,000 = ¥120,000, taxed at 10%: annual tax = 120,000 × 10% − 2,520 = ¥9,480.
+      </p>
+
+      <div class="tool-box">
+        <div class="tool-row">
+          <label for="income">Annual income (¥, pre-tax comprehensive income)</label>
+          <input type="number" id="income" min="0" step="100" inputmode="decimal" value="240000" />
+        </div>
+        <div class="tool-row">
+          <label for="social">Social insurance & housing fund, employee share per year (¥)</label>
+          <input type="number" id="social" min="0" step="100" inputmode="decimal" value="36000" />
+        </div>
+        <div class="tool-row">
+          <label for="special">Special additional deductions per month (¥)</label>
+          <input type="number" id="special" min="0" step="100" inputmode="decimal" value="2000" />
+        </div>
+        <div class="tool-row">
+          <label for="other">Other deductions per year (¥, e.g. enterprise annuity)</label>
+          <input type="number" id="other" min="0" step="100" inputmode="decimal" value="0" />
+        </div>
+      </div>
+
+      <div class="tool-results">
+        <h3>Result</h3>
+        <table class="tool-table">
+          <tbody>
+          <tr><td>Taxable income</td><td><b id="out-taxable">—</b></td></tr>
+          <tr><td>Marginal rate</td><td><b id="out-rate">—</b></td></tr>
+          <tr><td>Annual tax</td><td><b id="out-tax">—</b></td></tr>
+          <tr><td>Average monthly tax</td><td><b id="out-monthly">—</b></td></tr>
+          <tr><td>Effective rate (tax ÷ income)</td><td><b id="out-effective">—</b></td></tr>
+          </tbody>
+        </table>
+        <div class="callout callout-sky">
+          <p><b>How the estimate works (current Individual Income Tax Law, comprehensive income)</b></p>
+          <ul>
+            <li><b>Basic allowance</b>: ¥60,000 a year (¥5,000 a month).</li>
+            <li><b>Special deductions</b>: employee contributions to pension, medical and unemployment insurance plus the housing fund, deducted in full.</li>
+            <li><b>Special additional deductions</b> (current standards): children's education ¥2,000/month per child; care for children under 3 ¥2,000/month; supporting elderly parents up to ¥3,000/month; housing loan interest ¥1,000/month; housing rent ¥800–1,500/month depending on city; continuing education ¥400/month; major medical expenses as incurred (up to ¥80,000/year). Add up what applies to you into the monthly field.</li>
+            <li><b>Formula</b>: taxable income = annual income − 60,000 − special deductions − special additional deductions − other deductions; tax = taxable income × rate − quick deduction.</li>
+          </ul>
+        </div>
+        <h3>Annual rate table for comprehensive income</h3>
+        <table class="tool-table">
+          <thead>
+            <tr><th>Annual taxable income (¥)</th><th>Rate</th><th>Quick deduction (¥)</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Up to 36,000</td><td>3%</td><td>0</td></tr>
+          <tr><td>36,000 – 144,000</td><td>10%</td><td>2,520</td></tr>
+          <tr><td>144,000 – 300,000</td><td>20%</td><td>16,920</td></tr>
+          <tr><td>300,000 – 420,000</td><td>25%</td><td>31,920</td></tr>
+          <tr><td>420,000 – 660,000</td><td>30%</td><td>52,920</td></tr>
+          <tr><td>660,000 – 960,000</td><td>35%</td><td>85,920</td></tr>
+          <tr><td>Over 960,000</td><td>45%</td><td>181,920</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="tool-note">
+        An estimate only — not tax advice. Your actual liability is settled through the annual reconciliation with the tax authority. Separate taxation of annual bonuses, equity incentives and foreign-source income are outside this calculator's scope. Rates and deduction standards follow the current rules published by the State Taxation Administration.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+  }
+  .tool-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tool-row label {
+    font-size: 14px;
+    color: var(--slate);
+    min-width: 52px;
+  }
+  .tool-row input {
+    font: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    width: 180px;
+  }
+  .tool-row input[name="amount"] {
+    width: 220px;
+  }
+  .tool-row input:focus {
+    outline: 2px solid var(--hatch-widget-focus, #2563eb);
+    outline-offset: 1px;
+  }
+  .tool-row .remove-row {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .tool-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tool-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--canvas);
+    cursor: pointer;
+  }
+  .tool-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--hairline);
+  }
+  .tool-results {
+    margin-top: 28px;
+  }
+  .tool-results h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .tool-total {
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+  .tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14.5px;
+    display: block;
+    overflow-x: auto;
+  }
+  .tool-table th,
+  .tool-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .tool-table th {
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .tool-note {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-top: 20px;
+  }
+</style>
+
+<script>
+  var brackets = [
+    [36000, 0.03, 0],
+    [144000, 0.10, 2520],
+    [300000, 0.20, 16920],
+    [420000, 0.25, 31920],
+    [660000, 0.30, 52920],
+    [960000, 0.35, 85920],
+    [Infinity, 0.45, 181920]
+  ];
+  function fmt(n) {
+    return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+  function calc() {
+    var income = Math.max(0, parseFloat(document.getElementById("income").value) || 0);
+    var social = Math.max(0, parseFloat(document.getElementById("social").value) || 0);
+    var specialMonthly = Math.max(0, parseFloat(document.getElementById("special").value) || 0);
+    var other = Math.max(0, parseFloat(document.getElementById("other").value) || 0);
+    var taxable = Math.max(0, income - 60000 - social - specialMonthly * 12 - other);
+    var rate = 0, quick = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      if (taxable <= brackets[i][0]) { rate = brackets[i][1]; quick = brackets[i][2]; break; }
+    }
+    var tax = taxable > 0 ? Math.max(0, taxable * rate - quick) : 0;
+    document.getElementById("out-taxable").textContent = "¥" + fmt(taxable);
+    document.getElementById("out-rate").textContent = (rate * 100) + "%";
+    document.getElementById("out-tax").textContent = "¥" + fmt(tax);
+    document.getElementById("out-monthly").textContent = "¥" + fmt(tax / 12);
+    document.getElementById("out-effective").textContent =
+      income > 0 ? (tax / income * 100).toFixed(2) + "%" : "—";
+  }
+  ["income", "social", "special", "other"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  calc();
+</script>

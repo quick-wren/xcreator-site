@@ -1,0 +1,306 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "en";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Loan Monthly Payment Calculator — XCreator Finance",
+  url: "https://finance.xcreator.org/en/tools/loan/",
+  inLanguage: "en",
+  applicationCategory: "FinanceApplication",
+  description:
+    "Enter a loan amount, annual interest rate and term to compare equal-instalment (annuity) and equal-principal repayment: monthly payment, total interest and total repaid. Calculated entirely in your browser. A demo only — not lending advice.",
+};
+---
+
+<Base
+  title="Loan Monthly Payment Calculator — XCreator Finance"
+  description="Enter a loan amount, annual interest rate and term to compare equal-instalment and equal-principal repayment. Calculated in your browser. A demo only — not lending advice."
+  lang="en"
+  canonical="https://finance.xcreator.org/en/tools/loan/"
+  alternateHref="https://finance.xcreator.org/zh/tools/loan/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Finance · Tools</p>
+      <h1>Loan monthly payment<br /><strong>calculator</strong></h1>
+      <p class="lede">
+        Enter a loan amount, annual interest rate and term to see the monthly payment and total
+        interest under both repayment methods used in China: equal instalments (等额本息) and equal
+        principal (等额本金). All calculations run in your browser — no data is uploaded anywhere.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>Calculator <span>测算</span></h2>
+      <p class="section-intro">
+        The defaults are a worked example: ¥1,000,000 borrowed at 3.6% a year over 30 years (360
+        payments). Equal instalments: about ¥4,546 a month, ¥636,723 total interest. Equal
+        principal: about ¥5,778 in the first month, falling each month, ¥541,500 total interest.
+      </p>
+
+      <form class="calc-form" id="calc-form">
+        <div class="field">
+          <label for="principal">Loan amount (¥)</label>
+          <input id="principal" type="number" min="0" step="10000" value="1000000" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="rate">Annual interest rate (%)</label>
+          <input id="rate" type="number" min="0" max="100" step="0.01" value="3.6" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="years">Term (years)</label>
+          <input id="years" type="number" min="1" max="50" step="1" value="30" inputmode="numeric" />
+        </div>
+        <button class="calc-btn" type="submit">Calculate</button>
+      </form>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="result-card result-main">
+          <span>Equal instalments · monthly payment</span>
+          <strong id="out-annuity-monthly">—</strong>
+        </div>
+        <div class="result-card">
+          <span>Equal instalments · total interest</span>
+          <strong id="out-annuity-interest">—</strong>
+        </div>
+        <div class="result-card">
+          <span>Equal principal · first month</span>
+          <strong id="out-equal-first">—</strong>
+        </div>
+        <div class="result-card">
+          <span>Equal principal · total interest</span>
+          <strong id="out-equal-interest">—</strong>
+        </div>
+      </div>
+
+      <div class="year-table-wrap" id="detail-wrap" hidden>
+        <h3>Side-by-side comparison</h3>
+        <table class="key-table" id="detail-table">
+          <thead>
+            <tr><th>Item</th><th>Equal instalments</th><th>Equal principal</th></tr>
+          </thead>
+          <tbody id="detail-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        A demo only — not lending advice. Your actual payment follows your loan contract: the rate
+        may reset with the LPR, and the bank's day-count and payment-date arrangements cause small
+        differences.
+      </p>
+    </section>
+
+    <section class="home-section" id="how">
+      <h2>How it works <span>公式与说明</span></h2>
+      <div class="prose">
+        <p>Monthly rate = annual rate ÷ 12. Number of payments = term in years × 12.</p>
+        <p>
+          <strong>Equal instalments (annuity)</strong>: the monthly payment is fixed. Payment = loan
+          × monthly rate × (1 + monthly rate)<sup>payments</sup> ÷ [(1 + monthly
+          rate)<sup>payments</sup> − 1]. Early payments are mostly interest; later ones are mostly
+          principal.
+        </p>
+        <p>
+          <strong>Equal principal</strong>: the principal repaid each month is fixed (loan ÷
+          payments) and interest is charged on the remaining balance, so the payment falls every
+          month. Total interest = loan × monthly rate × (payments + 1) ÷ 2. For the same amount,
+          rate and term, equal principal costs less interest overall but starts with higher
+          payments.
+        </p>
+        <p>
+          Worked example: ¥1,000,000 at 3.6% a year (0.3% a month) over 360 payments. Equal
+          instalments: 1,000,000 × 0.003 × 1.003<sup>360</sup> ÷ (1.003<sup>360</sup> − 1) ≈
+          <strong>¥4,546 a month</strong>, about ¥636,723 total interest. Equal principal: first
+          month 1,000,000 ÷ 360 + 1,000,000 × 0.003 ≈ <strong>¥5,778</strong>, last month about
+          ¥2,786, ¥541,500 total interest.
+        </p>
+      </div>
+      <p class="section-intro">
+        <a href="/en/tools/compound/">Related tool: compound interest &amp; regular investing calculator →</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("calc-form");
+    const fmt = (n) =>
+      "¥" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+
+    function calculate() {
+      const principal = Math.max(0, Number(document.getElementById("principal").value) || 0);
+      const annual = Math.max(0, Number(document.getElementById("rate").value) || 0);
+      const years = Math.min(50, Math.max(1, Math.floor(Number(document.getElementById("years").value) || 1)));
+
+      const r = annual / 100 / 12;
+      const n = years * 12;
+
+      let annuityMonthly, annuityInterest;
+      if (r === 0) {
+        annuityMonthly = principal / n;
+        annuityInterest = 0;
+      } else {
+        const growth = Math.pow(1 + r, n);
+        annuityMonthly = (principal * r * growth) / (growth - 1);
+        annuityInterest = annuityMonthly * n - principal;
+      }
+
+      const equalPrincipalPart = principal / n;
+      const equalFirst = equalPrincipalPart + principal * r;
+      const equalLast = equalPrincipalPart + equalPrincipalPart * r;
+      const equalInterest = (principal * r * (n + 1)) / 2;
+
+      document.getElementById("out-annuity-monthly").textContent = fmt(annuityMonthly);
+      document.getElementById("out-annuity-interest").textContent = fmt(annuityInterest);
+      document.getElementById("out-equal-first").textContent = fmt(equalFirst);
+      document.getElementById("out-equal-interest").textContent = fmt(equalInterest);
+
+      const rows = [
+        ["Monthly payment", fmt(annuityMonthly) + " (fixed)", fmt(equalFirst) + " → " + fmt(equalLast) + " (falling)"],
+        ["Total interest", fmt(annuityInterest), fmt(equalInterest)],
+        ["Total repaid", fmt(principal + annuityInterest), fmt(principal + equalInterest)],
+        ["Interest saved", "—", fmt(annuityInterest - equalInterest) + " less"],
+      ];
+      const tbody = document.getElementById("detail-tbody");
+      tbody.innerHTML = "";
+      rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+        row.forEach(function (text) {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById("detail-wrap").hidden = false;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      calculate();
+    });
+    form.addEventListener("input", calculate);
+    calculate();
+  </script>
+</Base>
+
+<style>
+  .tool-hero {
+    padding: 72px 0 8px;
+  }
+  .tool-hero .kicker {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+  .tool-hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .tool-hero h1 strong {
+    font-weight: 700;
+  }
+  .tool-hero .lede {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-mute);
+    max-width: 680px;
+    margin: 0;
+  }
+  .calc-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .field input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .calc-btn {
+    align-self: end;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .result-card {
+    background: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .result-card span {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+  .result-card strong {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .result-main {
+    background: var(--canvas);
+    border-color: var(--primary);
+  }
+  .year-table-wrap h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .year-table-wrap {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 640px) {
+    .tool-hero h1 {
+      font-size: 38px;
+    }
+  }
+</style>

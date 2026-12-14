@@ -1,0 +1,246 @@
+---
+import Base from "../../../layouts/Base.astro";
+
+const lang = "zh";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "个人所得税测算器",
+  url: "https://business.xcreator.org/zh/tools/income-tax/",
+  inLanguage: ["zh-CN"],
+  description:
+    "按现行综合所得年度税率表测算个人所得税：输入年收入、五险一金、专项附加扣除，算出应纳税所得额、适用税率与全年税额。仅测算，不构成税务建议。",
+};
+---
+
+<Base
+  title="个人所得税测算器 | XCreator Business"
+  description="按现行综合所得年度税率表测算个人所得税：输入年收入、五险一金、专项附加扣除，算出应纳税所得额、适用税率与全年税额。仅测算，不构成税务建议。"
+  lang="zh"
+  canonical="https://business.xcreator.org/zh/tools/income-tax/"
+  alternateHref="https://business.xcreator.org/en/tools/income-tax/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="business-hero">
+    <div class="wrap">
+      <p class="kicker">XCreator Business · 工具</p>
+      <h1>个人所得税<br /><span>测算器</span></h1>
+      <p class="lede">
+        按现行综合所得年度税率表测算：输入年收入、全年五险一金和每月专项附加扣除，算出应纳税所得额、适用税率与全年应纳税额。全部计算在浏览器本地完成，不上传任何数据。
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap home-sections">
+    <section class="home-section" id="calculator">
+      <h2>输入收入与扣除 <span>Income & deductions</span></h2>
+      <p class="section-intro">
+        默认填的是一个验算示例：年收入 240,000 元、五险一金 36,000 元、专项附加扣除每月 2,000 元。应纳税所得额 = 240,000 − 60,000（基本减除费用）− 36,000 − 24,000 = 120,000 元，适用 10% 税率，全年税额 = 120,000 × 10% − 2,520 = 9,480 元。
+      </p>
+
+      <div class="tool-box">
+        <div class="tool-row">
+          <label for="income">年收入（元，税前综合所得）</label>
+          <input type="number" id="income" min="0" step="100" inputmode="decimal" value="240000" />
+        </div>
+        <div class="tool-row">
+          <label for="social">全年五险一金个人缴纳（元）</label>
+          <input type="number" id="social" min="0" step="100" inputmode="decimal" value="36000" />
+        </div>
+        <div class="tool-row">
+          <label for="special">每月专项附加扣除（元）</label>
+          <input type="number" id="special" min="0" step="100" inputmode="decimal" value="2000" />
+        </div>
+        <div class="tool-row">
+          <label for="other">其他扣除（元/年，如企业年金、商业健康险）</label>
+          <input type="number" id="other" min="0" step="100" inputmode="decimal" value="0" />
+        </div>
+      </div>
+
+      <div class="tool-results">
+        <h3>测算结果</h3>
+        <table class="tool-table">
+          <tbody>
+          <tr><td>应纳税所得额</td><td><b id="out-taxable">—</b></td></tr>
+          <tr><td>适用税率（边际）</td><td><b id="out-rate">—</b></td></tr>
+          <tr><td>全年应纳税额</td><td><b id="out-tax">—</b></td></tr>
+          <tr><td>月均税额</td><td><b id="out-monthly">—</b></td></tr>
+          <tr><td>实际税负率（税额÷年收入）</td><td><b id="out-effective">—</b></td></tr>
+          </tbody>
+        </table>
+        <div class="callout callout-sky">
+          <p><b>口径说明（现行《个人所得税法》综合所得）</b></p>
+          <ul>
+            <li><b>基本减除费用</b>：每年 60,000 元（每月 5,000 元）。</li>
+            <li><b>专项扣除</b>：个人缴纳的基本养老保险、基本医疗保险、失业保险和住房公积金，按实际缴纳额全额扣除。</li>
+            <li><b>专项附加扣除</b>（现行标准）：子女教育每个子女每月 2,000 元；3 岁以下婴幼儿照护每月 2,000 元；赡养老人每月最高 3,000 元；住房贷款利息每月 1,000 元；住房租金每月 800–1,500 元（按城市）；继续教育每月 400 元；大病医疗据实扣除（每年最高 80,000 元）。把你适用的项目加总填入「每月专项附加扣除」。</li>
+            <li><b>计算</b>：应纳税所得额 = 年收入 − 60,000 − 专项扣除 − 专项附加扣除 − 其他扣除；税额 = 应纳税所得额 × 适用税率 − 速算扣除数。</li>
+          </ul>
+        </div>
+        <h3>综合所得年度税率表</h3>
+        <table class="tool-table">
+          <thead>
+            <tr><th>全年应纳税所得额（元）</th><th>税率</th><th>速算扣除数（元）</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>不超过 36,000</td><td>3%</td><td>0</td></tr>
+          <tr><td>36,000 – 144,000</td><td>10%</td><td>2,520</td></tr>
+          <tr><td>144,000 – 300,000</td><td>20%</td><td>16,920</td></tr>
+          <tr><td>300,000 – 420,000</td><td>25%</td><td>31,920</td></tr>
+          <tr><td>420,000 – 660,000</td><td>30%</td><td>52,920</td></tr>
+          <tr><td>660,000 – 960,000</td><td>35%</td><td>85,920</td></tr>
+          <tr><td>超过 960,000</td><td>45%</td><td>181,920</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="tool-note">
+        本工具仅作测算演示，不构成税务建议。实际税额以税务机关汇算清缴结果为准；全年一次性奖金单独计税、股权激励、境外所得等情形不在本测算范围内。税率表与扣除标准以国家税务总局公布的现行规定为准。
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tool-box {
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--surface);
+  }
+  .tool-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .tool-row label {
+    font-size: 14px;
+    color: var(--slate);
+    min-width: 52px;
+  }
+  .tool-row input {
+    font: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--canvas);
+    color: var(--ink);
+    width: 180px;
+  }
+  .tool-row input[name="amount"] {
+    width: 220px;
+  }
+  .tool-row input:focus {
+    outline: 2px solid var(--hatch-widget-focus, #2563eb);
+    outline-offset: 1px;
+  }
+  .tool-row .remove-row {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--slate);
+    cursor: pointer;
+  }
+  .tool-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .tool-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--canvas);
+    cursor: pointer;
+  }
+  .tool-btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--hairline);
+  }
+  .tool-results {
+    margin-top: 28px;
+  }
+  .tool-results h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .tool-total {
+    font-size: 15px;
+    color: var(--charcoal);
+  }
+  .tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14.5px;
+    display: block;
+    overflow-x: auto;
+  }
+  .tool-table th,
+  .tool-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+  .tool-table th {
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .tool-note {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-top: 20px;
+  }
+</style>
+
+<script>
+  var brackets = [
+    [36000, 0.03, 0],
+    [144000, 0.10, 2520],
+    [300000, 0.20, 16920],
+    [420000, 0.25, 31920],
+    [660000, 0.30, 52920],
+    [960000, 0.35, 85920],
+    [Infinity, 0.45, 181920]
+  ];
+  function fmt(n) {
+    return n.toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+  }
+  function calc() {
+    var income = Math.max(0, parseFloat(document.getElementById("income").value) || 0);
+    var social = Math.max(0, parseFloat(document.getElementById("social").value) || 0);
+    var specialMonthly = Math.max(0, parseFloat(document.getElementById("special").value) || 0);
+    var other = Math.max(0, parseFloat(document.getElementById("other").value) || 0);
+    var taxable = Math.max(0, income - 60000 - social - specialMonthly * 12 - other);
+    var rate = 0, quick = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      if (taxable <= brackets[i][0]) { rate = brackets[i][1]; quick = brackets[i][2]; break; }
+    }
+    var tax = taxable > 0 ? Math.max(0, taxable * rate - quick) : 0;
+    document.getElementById("out-taxable").textContent = fmt(taxable) + " 元";
+    document.getElementById("out-rate").textContent = (rate * 100) + "%";
+    document.getElementById("out-tax").textContent = fmt(tax) + " 元";
+    document.getElementById("out-monthly").textContent = fmt(tax / 12) + " 元";
+    document.getElementById("out-effective").textContent =
+      income > 0 ? (tax / income * 100).toFixed(2) + "%" : "—";
+  }
+  ["income", "social", "special", "other"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  calc();
+</script>
