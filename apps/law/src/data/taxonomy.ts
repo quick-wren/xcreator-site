@@ -60,7 +60,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "民法典人格权编概述", en: "Personality Rights Book — Overview" },
           },
           {
-            slug: null,
+            slug: "civil-code-marriage-family",
             title: { zh: "民法典婚姻家庭编概述", en: "Marriage and Family Book — Overview" },
           },
         ],
@@ -143,7 +143,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "劳动法概述", en: "Labour Law — Overview" },
           },
           {
-            slug: null,
+            slug: "labor-contract-law",
             title: { zh: "劳动合同法概述", en: "Labour Contract Law — Overview" },
           },
         ],
@@ -157,7 +157,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "经济犯罪概述", en: "Economic Crime — Overview" },
           },
           {
-            slug: null,
+            slug: "administrative-penalty-law",
             title: { zh: "行政处罚法概述", en: "Administrative Penalty Law — Overview" },
           },
           {
@@ -190,7 +190,7 @@ export const taxonomy: TaxonomySection[] = [
         intro: { zh: "外资、贸易与涉外管制。", en: "Foreign investment, trade and controls." },
         items: [
           {
-            slug: null,
+            slug: "foreign-investment-law",
             title: { zh: "外商投资法概述", en: "Foreign Investment Law — Overview" },
           },
           {

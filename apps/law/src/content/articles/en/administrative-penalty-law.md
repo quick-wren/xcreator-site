@@ -1,0 +1,101 @@
+---
+title: "Administrative Penalty Law — Overview (2021 Revision)"
+description: "An overview of the Administrative Penalty Law of the PRC: new penalty types such as circulated criticism and practice restrictions, the rule against double fines, first-offence leniency, hearings and legal review. In force 15 July 2021."
+lang: en
+region: cn
+category: Administrative Law & Enforcement
+lawName: Administrative Penalty Law of the PRC (2021 Revision)
+lawNameEn: Administrative Penalty Law of the PRC (2021 Revision)
+jurisdiction: China
+version: Revised and adopted 22 January 2021
+effectiveDate: "2021-07-15"
+reviewedDate: "2026-12-14"
+sources:
+  - label: "National People's Congress — full text of the Administrative Penalty Law of the PRC (2021 Revision)"
+    url: https://www.npc.gov.cn/
+tags:
+  - Administrative Penalty Law
+  - no double fines
+  - hearing
+  - administrative enforcement
+faqs:
+  - q: "When did the revised Administrative Penalty Law take effect?"
+    a: "The Administrative Penalty Law was revised and adopted by the 25th Session of the Standing Committee of the 13th National People's Congress on 22 January 2021 and took effect on 15 July 2021. It was the first comprehensive revision since the Law was enacted in 1996, twenty-four years earlier. The Law has eight chapters and 86 articles."
+  - q: "Can the same unlawful act be fined twice?"
+    a: "No. Article 29 provides that for one and the same unlawful act, a party may not be given a fine twice or more; where the same act violates several legal norms and a fine is to be imposed, the norm prescribing the higher fine applies. Note that the rule targets fines: other types of penalty may still be imposed together with a fine in accordance with law."
+  - q: "How long does a party have to request a hearing after being notified of a proposed penalty?"
+    a: "The party must request a hearing within five days of being notified by the administrative organ (Article 64(1)), extended from three days before the revision. Hearings are available for relatively large fines, confiscation of relatively large unlawful gains or high-value unlawful property, downgrading of qualification grade, revocation of licences, orders to suspend production or business, closure orders, practice restrictions and other relatively heavy penalties (Article 63). The party does not bear the cost of the hearing."
+---
+
+The *Administrative Penalty Law of the People's Republic of China* is the basic statute governing how administrative penalties are created and imposed. On 22 January 2021, the 25th Session of the Standing Committee of the 13th National People's Congress adopted the revised Law, which took effect on 15 July 2021. It was the largest revision since the Law was enacted in 1996: new penalty types were added, the rule against double fines was refined, first-offence leniency was established, the scope of hearings was expanded, legal review and full-process enforcement recording were strengthened, and enforcement power was extended down to townships and sub-districts. The Law has eight chapters and 86 articles: Chapter 1, “General Provisions” (Articles 1–8); Chapter 2, “Types and Creation of Administrative Penalties” (Articles 9–16); Chapter 3, “Organs Implementing Administrative Penalties” (Articles 17–21); Chapter 4, “Jurisdiction and Application of Administrative Penalties” (Articles 22–36); Chapter 5, “Decisions on Administrative Penalties” (Articles 37–65); Chapter 6, “Execution of Administrative Penalties” (Articles 66–75); Chapter 7, “Legal Liability” (Articles 76–82); and Chapter 8, “Supplementary Provisions” (Articles 83–86).
+
+## 1. What an administrative penalty is, and the governing principles
+
+Article 2 defines an administrative penalty in statute for the first time: it is an act by which an administrative organ, in accordance with law, punishes a citizen, legal person or other organisation that has violated the order of administrative management, by diminishing their rights and interests or increasing their obligations. The definition distinguishes penalties from other administrative acts such as administrative coercion and administrative licensing; whether a measure is a penalty turns on whether it is punitive in nature and works by diminishing rights or adding obligations.
+
+The principles running through the Law include:
+
+- **Penalties only as prescribed by law** (Article 4): the creation and imposition of administrative penalties must have a basis in laws, regulations or rules; a penalty without a legal basis or imposed without following statutory procedure is invalid.
+- **Proportionality** (Article 5(2)): penalties must be based on facts and commensurate with the facts, nature and circumstances of the unlawful act and the degree of harm to society.
+- **Combining punishment with education** (Article 6): in imposing penalties and correcting unlawful acts, punishment must be combined with education so that citizens, legal persons and other organisations consciously observe the law.
+- **Fairness and openness** (Article 5(1)): penalties follow the principles of fairness and openness; provisions imposing penalties for unlawful acts must be published, and unpublished provisions may not serve as the basis for a penalty.
+- **Protection of rights** (Articles 7–8): a party has the right to make statements and defend themselves; a party dissatisfied with a penalty may apply for administrative reconsideration or bring an administrative lawsuit; a party harmed by an unlawful penalty may claim compensation. An administrative organ may not impose a heavier penalty because the party made statements or defended themselves (Article 45).
+
+## 2. Types of penalty and who may create them
+
+Article 9 lists six categories of administrative penalty: (1) warnings and circulated criticism; (2) fines, confiscation of unlawful gains and confiscation of unlawful property; (3) suspension of licences, downgrading of qualification grade and revocation of licences; (4) restrictions on production and business activities, orders to suspend production or business, closure orders and practice restrictions; (5) administrative detention; and (6) other administrative penalties prescribed by laws and administrative regulations. Circulated criticism, downgrading of qualification grade, restrictions on production and business activities, closure orders and practice restrictions were added by the 2021 revision, bringing widely used punitive measures into the statutory framework.
+
+The power to create penalties is tiered: penalties restricting personal freedom may be created only by law (Article 10); administrative regulations may create penalties other than those restricting personal freedom; local regulations may create penalties other than those restricting personal freedom or revoking business licences. Rules may only make specific provision within the scope of the acts, types and ranges already prescribed by higher-level law; where no law or administrative regulation has yet been enacted, departmental rules may create warnings, circulated criticism or fines up to a limit set by the State Council (Articles 13–14). No normative document other than laws, regulations and rules may create an administrative penalty (Article 16).
+
+As to who imposes penalties, they are imposed by administrative organs with penalty power within their statutory authority (Article 17); the power to impose penalties restricting personal freedom may be exercised only by public security organs and other organs prescribed by law (Article 18). Article 24 is an important addition of the revision: a province, autonomous region or municipality directly under the Central Government may, in light of local conditions, decide to transfer county-level departmental penalty powers that are urgently needed for grassroots management to township people's governments and sub-district offices capable of effectively undertaking them, with periodic assessment; the receiving townships and sub-districts must build enforcement capacity and impose penalties within the prescribed scope and statutory procedure.
+
+## 3. Jurisdiction and application: no double fines, first-offence leniency, time limits
+
+Administrative penalties are under the jurisdiction of the administrative organ at the place where the unlawful act occurred, unless laws or administrative regulations provide otherwise (Article 22). Where two or more organs have jurisdiction, the organ that first files the case has jurisdiction; jurisdictional disputes are resolved by consultation, failing which the common next-higher organ designates jurisdiction (Article 25).
+
+The application rules matter most in practice:
+
+- **No double fines** (Article 29): for one and the same unlawful act, a party may not be given a fine twice or more; where the same act violates several legal norms and a fine is to be imposed, the norm prescribing the higher fine applies. The second sentence, the “heavier of the two” rule, was added in 2021 to resolve how fines work when norms overlap.
+- **No penalty** (Articles 30–33): a minor under fourteen who commits an unlawful act is not penalised, and the guardian is ordered to discipline them; a minor aged fourteen to under eighteen receives a lighter or mitigated penalty. A person with mental illness or intellectual disability who commits an unlawful act while unable to recognise or control their conduct is not penalised. Where an unlawful act is minor, promptly corrected and causes no harmful consequences, no penalty is imposed; where it is a first offence with minor harmful consequences and is promptly corrected, no penalty *may* be imposed — the well-known “first-offence leniency”, which is discretionary (“may”, not “shall”) for the organ. A party with evidence sufficient to prove absence of subjective fault is not penalised, unless laws or administrative regulations provide otherwise.
+- **Lighter or mitigated penalties** (Article 32): a lighter or mitigated penalty shall be given where the party voluntarily eliminates or reduces the harmful consequences, was coerced or induced by another, voluntarily confesses an act the organ had not yet discovered, or cooperates with the investigation with meritorious performance.
+- **Time limit for pursuing liability** (Article 36): where an unlawful act is not discovered within two years, no penalty is imposed; where it involves citizens' life and health safety or financial security and has harmful consequences, the period is extended to five years. The period runs from the date of the act, or, for continuing acts, from the date the act ends.
+- **Interface with criminal punishment** (Articles 27 and 35): where an unlawful act is suspected of constituting a crime, the case must be promptly transferred to the judicial organs. Where the act constitutes a crime and the court imposes criminal detention or fixed-term imprisonment, administrative detention already served is credited against the sentence; where the court imposes a criminal fine, an administrative fine already paid is credited against it, and if no administrative fine has yet been imposed, none is imposed thereafter.
+
+## 4. Decision procedure: summary, ordinary and hearing procedures
+
+**Summary procedure** (Article 51): where the facts are conclusive and there is a statutory basis, a penalty of a fine of not more than 200 yuan on a citizen, or not more than 3,000 yuan on a legal person or other organisation, or a warning, may be decided on the spot. These thresholds were raised from 50 yuan and 1,000 yuan respectively. For on-the-spot penalties, enforcement officers must show their enforcement credentials and fill in a pre-formatted, numbered decision document and deliver it to the party on the spot (Article 52).
+
+**Ordinary procedure** centres on: investigating comprehensively, objectively and impartially and collecting evidence, with inspections where necessary (Article 54); no fewer than two enforcement officers, who must proactively show their credentials (Article 55); and parties and relevant persons answering questions truthfully and assisting the investigation. Evidence registered and preserved in advance requires approval by the head of the organ and a handling decision within seven days (Article 56). After the investigation, the head of the organ reviews the results and decides to impose a penalty, impose no penalty, or transfer the case to the judicial organs, as appropriate (Article 57). The organ must decide within ninety days of filing the case, unless laws, regulations or rules provide otherwise (Article 60).
+
+**Notification, statements and defence** (Articles 44–45): before deciding, the organ must notify the party of the proposed penalty and its facts, reasons and basis, and of the rights to make statements, defend themselves and request a hearing. The organ must fully hear the party's views and review the facts, reasons and evidence raised; where they are established, the organ must accept them.
+
+**Hearing procedure** (Articles 63–65): where the organ proposes a relatively large fine; confiscation of relatively large unlawful gains or high-value unlawful property; downgrading of qualification grade or revocation of licences; an order to suspend production or business, a closure order or a practice restriction; or another relatively heavy penalty, it must notify the party of the right to request a hearing, and if the party so requests, it must hold one. The party must request the hearing within five days of notification; the hearing is presided over by a person designated by the organ who is not an investigator in the case; the party does not bear the cost. After the hearing, the organ must decide on the basis of the hearing transcript — the transcript is no longer a formality. Note that the specific standard for a “relatively large” amount is set by departments and localities in light of actual conditions; the Law itself sets no uniform figure.
+
+**Legal review** (Article 58): in any of the following cases, the head of the organ must organise a legal review, and no decision may be made without review or if the review is not passed: cases involving major public interests; cases directly concerning major rights and interests of the party or a third party that have gone through a hearing; cases that are difficult and complex and involve multiple legal relationships; and other cases where laws or regulations require legal review.
+
+In addition, Article 41 regulates the use of electronic technical monitoring equipment to record unlawful facts: the equipment must meet standards, be reasonably installed and clearly marked, and recordings must be truthful, clear, complete and accurate; the organ must promptly notify the party of the unlawful facts and provide convenient means, including information technology, for the party to inquire, make statements and defend themselves. Article 48 provides that penalty decisions of a certain social impact shall be made public in accordance with law; where a decision is changed, revoked, confirmed unlawful or confirmed invalid in accordance with law, the organ must withdraw the published information within three days and publicly explain the reasons. Article 49 provides that during an emergency, penalties for violating emergency response measures are imposed swiftly and heavily in accordance with law.
+
+## 5. Execution: payment deadlines and additional fines
+
+A party must pay the fine within fifteen days of receiving the penalty decision document, at a designated bank or through an electronic payment system (Article 67). On-the-spot collection of fines is limited to statutory cases such as fines of not more than 100 yuan (Article 68). A party in genuine financial difficulty may, upon application and approval, defer payment or pay in instalments (Article 66(2)). Fines and confiscated unlawful gains or property must be turned over in full to the state treasury under the separation of revenue and expenditure; no organ or individual may retain, divide or disguisedly divide them (Article 74).
+
+Where a party fails to perform a penalty decision within the time limit, the organ may: impose an additional fine of three percent of the fine amount per day of delay, capped at the amount of the fine itself; auction seized or detained property or transfer frozen deposits or remittances to offset the fine as prescribed by law; and apply to a people's court for compulsory enforcement (Article 72). Where a party applies for administrative reconsideration or brings an administrative lawsuit, the penalty is not suspended during that period unless the law provides otherwise (Article 73) — the principle that reconsideration and litigation do not stay execution, meaning the penalty must in principle still be performed while relief is pursued, and a stay must be separately applied for in accordance with law.
+
+## 6. Practical checklist
+
+- **On receiving a notification, check three things**: the proposed penalty, its facts, reasons and basis, and whether the rights to make statements, defend yourself and request a hearing are stated; raise objections in writing within the time limit — the organ must review them.
+- **Consider a hearing for heavier penalties**: for relatively large fines, licence revocation, suspension of production or business, or practice restrictions, request a hearing within five days; the hearing transcript is the basis for the decision.
+- **Raise repeated fines for the same act**: the same unlawful act may not be fined twice or more; where several norms are violated, the higher fine applies.
+- **Seek no penalty for minor or first offences**: where the act is promptly corrected with no or only minor harmful consequences, Article 33 may apply; proof of absence of subjective fault is also a statutory ground for no penalty.
+- **Mind the time limit**: acts not discovered within two years are generally no longer punishable, extended to five years for matters involving life and health safety or financial security with harmful consequences.
+- **Do not pay late**: pay within fifteen days of service of the decision; if in genuine financial difficulty, apply to defer or pay in instalments; late payment accrues an additional three percent per day, capped at the fine itself.
+- **Challenge through reconsideration or litigation**: but the penalty is in principle not stayed; apply separately for a stay where needed.
+
+## 7. Common misconceptions
+
+- **“No double fines means only one penalty of any kind.”** Wrong. The rule targets fines: the same unlawful act may not be fined twice or more, but other types of penalty (such as suspension of production or business, or licence revocation) may still be imposed together with a fine in accordance with law.
+- **“First-offence leniency is mandatory — a first offence is never punished.”** Wrong. Article 33 says no penalty *may* be imposed for a first offence with minor harmful consequences that is promptly corrected; whether to refrain is for the organ's discretion, and all three conditions — first offence, minor consequences, prompt correction — must be met.
+- **“Hearings cost money and change nothing.”** Wrong. The party does not bear the cost of the hearing, and after the hearing the organ must decide on the basis of the hearing transcript, which has legal effect.
+- **“Making statements or defending yourself will anger the organ and lead to a heavier penalty.”** Wrong. Article 45 expressly provides that an organ may not impose a heavier penalty because the party made statements or defended themselves.
+- **“Once reconsideration is applied for, the fine need not be paid.”** Wrong. Penalties are not stayed during reconsideration or litigation unless the law provides otherwise, and late payment accrues an additional three percent per day.
+- **“Townships and sub-districts have no enforcement power, so their penalties are automatically invalid.”** Wrong. Article 24 allows a provincial-level decision to transfer county-level penalty powers urgently needed for grassroots management to capable township governments and sub-district offices; what matters is whether such a decision authorises it and whether enforcement stays within the prescribed scope.
