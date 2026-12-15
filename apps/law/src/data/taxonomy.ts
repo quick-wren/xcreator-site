@@ -197,6 +197,13 @@ export const taxonomy: TaxonomySection[] = [
             slug: null,
             title: { zh: "反外国制裁法概述", en: "Anti-Foreign Sanctions Law — Overview" },
           },
+          {
+            slug: "export-control-list-removal-2026",
+            title: {
+              zh: "出口管制管控名单的列入与移出",
+              en: "Export Control List — Listing and Removal",
+            },
+          },
         ],
       },
     ],
