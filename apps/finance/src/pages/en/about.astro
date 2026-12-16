@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About — XCreator Finance",
+  url: "https://finance.xcreator.org/en/about/",
+  inLanguage: "en",
+  description: "Finance briefings and practical calculators explained in plain language, in English and Chinese.",
+};
+---
+
+<Base
+  title="About — XCreator Finance"
+  description="Finance briefings and practical calculators explained in plain language, in English and Chinese."
+  lang="en"
+  canonical="https://finance.xcreator.org/en/about/"
+  alternateHref="https://finance.xcreator.org/zh/about/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">About</p>
+        <h1>About this site</h1>
+        <p class="article-dek">Finance briefings and practical calculators explained in plain language, in English and Chinese.</p>
+      </header>
+      <div class="prose">
+        <p>XCreator Finance publishes briefings on financial policy and markets from official and authoritative sources, plus practical calculators (loans, compound interest) with their assumptions shown. Summaries are original wording with links to the originals.</p>
+        <h2>How content is made</h2>
+        <ul>
+          <li>Key facts cite official and authoritative sources only, with links so readers can check them.</li>
+          <li>Summaries are original wording, never full copies of the original text.</li>
+          <li>Articles carry a last-reviewed date and are updated when content goes stale.</li>
+        </ul>
+        <h2>What this site is not</h2>
+        <p>General financial information only — not investment advice and not a recommendation to buy or sell any security or product.</p>
+        <h2>Contact</h2>
+        <p>Feedback and corrections: <a href="/en/contact/">contact page</a> or <a href="mailto:support@xcreator.org">support@xcreator.org</a>. See also the <a href="/en/privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>

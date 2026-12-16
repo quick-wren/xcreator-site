@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "联系 — XCreator",
+  url: "https://www.xcreator.org/zh/contact/",
+  inLanguage: "zh",
+  description: "如何联系XCreator：纠错、反馈与合作请发邮件。",
+};
+---
+
+<Base
+  title="联系 — XCreator"
+  description="如何联系XCreator：纠错、反馈与合作请发邮件。"
+  lang="zh"
+  canonical="https://www.xcreator.org/zh/contact/"
+  alternateHref="https://www.xcreator.org/en/contact/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">联系</p>
+        <h2>联系我们</h2>
+        <p>纠错、反馈与合作——一个邮箱，真人查收。</p>
+      </div>
+      <div class="page-body">
+        <h2>邮箱</h2>
+        <p>请发邮件至 <a href="mailto:support@xcreator.org">support@xcreator.org</a>。这是XCreator及其他 XCreator 站点的联系邮箱；请在邮件中注明本站名称与页面链接，方便我们快速定位文章。</p>
+        <h2>纠错</h2>
+        <p>如发现错误，请附页面链接，并尽可能附上能证明正确事实的官方来源链接。核实后的纠错会及时修正，并更新文章的审阅日期。</p>
+        <h2>邮件无法处理的事</h2>
+        <p>我们无法通过邮件提供针对具体个案的法律、税务或投资建议。如需个案建议，请咨询有资质的专业人士。</p>
+        <h2>隐私</h2>
+        <p>您的邮箱地址仅用于回复您的邮件。详见<a href="/zh/privacy/">隐私政策</a>与<a href="/zh/about/">关于页</a>。</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -25,6 +25,7 @@ const t = {
     footerAbout: "关于我们",
     footerStandards: "编辑标准",
     footerPrivacy: "隐私政策",
+    footerContact: "联系我们",
     footerTrust:
       "每条记录只写核实过的内容，不编数据；事实与数字以记录中引用的来源为准。",
     footerRights: "© 2026 XCreator Research · 保留所有权利",
@@ -41,6 +42,7 @@ const t = {
     footerAbout: "About",
     footerStandards: "Editorial Standards",
     footerPrivacy: "Privacy",
+    footerContact: "Contact",
     footerTrust:
       "Every record states only what was verified; no figures are invented. Facts and numbers follow the sources cited in the record.",
     footerRights: "© 2026 XCreator Research · All rights reserved",
@@ -48,13 +50,13 @@ const t = {
 }[lang];
 
 const homeHref = lang === "zh" ? "/zh/" : "/en/";
-const aboutHref =
-  lang === "zh" ? "https://xcreator.org/zh/about/" : "https://xcreator.org/en/about/";
+const aboutHref = lang === "zh" ? "/zh/about/" : "/en/about/";
 const standardsHref =
   lang === "zh"
     ? "https://xcreator.org/zh/editorial-standards/"
     : "https://xcreator.org/en/editorial-standards/";
 const privacyHref = lang === "zh" ? "/zh/privacy/" : "/en/privacy/";
+const contactHref = lang === "zh" ? "/zh/contact/" : "/en/contact/";
 const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 import "../styles/global.css";
@@ -149,6 +151,8 @@ import "../styles/global.css";
           <a href={standardsHref}>{t.footerStandards}</a>
           <span aria-hidden="true">·</span>
           <a href={privacyHref}>{t.footerPrivacy}</a>
+          <span aria-hidden="true">·</span>
+          <a href={contactHref}>{t.footerContact}</a>
           <span aria-hidden="true">·</span>
           <a
             class="footer-x"

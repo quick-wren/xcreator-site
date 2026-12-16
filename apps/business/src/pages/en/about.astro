@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About — XCreator Business",
+  url: "https://business.xcreator.org/en/about/",
+  inLanguage: "en",
+  description: "Business, tax and corporate-governance briefings from official sources, in English and Chinese.",
+};
+---
+
+<Base
+  title="About — XCreator Business"
+  description="Business, tax and corporate-governance briefings from official sources, in English and Chinese."
+  lang="en"
+  canonical="https://business.xcreator.org/en/about/"
+  alternateHref="https://business.xcreator.org/zh/about/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">About</p>
+        <h1>About this site</h1>
+        <p class="article-dek">Business, tax and corporate-governance briefings from official sources, in English and Chinese.</p>
+      </header>
+      <div class="prose">
+        <p>XCreator Business covers business regulation, taxation and corporate governance, summarised from official and authoritative sources with links to the originals, plus practical tools with their assumptions shown.</p>
+        <h2>How content is made</h2>
+        <ul>
+          <li>Key facts cite official and authoritative sources only, with links so readers can check them.</li>
+          <li>Summaries are original wording, never full copies of the original text.</li>
+          <li>Articles carry a last-reviewed date and are updated when content goes stale.</li>
+        </ul>
+        <h2>What this site is not</h2>
+        <p>General business information only — not tax, legal or investment advice for any specific situation.</p>
+        <h2>Contact</h2>
+        <p>Feedback and corrections: <a href="/en/contact/">contact page</a> or <a href="mailto:support@xcreator.org">support@xcreator.org</a>. See also the <a href="/en/privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>

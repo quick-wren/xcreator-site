@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "关于 — XCreator 金融",
+  url: "https://finance.xcreator.org/zh/about/",
+  inLanguage: "zh",
+  description: "金融简报与实用计算工具，通俗讲解，中英双语。",
+};
+---
+
+<Base
+  title="关于 — XCreator 金融"
+  description="金融简报与实用计算工具，通俗讲解，中英双语。"
+  lang="zh"
+  canonical="https://finance.xcreator.org/zh/about/"
+  alternateHref="https://finance.xcreator.org/en/about/"
+  alternateLang="en"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">关于</p>
+        <h1>关于本站</h1>
+        <p class="article-dek">金融简报与实用计算工具，通俗讲解，中英双语。</p>
+      </header>
+      <div class="prose">
+        <p>XCreator 金融发布来自官方与权威来源的金融政策与市场简报，并提供贷款、复利等实用计算工具，假设条件公开列明。摘要为原创表述，附原文链接。</p>
+        <h2>内容如何制作</h2>
+        <ul>
+          <li>关键事实只引用官方与权威来源，并附链接供读者核验。</li>
+          <li>摘要为原创表述，绝不全文转载原文。</li>
+          <li>文章标注最后审阅日期，内容过期时及时更新。</li>
+        </ul>
+        <h2>本站不是什么</h2>
+        <p>本站内容仅为一般金融信息，不构成投资建议，也不构成买卖任何证券或产品的推荐。</p>
+        <h2>联系</h2>
+        <p>反馈与纠错：见<a href="/zh/contact/">联系页</a>或发邮件至 <a href="mailto:support@xcreator.org">support@xcreator.org</a>。另见<a href="/zh/privacy/">隐私政策</a>。</p>
+      </div>
+    </div>
+  </article>
+</Base>

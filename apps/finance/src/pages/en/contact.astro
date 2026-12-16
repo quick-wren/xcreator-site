@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact — XCreator Finance",
+  url: "https://finance.xcreator.org/en/contact/",
+  inLanguage: "en",
+  description: "How to reach XCreator Finance: corrections, feedback and partnerships by email.",
+};
+---
+
+<Base
+  title="Contact — XCreator Finance"
+  description="How to reach XCreator Finance: corrections, feedback and partnerships by email."
+  lang="en"
+  canonical="https://finance.xcreator.org/en/contact/"
+  alternateHref="https://finance.xcreator.org/zh/contact/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">Contact</p>
+        <h1>Contact us</h1>
+        <p class="article-dek">Corrections, feedback and partnerships — one mailbox, read by a human.</p>
+      </header>
+      <div class="prose">
+        <h2>Email</h2>
+        <p>Write to <a href="mailto:support@xcreator.org">support@xcreator.org</a>. This is the contact address for XCreator Finance and the other XCreator sites; please mention this site and the page URL in your message so we can find the right article quickly.</p>
+        <h2>Corrections</h2>
+        <p>If you spot an error, send the page URL and, where possible, a link to the official source that shows the correct fact. Verified corrections are applied and the article"s reviewed date is updated.</p>
+        <h2>What we cannot do by email</h2>
+        <p>We cannot give case-specific legal, tax or investment advice. For advice on your own situation, consult a qualified professional.</p>
+        <h2>Privacy</h2>
+        <p>Your email address is used only to answer your message. See the <a href="/en/privacy/">privacy policy</a> and the <a href="/en/about/">about page</a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>

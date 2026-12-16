@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About — XCreator Law",
+  url: "https://law.xcreator.org/en/about/",
+  inLanguage: "en",
+  description: "Plain-language overviews of laws and regulations, sourced only from official portals, in English and Chinese.",
+};
+---
+
+<Base
+  title="About — XCreator Law"
+  description="Plain-language overviews of laws and regulations, sourced only from official portals, in English and Chinese."
+  lang="en"
+  canonical="https://law.xcreator.org/en/about/"
+  alternateHref="https://law.xcreator.org/zh/about/"
+  alternateLang="zh"
+  jsonLd={jsonLd}
+>
+  <article class="article">
+    <div class="wrap article-inner">
+      <header class="article-head">
+        <p class="article-kicker">About</p>
+        <h1>About this site</h1>
+        <p class="article-dek">Plain-language overviews of laws and regulations, sourced only from official portals, in English and Chinese.</p>
+      </header>
+      <div class="prose">
+        <p>XCreator Law publishes overview-level explainers of laws and regulations. Key facts cite official sources only, with links in every article, a last-reviewed date, and updates when provisions change.</p>
+        <h2>How content is made</h2>
+        <ul>
+          <li>Key facts cite official and authoritative sources only, with links so readers can check them.</li>
+          <li>Summaries are original wording, never full copies of the original text.</li>
+          <li>Articles carry a last-reviewed date and are updated when content goes stale.</li>
+        </ul>
+        <h2>What this site is not</h2>
+        <p>General legal information only — not legal advice for any specific case. Consult a qualified lawyer for advice on your situation.</p>
+        <h2>Contact</h2>
+        <p>Feedback and corrections: <a href="/en/contact/">contact page</a> or <a href="mailto:support@xcreator.org">support@xcreator.org</a>. See also the <a href="/en/privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>
