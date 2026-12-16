@@ -146,6 +146,13 @@ export const taxonomy: TaxonomySection[] = [
             slug: "labor-contract-law",
             title: { zh: "劳动合同法概述", en: "Labour Contract Law — Overview" },
           },
+          {
+            slug: "work-safety-hazard-regulation-2027",
+            title: {
+              zh: "《生产安全事故隐患排查治理条例》概述（2027 年施行）",
+              en: "Work Safety Hazard Regulation — Overview (Effective 2027)",
+            },
+          },
         ],
       },
       {
