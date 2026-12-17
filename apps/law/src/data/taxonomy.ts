@@ -139,7 +139,7 @@ export const taxonomy: TaxonomySection[] = [
         intro: { zh: "用工与劳动者保护。", en: "Employment and worker protection." },
         items: [
           {
-            slug: null,
+            slug: "labour-law-overview",
             title: { zh: "劳动法概述", en: "Labour Law — Overview" },
           },
           {
