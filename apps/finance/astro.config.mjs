@@ -8,7 +8,7 @@ export default defineConfig({
     sitemap({
       // The site root serves the same content as /en/ and canonicalizes
       // to it, so it must not be submitted for indexing.
-      filter: (page) => new URL(page).pathname !== "/",
+      filter: (page) => !["/", "/about/", "/privacy/", "/contact/"].includes(new URL(page).pathname),
     }),
   ],
 });
