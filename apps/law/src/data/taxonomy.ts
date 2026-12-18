@@ -201,7 +201,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "外商投资法概述", en: "Foreign Investment Law — Overview" },
           },
           {
-            slug: null,
+            slug: "anti-foreign-sanctions-law",
             title: { zh: "反外国制裁法概述", en: "Anti-Foreign Sanctions Law — Overview" },
           },
           {
