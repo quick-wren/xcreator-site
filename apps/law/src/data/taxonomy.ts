@@ -190,6 +190,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Procuratorial Public Interest Litigation Law — Overview",
             },
           },
+          {
+            slug: "minors-public-interest-litigation-cases-2026",
+            title: {
+              zh: "未成年人保护民事公益诉讼典型案例（2026 年 12 月发布）",
+              en: "Typical Cases on Civil Public Interest Litigation for Minors (December 2026)",
+            },
+          },
         ],
       },
       {
