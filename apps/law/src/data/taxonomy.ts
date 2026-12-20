@@ -168,6 +168,13 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "行政处罚法概述", en: "Administrative Penalty Law — Overview" },
           },
           {
+            slug: "money-laundering-typical-cases-2026",
+            title: {
+              zh: "洗钱犯罪典型案例（2026 年 12 月发布）",
+              en: "Typical Cases on Money Laundering (December 2026)",
+            },
+          },
+          {
             slug: "anti-doping-interpretation-2026",
             title: {
               zh: "妨害兴奋剂管理司法解释（2026 年）概述",
