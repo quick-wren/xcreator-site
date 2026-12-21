@@ -160,7 +160,7 @@ export const taxonomy: TaxonomySection[] = [
         intro: { zh: "经济犯罪与行政合规。", en: "Economic crime and administrative compliance." },
         items: [
           {
-            slug: null,
+            slug: "economic-crime-overview",
             title: { zh: "经济犯罪概述", en: "Economic Crime — Overview" },
           },
           {
