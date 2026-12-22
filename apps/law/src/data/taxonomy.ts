@@ -225,6 +225,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Export Control List — Listing and Removal",
             },
           },
+          {
+            slug: "foreign-related-civil-relations-interpretation-3-2026",
+            title: {
+              zh: "涉外民事关系法律适用法解释（三）概述（2027 年施行）",
+              en: "Interpretation (III) on Choice of Law for Foreign-Related Civil Relationships — Overview (Effective 2027)",
+            },
+          },
         ],
       },
     ],
