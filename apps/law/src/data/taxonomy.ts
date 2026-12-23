@@ -252,7 +252,7 @@ export const taxonomy: TaxonomySection[] = [
         },
         items: [
           {
-            slug: null,
+            slug: "delaware-corporate-law-overview",
             title: { zh: "特拉华公司法概述", en: "Delaware Corporate Law — Overview" },
           },
           {
