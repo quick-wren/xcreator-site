@@ -181,6 +181,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Anti-Doping Criminal Interpretation (2026) — Overview",
             },
           },
+          {
+            slug: "cross-border-ecommerce-smuggling-cases-2026",
+            title: {
+              zh: "跨境电商走私典型案例（2026 年 12 月发布）",
+              en: "Cross-Border E-Commerce Smuggling — Typical Cases (December 2026)",
+            },
+          },
         ],
       },
       {
