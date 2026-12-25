@@ -188,6 +188,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Cross-Border E-Commerce Smuggling — Typical Cases (December 2026)",
             },
           },
+          {
+            slug: "financial-dispute-mediation-cases-2026",
+            title: {
+              zh: "金融纠纷多元化解典型案例（2026 年 12 月发布）",
+              en: "Diversified Resolution of Financial Disputes — Typical Cases (December 2026)",
+            },
+          },
         ],
       },
       {
