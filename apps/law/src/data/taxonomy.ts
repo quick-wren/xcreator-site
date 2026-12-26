@@ -63,6 +63,13 @@ export const taxonomy: TaxonomySection[] = [
             slug: "civil-code-marriage-family",
             title: { zh: "民法典婚姻家庭编概述", en: "Marriage and Family Book — Overview" },
           },
+          {
+            slug: "property-management-dispute-cases-2026-batch2",
+            title: {
+              zh: "涉物业纠纷典型案例（第二批，2026 年 12 月发布）",
+              en: "Property Management Disputes: Second Batch of Typical Cases (December 2026)",
+            },
+          },
         ],
       },
       {
