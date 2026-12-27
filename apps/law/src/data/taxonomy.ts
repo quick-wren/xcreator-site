@@ -302,7 +302,7 @@ export const taxonomy: TaxonomySection[] = [
             title: { zh: "合同法概述", en: "Contract Law — Overview" },
           },
           {
-            slug: null,
+            slug: "uk-gdpr-overview",
             title: { zh: "UK GDPR 概述", en: "UK GDPR — Overview" },
           },
         ],
