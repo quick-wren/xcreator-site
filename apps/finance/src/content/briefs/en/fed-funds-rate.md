@@ -1,12 +1,12 @@
 ---
 title: "The Federal Funds Rate: What It Is, How It Is Set, and Why It Matters"
-description: "The federal funds rate is the anchor of U.S. monetary policy: a target range of 3.75–4.00% (in effect since September 17, 2026), set by the Federal Open Market Committee. This brief explains its definition, how it is set, and how it transmits."
+description: "The federal funds rate is the anchor of U.S. monetary policy: a target range of 4.00–4.25% (effective December 10, 2026), set by the Federal Open Market Committee. This brief explains its definition, how it is set, and how it transmits."
 lang: en
 category: Rates
 topic: Federal funds rate
 topicEn: Federal funds rate
 jurisdiction: United States
-version: Target range 3.75–4.00% (in effect since September 17, 2026)
+version: Target range 4.00–4.25% (effective December 10, 2026)
 effectiveDate: "2026-09-17"
 reviewedDate: "2026-12-02"
 sources:
@@ -22,7 +22,7 @@ tags:
 faqs:
   - q: "Is the federal funds rate the same as the mortgage rate?"
     a: "No. The federal funds rate is the rate at which banks lend reserve balances to each other overnight; mortgage rates are set by the market, though they are influenced by the federal funds rate. When the Fed moves the target range, mortgage rates do not necessarily move by the same amount or in the same direction."
-  - q: "What does a target range of 3.75–4.00% mean?"
+  - q: "What does a target range of 4.00–4.25% mean?"
     a: "The Fed sets a range, not a single number. The effective federal funds rate — the rate at which banks actually trade — moves within that range, and the Fed uses interest on reserve balances and overnight reverse repos to keep it there."
   - q: "When does the Fed decide on rates next?"
     a: "On the 2026 schedule, the next FOMC meeting is December 8–9, with the decision announced at 2:00 p.m. Eastern Time on December 9, together with the Summary of Economic Projections. We do not predict the outcome."
@@ -34,7 +34,7 @@ The federal funds rate is the key to understanding U.S. monetary policy: it is t
 
 Key points
 
-- Current target range: **3.75–4.00%**, in effect since September 17, 2026 (a 25-basis-point cut at the September 15–16 meeting).
+- Current target range: **4.00–4.25%**, effective December 10, 2026 (a 25-basis-point hike at the December 9 meeting, up from 3.75–4.00%).
 - Set by: the Federal Open Market Committee (FOMC), which meets 8 times a year.
 - Next meeting: December 8–9, 2026; decision announced at 2:00 p.m. ET on December 9, with the Summary of Economic Projections.
 - We do not predict meeting outcomes; figures are as published by the Federal Reserve.
