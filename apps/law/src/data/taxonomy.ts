@@ -115,6 +115,13 @@ export const taxonomy: TaxonomySection[] = [
             slug: "e-commerce-law",
             title: { zh: "电子商务法概述", en: "E-Commerce Law — Overview" },
           },
+          {
+            slug: "trademark-guiding-cases-batch-50-2026",
+            title: {
+              zh: "最高法第 50 批指导性案例：商标注册与保护",
+              en: "SPC Guiding Cases Batch 50: Trademark Registration and Protection",
+            },
+          },
         ],
       },
       {
