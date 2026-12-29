@@ -122,6 +122,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "SPC Guiding Cases Batch 50: Trademark Registration and Protection",
             },
           },
+          {
+            slug: "financial-security-guiding-cases-286-291-2026",
+            title: {
+              zh: "维护金融安全指导性案例（286—291 号）",
+              en: "Financial-Security Guiding Cases (Nos. 286-291)",
+            },
+          },
         ],
       },
       {
