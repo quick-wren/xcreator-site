@@ -129,6 +129,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Financial-Security Guiding Cases (Nos. 286-291)",
             },
           },
+          {
+            slug: "trademark-law-time-effect-interpretation-2026",
+            title: {
+              zh: "商标法时间效力司法解释",
+              en: "Trademark Law Temporal-Effect Interpretation",
+            },
+          },
         ],
       },
       {
