@@ -217,6 +217,13 @@ export const taxonomy: TaxonomySection[] = [
             },
           },
           {
+            slug: "anti-espionage-law-implementation-regulation-2027",
+            title: {
+              zh: "反间谍法实施条例概述（2027 年施行）",
+              en: "Anti-Espionage Law Implementation Regulations — Overview (Effective 2027)",
+            },
+          },
+          {
             slug: "financial-dispute-mediation-cases-2026",
             title: {
               zh: "金融纠纷多元化解典型案例（2026 年 12 月发布）",
