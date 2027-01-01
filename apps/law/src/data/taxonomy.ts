@@ -136,6 +136,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Trademark Law Temporal-Effect Interpretation",
             },
           },
+          {
+            slug: "trademark-law-2026-revision",
+            title: {
+              zh: "新修订《商标法》概述（2027 年施行）",
+              en: "Revised Trademark Law — Overview (Effective 2027)",
+            },
+          },
         ],
       },
       {
