@@ -188,6 +188,13 @@ export const taxonomy: TaxonomySection[] = [
               en: "Work Safety Hazard Regulation — Overview (Effective 2027)",
             },
           },
+          {
+            slug: "tcm-traditional-knowledge-regulation-2027",
+            title: {
+              zh: "《中医药传统知识保护条例》概述（2027 年施行）",
+              en: "Regulations on Traditional Knowledge of TCM — Overview (Effective 2027)",
+            },
+          },
         ],
       },
       {
